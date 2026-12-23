@@ -103,6 +103,24 @@ def main():
                 r"""(?:url|fetch)\(\s*["']?([^"')\s]+)""", text
             ))
 
+    # Check the paths visitors follow between GitHub, the site and both résumés.
+    site = "https://christopherdsbarker.github.io/webpage/"
+    readme = git("show", ":README.md")
+    destinations = re.findall(r"\]\(([^)]+)\)", readme)
+    for link in destinations:
+        if link.startswith(site):
+            refs.append(("README.md", link[len(site):]))
+    resumes = {"resume/resume2026.html", "resume/christopher-barker-resume.pdf"}
+    for path in resumes | {"index.html", "projects.html", "contact.html"}:
+        if site + path not in destinations:
+            issues.append(f"README.md: missing public link to {path}")
+    for name in ("index.html", "resume.html"):
+        if REPO.rstrip("/") not in pages[name].refs:
+            issues.append(f"{name}: missing portfolio repository link")
+    for path in resumes:
+        if path not in pages["resume.html"].refs:
+            issues.append(f"resume.html: missing {path}")
+
     checked = 0
     for source, ref in refs:
         url = urlsplit(ref)
@@ -169,7 +187,7 @@ def main():
         card = f"featured/{slug}.html"
         if sources.get(card) != url or url not in resume.refs or "../" + card not in resume.refs:
             issues.append(f"{slug}: check repository and web résumé links")
-        public_url = "https://christopherdsbarker.github.io/webpage/" + card
+        public_url = site + card
         if public_url not in pages["assets/resume/source-resume2026.html"].refs:
             issues.append(f"{slug}: missing case study in PDF source")
     for card in cards:
