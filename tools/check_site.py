@@ -24,17 +24,26 @@ class Page(HTMLParser):
         self.cards = []
         self.card_images = {}
         self.current_card = None
+        self.list_items = []
+        self.active_lists = []
         self.sources = {}
         self.directory_entry = None
         self.feed(text)
         self.close()
 
     def handle_endtag(self, tag):
+        if tag == "li" and self.active_lists:
+            self.active_lists.pop()
         if tag == "a":
             self.current_card = None
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == "li":
+            self.list_items.append([])
+            self.active_lists.append(self.list_items[-1])
+        if tag == "a" and self.active_lists and data.get("href"):
+            self.active_lists[-1].append(data["href"])
         if tag == "h1":
             self.heading_count += 1
         if data.get("id") in self.ids:
@@ -146,11 +155,16 @@ def main():
         "plu-club-hub": "https://github.com/Kainanigames/plu-club-hub",
     }
     resume = pages["resume/resume2026.html"]
+    # Two case studies can describe one project and share a single source link.
     for card in cards:
-        if "../" + card not in resume.refs:
-            issues.append(f"{card}: missing from web résumé")
-        if card in sources and resume.sources.get("../" + card) != sources[card]:
-            issues.append(f"{card}: web résumé GitHub link differs from directory")
+        entries = [links for links in resume.list_items if "../" + card in links]
+        if len(entries) != 1:
+            issues.append(f"{card}: expected exactly one web résumé entry")
+        elif card in sources and entries[0].count(sources[card]) != 1:
+            issues.append(f"{card}: expected one matching GitHub link in the résumé entry")
+    for url in set(sources.values()):
+        if resume.refs.count(url) > 1:
+            issues.append(f"Duplicate résumé project source: {url}")
     for slug, url in project_sources.items():
         card = f"featured/{slug}.html"
         if sources.get(card) != url or url not in resume.refs or "../" + card not in resume.refs:
