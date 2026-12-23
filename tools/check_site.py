@@ -29,12 +29,16 @@ class Page(HTMLParser):
         self.active_lists = []
         self.sources = {}
         self.directory_links = []
+        self.team_links = []
+        self.team_depth = 0
         self.awaiting_entry = False
         self.directory_entry = None
         self.feed(text)
         self.close()
 
     def handle_endtag(self, tag):
+        if tag == "div" and self.team_depth:
+            self.team_depth -= 1
         if tag == "li" and self.active_lists:
             self.active_lists.pop()
         if tag == "a":
@@ -42,6 +46,8 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == "div" and (self.team_depth or data.get("id") == "team-projects"):
+            self.team_depth += 1
         if tag == "li":
             self.list_items.append([])
             self.active_lists.append(self.list_items[-1])
@@ -63,6 +69,8 @@ class Page(HTMLParser):
             self.awaiting_entry = True
         if tag == "a" and data.get("href"):
             href = data["href"]
+            if self.team_depth:
+                self.team_links.append(href)
             if self.awaiting_entry:
                 self.directory_links.append(href)
                 self.awaiting_entry = False
@@ -169,6 +177,10 @@ def main():
             issues.append(f"{card}: missing or inconsistent featured preview")
     for name in ("projects.html", "archive.html"):
         page = pages[name]
+        for project in ("featured/plu-club-hub.html", "featured/financial-reporting-risk.html",
+                        game, "supporting/praxis.html"):
+            if page.team_links.count(project) != 1:
+                issues.append(f"{name}: expected one team project link for {project}")
         if overview in page.refs:
             issues.append(f"{name}: CSCI 367 is part of Pixel Progression, not a separate project")
         for card in cards:
