@@ -1,4 +1,5 @@
 """Check the Git index, including staged edits, before publishing the static site."""
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -27,6 +28,8 @@ class Page(HTMLParser):
         self.list_items = []
         self.active_lists = []
         self.sources = {}
+        self.directory_links = []
+        self.awaiting_entry = False
         self.directory_entry = None
         self.feed(text)
         self.close()
@@ -57,8 +60,12 @@ class Page(HTMLParser):
         # Pair the project and source links within each directory entry.
         if "archive-item" in data.get("class", "").split():
             self.directory_entry = None
+            self.awaiting_entry = True
         if tag == "a" and data.get("href"):
             href = data["href"]
+            if self.awaiting_entry:
+                self.directory_links.append(href)
+                self.awaiting_entry = False
             if href.startswith("https://github.com/") and "on GitHub" in data.get("aria-label", ""):
                 self.sources[self.directory_entry] = href
             else:
@@ -147,8 +154,12 @@ def main():
 
     home = pages["index.html"].cards
     cards = pages["projects.html"].cards
-    if len(cards) < 50 or len(set(cards)) != len(cards) or "" in cards:
-        issues.append("Expected at least 50 distinct project destinations")
+    if len(cards) < 49 or len(set(cards)) != len(cards) or "" in cards:
+        issues.append("Expected at least 49 distinct project destinations")
+    overview = "supporting/csci367-game-systems.html"
+    game = "featured/pixel-progression.html"
+    if game not in home or "../" + overview not in pages[game].refs:
+        issues.append("Keep the CSCI 367 overview linked from featured Pixel Progression")
     if len(home) < 16 or sorted(home) != sorted(c for c in cards if c.startswith("featured/")):
         issues.append("Featured project sets differ or a featured project is missing")
     # Featured previews should stay in sync when an app changes its interface.
@@ -158,13 +169,18 @@ def main():
             issues.append(f"{card}: missing or inconsistent featured preview")
     for name in ("projects.html", "archive.html"):
         page = pages[name]
+        if overview in page.refs:
+            issues.append(f"{name}: CSCI 367 is part of Pixel Progression, not a separate project")
         for card in cards:
-            if page.refs.count(card) <= page.cards.count(card):
-                issues.append(f"{name}: missing directory entry for {card}")
+            if page.directory_links.count(card) != 1:
+                issues.append(f"{name}: expected one directory entry for {card}")
     sources = pages["projects.html"].sources
     if sources != pages["archive.html"].sources:
         issues.append("GitHub links differ between the project directory and archive")
-    if len(sources) < 36 or not set(sources).issubset(cards):
+    for url, count in Counter(sources.values()).items():
+        if count > 1:
+            issues.append(f"Multiple projects share a GitHub source: {url}")
+    if len(sources) < 35 or not set(sources).issubset(cards):
         issues.append("Missing or unmatched GitHub project links")
     # Verify the source handoff across the directories and both résumé formats.
     project_sources = {
@@ -173,7 +189,13 @@ def main():
         "plu-club-hub": "https://github.com/Kainanigames/plu-club-hub",
     }
     resume = pages["resume/resume2026.html"]
-    # Two case studies can describe one project and share a single source link.
+    # The master résumé groups related technical pages under a single project.
+    if not any("../" + game in links and "../" + overview in links for links in resume.list_items):
+        issues.append("Keep the CSCI 367 overview in the Pixel Progression résumé entry")
+    for links in resume.list_items:
+        related = [card for card in cards if "../" + card in links]
+        if len(related) > 1:
+            issues.append(f"Multiple reel cards for one résumé project: {related}")
     for card in cards:
         entries = [links for links in resume.list_items if "../" + card in links]
         if len(entries) != 1:
