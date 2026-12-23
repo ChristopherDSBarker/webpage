@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Christopher Barker | Web Resume</title>
+    <title>Christopher Barker | Master Résumé</title>
     <link rel="stylesheet" href="../css/styles.css">
     <style>
       body {
@@ -89,6 +89,11 @@
         margin-bottom: 16px;
       }
 
+      .skill-lines + .resume-item,
+      .career-summary {
+        margin-top: 18px;
+      }
+
       .career-summary {
         margin-bottom: 18px;
       }
@@ -148,7 +153,7 @@
     <nav class="nav" aria-label="Resume navigation"><a href="../index.html">← Portfolio</a><a href="christopher-barker-resume.pdf" download>Download one-page PDF</a></nav>
     <article class="resume-document">
       <header>
-        <p class="resume-kicker">Frontend developer &amp; designer</p>
+        <p class="resume-kicker">Master résumé · Career history</p>
         <h1>Christopher Barker</h1>
         <p class="resume-subtitle">I’m a frontend developer and designer with a BA from Pacific Lutheran University. I built a searchable campus club directory in React and developed Python and PHP tools for reviewing classroom transcripts.</p>
         <div class="resume-contact">
@@ -158,119 +163,26 @@
           <a href="https://github.com/ChristopherDSBarker" target="_blank" rel="noopener">GitHub · ChristopherDSBarker</a>
         </div>
         <nav class="resume-contact" aria-label="Résumé sections">
-          <a href="#experience">Experience</a>
-          <a href="#education">Education</a>
-          <a href="#training">Training</a>
-          <a href="#recognition">Recognition</a>
+          <a href="#earlier-experience">2011–2017</a>
+          <a href="#education">2017–2023</a>
+          <a href="#experience">2024–2025</a>
+          <a href="#recognition">2026</a>
+          <a href="#additional-work">Additional work</a>
           <a href="#skills">Skills</a>
-          <a href="#earlier-experience">Earlier experience</a>
           <a href="#projects">Projects</a>
         </nav>
       </header>
 
-      <section class="resume-section" id="experience">
-        <h2>Work and research experience</h2>
-        <div class="resume-item">
-          <div class="resume-row"><span>Undergraduate Research Assistant · Pacific Lutheran University</span><span>June 2025 – December 2026</span></div>
-          <ul>
-            <li>Built Python and PHP tools as the primary developer of <a href="../featured/speakcraft.html">SpeakCraft</a>. Reviewers can import lecture transcripts, check which quotations AI models found, and evaluate the categories they assigned.</li>
-            <li>Helped Tyee High School students play the DS/AI Club’s <a href="https://renzhitech.com/dsai/index.php/club/human-or-ai">Human or AI?</a> during <a href="../featured/speakcraft.html#steampire">STEAMpire EXPO 2026: Powering Pathways</a>.</li>
-            <li>Served as the sole developer and researcher on the <a href="../featured/protein-ai-pipeline.html">protein visualization project</a>. Converted ESM-3 embeddings into similarity maps and compared BLIP-2 captions with Gene Ontology definitions.</li>
-          </ul>
-        </div>
-        <div class="resume-item">
-          <div class="resume-row"><span>PC Technician · Pacific Lutheran University</span><span>August 2024 – June 2025</span></div>
-          <p>Troubleshot hardware and software issues for campus users and mentored new student technicians in the PLU PC Shop.</p>
-        </div>
-        <div class="resume-item">
-          <div class="resume-row"><span>UX/UI Design Intern · TestUnlimited.com</span><span>January – March 2024</span></div>
-          <p>Turned sketches into high-fidelity product page designs, revised layouts and graphics, and worked with engineers to implement the approved designs.</p>
-        </div>
-      </section>
-
-      <section class="resume-section" id="education">
-        <h2>Education</h2>
-        <div class="resume-item">
-          <div class="resume-row"><span>Pacific Lutheran University</span><span>February 2024 – December 2026 · Tacoma, WA</span></div>
-          <p>Bachelor of Arts, Individualized Major in Web Development and Interactive Design</p>
-        </div>
-        <div class="resume-item" id="tcc">
-          <div class="resume-row"><span>Tacoma Community College</span><span>June 2017 – June 2022 · Tacoma, WA</span></div>
-          <p>Associate of Arts, Direct Transfer Agreement</p>
-        </div>
-      </section>
-
-      <section class="resume-section" id="training">
-        <h2>Research training</h2>
-        <div class="resume-item">
-          <div class="resume-row"><span>CITI Program · Human Research</span><span>Pacific Lutheran University</span></div>
-          <p>Social / Behavioral Investigators and Key Personnel · Stage 1, Basic Course</p>
-          <p>Completed October 15, 2026 · Expires October 15, 2030</p>
-        </div>
-      </section>
-
-      <section class="resume-section" id="recognition">
-        <h2>Awards and conference recognition</h2>
-        <div class="skill-lines">
-          <p><strong><a href="../featured/financial-reporting-risk.html#award">Second Place Award</a></strong> — AI Financial Reporting Risk Detection Competition, Pacific Lutheran University · Group 5 · Fall 2026</p>
-          <p><strong><a href="../featured/protein-ai-pipeline.html#icibm">ICIBM 2026</a></strong> — The International Conference on Intelligent Biology and Medicine selected my protein visualization research for a flash talk. Dr. Renzhi Cao represented me in New York. <a href="../assets/supporting/design/protein-function-icibm-2026.pdf">ICIBM research poster (PDF)</a></p>
-          <p><strong>First Generation Fellow</strong> · University of Washington Tacoma · June 2023</p>
-          <p><strong>Outstanding Student Award</strong> · Tacoma Community College · 2022–2023</p>
-        </div>
-      </section>
-
-      <section class="resume-section" id="skills">
-        <h2>Technical skills</h2>
-        <div class="skill-lines">
-          <p><strong>Frontend</strong> · HTML5, CSS3, JavaScript, React, Material UI</p>
-          <p><strong>Applied AI and data</strong> · Python, Streamlit, OpenAI API, ESM-3, BLIP-2, R, data visualization</p>
-          <p><strong>Programming and APIs</strong> · PHP, Node.js, Discord.js, FastAPI, REST APIs, Java, JSON</p>
-          <p><strong>Design and development tools</strong> · Figma, Git, GitHub, Docker, JUnit, VS Code, IntelliJ</p>
-        </div>
-      </section>
-
       <section class="resume-section" id="earlier-experience">
-        <h2>Earlier experience and community service</h2>
-        <p class="career-summary">After graduating from Mount Tahoma High School in 2011, I worked in food service, retail, and event security. At Best Buy, I helped customers compare computers. I started at <a href="#tcc">Tacoma Community College</a> in June 2017, the month I finished at Best Buy.</p>
+        <h2>2011–2017 · High school and early work</h2>
         <div class="resume-item">
-          <h3 class="resume-row">Technology and sales</h3>
-          <div class="resume-row"><span>Computer Sales Consultant · Best Buy</span><span>June 2016 – June 2017</span></div>
+          <div class="resume-row"><span>JROTC · Mount Tahoma High School</span><span>Class of 2011</span></div>
           <p>Tacoma, WA</p>
           <ul>
-            <li>Completed product assessments covering current and upcoming computers.</li>
-            <li>Explained differences between computer models to customers while working toward sales goals.</li>
+            <li>Completed more than 300 hours of community service through JROTC. Tutored students weekly at Fern Hill.</li>
+            <li>Supported Mount Tahoma High School events and participated in community events, including the Daffodil Parade.</li>
           </ul>
-          <p><strong>Skills</strong> · Technical communication · Product knowledge · Sales</p>
-        </div>
-        <div class="resume-item">
-          <h3 class="resume-row">Hospitality and public safety</h3>
-          <div class="resume-row"><span>Event Security and Alcohol Enforcement · Staff Pro</span><span>September – December 2016</span></div>
-          <p>Seattle, WA · Intermittent work</p>
-          <ul>
-            <li>Supported stadium security and directed guests to facilities and services.</li>
-            <li>Earned a promotion to alcohol enforcement and helped document incidents during events.</li>
-            <li>Followed event procedures when assisting intoxicated guests.</li>
-          </ul>
-          <p><strong>Skills</strong> · Situational awareness · Incident documentation · Conflict management</p>
-        </div>
-        <div class="resume-item">
-          <div class="resume-row"><span>Bartender · Unicorn Sports Bar</span><span>March – August 2015</span></div>
-          <p>Ruston, WA</p>
-          <ul>
-            <li>Served guests and checked identification to verify drinking age.</li>
-            <li>Followed food and beverage service regulations.</li>
-          </ul>
-          <p><strong>Skills</strong> · Customer relations · Regulatory compliance · Attention to detail</p>
-        </div>
-        <div class="resume-item">
-          <h3 class="resume-row">Customer service and operations</h3>
-          <div class="resume-row"><span>Cashier · Pick-N-Pull</span><span>December 2013 – March 2014</span></div>
-          <p>Lakewood, WA</p>
-          <ul>
-            <li>Processed payments, issued receipts, and answered questions about company policies.</li>
-            <li>Helped keep the checkout area safe and running efficiently.</li>
-          </ul>
-          <p><strong>Skills</strong> · Transaction accuracy · Customer service · Workplace safety</p>
+          <p><strong>Skills</strong> · Leadership · Tutoring · Teamwork · Community engagement</p>
         </div>
         <div class="resume-item">
           <div class="resume-row"><span>Cashier · Jack in the Box</span><span>September – December 2012</span></div>
@@ -282,22 +194,118 @@
           <p><strong>Skills</strong> · Communication · Teamwork · Time management</p>
         </div>
         <div class="resume-item">
-          <h3 class="resume-row">Independent delivery</h3>
+          <div class="resume-row"><span>Cashier · Pick-N-Pull</span><span>December 2013 – March 2014</span></div>
+          <p>Lakewood, WA</p>
+          <ul>
+            <li>Processed payments, issued receipts, and answered questions about company policies.</li>
+            <li>Helped keep the checkout area safe and running efficiently.</li>
+          </ul>
+          <p><strong>Skills</strong> · Transaction accuracy · Customer service · Workplace safety</p>
+        </div>
+        <div class="resume-item">
+          <div class="resume-row"><span>Bartender · Unicorn Sports Bar</span><span>March – August 2015</span></div>
+          <p>Ruston, WA</p>
+          <ul>
+            <li>Served guests and checked identification to verify drinking age.</li>
+            <li>Followed food and beverage service regulations.</li>
+          </ul>
+          <p><strong>Skills</strong> · Customer relations · Regulatory compliance · Attention to detail</p>
+        </div>
+        <div class="resume-item">
+          <div class="resume-row"><span>Computer Sales Consultant · Best Buy</span><span>June 2016 – June 2017</span></div>
+          <p>Tacoma, WA</p>
+          <ul>
+            <li>Completed product assessments covering current and upcoming computers.</li>
+            <li>Explained differences between computer models to customers while working toward sales goals.</li>
+          </ul>
+          <p><strong>Skills</strong> · Technical communication · Product knowledge · Sales</p>
+        </div>
+        <div class="resume-item">
+          <div class="resume-row"><span>Event Security and Alcohol Enforcement · Staff Pro</span><span>September – December 2016</span></div>
+          <p>Seattle, WA · Intermittent work</p>
+          <ul>
+            <li>Supported stadium security and directed guests to facilities and services.</li>
+            <li>Earned a promotion to alcohol enforcement and helped document incidents during events.</li>
+            <li>Followed event procedures when assisting intoxicated guests.</li>
+          </ul>
+          <p><strong>Skills</strong> · Situational awareness · Incident documentation · Conflict management</p>
+        </div>
+        <p class="career-summary">I worked intermittent stadium shifts while selling computers at Best Buy. In June 2017, I finished at Best Buy and started at <a href="#tcc">Tacoma Community College</a>.</p>
+      </section>
+
+      <section class="resume-section" id="education">
+        <h2>2017–2023 · College and academic honors</h2>
+        <div class="resume-item" id="tcc">
+          <div class="resume-row"><span>Tacoma Community College</span><span>June 2017 – June 2022 · Tacoma, WA</span></div>
+          <p>Associate of Arts, Direct Transfer Agreement</p>
+        </div>
+        <div class="skill-lines">
+          <p><strong>Outstanding Student Award</strong> · Tacoma Community College · 2022–2023</p>
+          <p><strong>First Generation Fellow</strong> · University of Washington Tacoma · June 2023</p>
+        </div>
+      </section>
+
+      <section class="resume-section" id="experience">
+        <h2>2024–2025 · Design, campus IT, and research</h2>
+        <div class="resume-item">
+          <div class="resume-row"><span>UX/UI Design Intern · TestUnlimited.com</span><span>January – March 2024</span></div>
+          <p>Turned sketches into high-fidelity product page designs, revised layouts and graphics, and worked with engineers to implement the approved designs.</p>
+        </div>
+        <div class="resume-item">
+          <div class="resume-row"><span>Pacific Lutheran University</span><span>February 2024 – December 2026 · Tacoma, WA</span></div>
+          <p>Began an individualized major in Web Development and Interactive Design. <a href="#graduation">December 2026 graduation</a>.</p>
+        </div>
+        <div class="resume-item">
+          <div class="resume-row"><span>PC Technician · Pacific Lutheran University</span><span>August 2024 – June 2025</span></div>
+          <p>Troubleshot hardware and software issues for campus users and mentored new student technicians in the PLU PC Shop.</p>
+        </div>
+        <div class="resume-item">
+          <div class="resume-row"><span>Undergraduate Research Assistant · Pacific Lutheran University</span><span>June 2025 – December 2026</span></div>
+          <ul>
+            <li>Built Python and PHP tools as the primary developer of <a href="../featured/speakcraft.html">SpeakCraft</a>. Reviewers can import lecture transcripts, check which quotations AI models found, and evaluate the categories they assigned.</li>
+            <li>Served as the sole developer and researcher on the <a href="../featured/protein-ai-pipeline.html">protein visualization project</a>. Converted ESM-3 embeddings into similarity maps and compared BLIP-2 captions with Gene Ontology definitions.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-section" id="recognition">
+        <h2>2026 · Research, outreach, and graduation</h2>
+        <div class="skill-lines">
+          <p><strong>Community outreach</strong> — Helped Tyee High School students play the DS/AI Club’s <a href="https://renzhitech.com/dsai/index.php/club/human-or-ai">Human or AI?</a> during <a href="../featured/speakcraft.html#steampire">STEAMpire EXPO 2026: Powering Pathways</a>.</p>
+          <p><strong><a href="../featured/protein-ai-pipeline.html#icibm">ICIBM 2026</a></strong> — The International Conference on Intelligent Biology and Medicine selected my protein visualization research for a flash talk. Dr. Renzhi Cao represented me in New York. <a href="../assets/supporting/design/protein-function-icibm-2026.pdf">ICIBM research poster (PDF)</a></p>
+        </div>
+        <div class="resume-item" id="training">
+          <div class="resume-row"><span>CITI Program · Human Research</span><span>Pacific Lutheran University</span></div>
+          <p>Social / Behavioral Investigators and Key Personnel · Stage 1, Basic Course</p>
+          <p>Completed October 15, 2026 · Expires October 15, 2030</p>
+        </div>
+        <div class="skill-lines">
+          <p><strong><a href="../featured/financial-reporting-risk.html#award">Second Place Award</a></strong> — AI Financial Reporting Risk Detection Competition, Pacific Lutheran University · Group 5 · Fall 2026</p>
+        </div>
+        <div class="resume-item" id="graduation">
+          <div class="resume-row"><span>Pacific Lutheran University</span><span>December 2026</span></div>
+          <p>Bachelor of Arts, Individualized Major in Web Development and Interactive Design</p>
+        </div>
+      </section>
+
+      <section class="resume-section" id="additional-work">
+        <h2>Additional work</h2>
+        <div class="resume-item">
           <div class="resume-row"><span>Delivery Driver · Uber Eats</span><span>Intermittent work</span></div>
           <ul>
             <li>Planned routes and managed pickup and delivery times independently.</li>
           </ul>
           <p><strong>Skills</strong> · Independent work · Time management · Navigation</p>
         </div>
-        <div class="resume-item">
-          <h3 class="resume-row">Community service and leadership</h3>
-          <div class="resume-row"><span>JROTC · Mount Tahoma High School</span><span>Class of 2011</span></div>
-          <p>Tacoma, WA</p>
-          <ul>
-            <li>Completed more than 300 hours of community service through JROTC. Tutored students weekly at Fern Hill.</li>
-            <li>Supported Mount Tahoma High School events and participated in community events, including the Daffodil Parade.</li>
-          </ul>
-          <p><strong>Skills</strong> · Leadership · Tutoring · Teamwork · Community engagement</p>
+      </section>
+
+      <section class="resume-section" id="skills">
+        <h2>Technical skills</h2>
+        <div class="skill-lines">
+          <p><strong>Frontend</strong> · HTML5, CSS3, JavaScript, React, Material UI</p>
+          <p><strong>Applied AI and data</strong> · Python, Streamlit, OpenAI API, ESM-3, BLIP-2, R, data visualization</p>
+          <p><strong>Programming and APIs</strong> · PHP, Node.js, Discord.js, FastAPI, REST APIs, Java, JSON</p>
+          <p><strong>Design and development tools</strong> · Figma, Git, GitHub, Docker, JUnit, VS Code, IntelliJ</p>
         </div>
       </section>
 
