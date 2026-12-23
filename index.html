@@ -9,7 +9,7 @@
       content="Christopher Barker’s portfolio spans AI research, frontend development, and interactive design. Explore SpeakCraft, protein visualization, web apps, and games."
     />
     <title>Christopher Barker | AI Research, Web Development &amp; Design</title>
-    <link rel="stylesheet" href="css/styles.css?v=20261222" />
+    <link rel="stylesheet" href="css/styles.css?v=20261222b" />
   </head>
   <body class="home-page">
     <header class="site-header">
@@ -52,11 +52,13 @@
           </div>
           <div class="hero-image" role="group" aria-label="Portfolio project preview collage">
             <a class="hero-preview speakcraft-preview" href="featured/speakcraft.html">
+              <!-- The collage slot is wide on phones and tall beside the two posters. -->
               <picture>
-                <source media="(max-width: 620px)" srcset="images/thumbnails/username-entry-desktop.png" />
+                <source media="(max-width: 620px)" srcset="images/thumbnails/username-entry-desktop.png?v=c0d471a" />
+                <source media="(min-width: 881px)" srcset="images/thumbnails/username-entry-tall.png?v=c0d471a" />
                 <img
-                  src="images/thumbnails/username-entry-mobile.png"
-                  alt="SpeakCraft project — Instructor Talk demo entry screen"
+                  src="images/thumbnails/username-entry-mobile.png?v=c0d471a"
+                  alt="SpeakCraft — Human or AI? Classroom quote activity with instructions for choosing a nickname"
                 />
               </picture>
             </a>
@@ -110,8 +112,8 @@
             <a class="project-card" href="featured/speakcraft.html">
               <img
                 class="thumb light-artifact-thumb"
-                src="images/thumbnails/username-entry-desktop.png"
-                alt="Instructor Talk demo entry screen"
+                src="images/thumbnails/username-entry-desktop.png?v=c0d471a"
+                alt="Human or AI? Classroom quote activity with instructions for choosing a nickname"
               />
               <div class="project-body">
                 <h3>SpeakCraft</h3>

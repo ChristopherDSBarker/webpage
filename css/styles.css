@@ -390,7 +390,9 @@ p {
 }
 
 .hero-image .speakcraft-preview img {
-  object-position: center 40%;
+  object-fit: contain;
+  object-position: center top;
+  background: #f6f3ec;
 }
 
 .hero-image .poster-preview img {
