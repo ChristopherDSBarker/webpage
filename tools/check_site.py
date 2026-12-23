@@ -114,9 +114,14 @@ def main():
         "protein-ai-pipeline": "https://github.com/Cao-Labs/lutesAI2025/tree/main/ChrisB",
         "plu-club-hub": "https://github.com/Kainanigames/plu-club-hub",
     }
+    resume = pages["resume/resume2026.html"]
+    for card in cards:
+        if "../" + card not in resume.refs:
+            issues.append(f"{card}: missing from web résumé")
+        if card in sources and resume.sources.get("../" + card) != sources[card]:
+            issues.append(f"{card}: web résumé GitHub link differs from directory")
     for slug, url in project_sources.items():
         card = f"featured/{slug}.html"
-        resume = pages["resume/resume2026.html"]
         if sources.get(card) != url or url not in resume.refs or "../" + card not in resume.refs:
             issues.append(f"{slug}: check repository and web résumé links")
         public_url = "https://christopherdsbarker.github.io/webpage/" + card

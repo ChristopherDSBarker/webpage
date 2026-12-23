@@ -23,6 +23,7 @@
         box-shadow: var(--shadow);
         position: relative;
         overflow: hidden;
+        overflow-wrap: anywhere;
       }
 
       .resume-document::before,
@@ -141,52 +142,61 @@
       <header>
         <p class="resume-kicker">Frontend developer &amp; designer</p>
         <h1>Christopher Barker</h1>
-        <p class="resume-subtitle">Pacific Lutheran University graduate with a BA in Web Development and Interactive Design. I build interactive web applications and use Python to visualize research data.</p>
+        <p class="resume-subtitle">I build web applications and research tools with React, Python, and PHP. I graduated from Pacific Lutheran University in December 2026 with an individualized BA in Web Development and Interactive Design.</p>
         <div class="resume-contact">
           <span>Tacoma, WA</span>
           <a href="mailto:Christopher.Barker@plu.edu">Christopher.Barker@plu.edu</a>
           <a href="https://www.linkedin.com/in/christopher-barker-/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/ChristopherDSBarker" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/ChristopherDSBarker" target="_blank" rel="noopener">GitHub · ChristopherDSBarker</a>
         </div>
+        <nav class="resume-contact" aria-label="Résumé sections">
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#training">Training</a>
+          <a href="#recognition">Recognition</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+        </nav>
       </header>
 
-      <section class="resume-section">
-        <h2>Portfolio projects</h2>
+      <section class="resume-section" id="experience">
+        <h2>Work and research experience</h2>
         <div class="resume-item">
+          <div class="resume-row"><span>Undergraduate Research Assistant · Pacific Lutheran University</span><span>June 2025 – December 2026</span></div>
           <ul>
-            <li><a href="../featured/speakcraft.html">SpeakCraft</a> — As the main software developer, I built the Instructor Talk review workspace and a fictional practice round using Python and PHP. I helped Tyee High School students play <a href="https://renzhitech.com/dsai/index.php/club/human-or-ai">Human or AI?</a> on the DS/AI Club portal during <a href="../featured/speakcraft.html#steampire">STEAMpire EXPO 2026: Powering Pathways</a>. <a href="https://github.com/Cao-Labs/SpeakCraft/tree/everyone_demo">GitHub · Cao-Labs · everyone_demo (access required)</a></li>
-            <li><a href="../featured/plu-club-hub.html">PLU Club Hub</a> — built the React homepage, searchable directory and club profiles. Wrote a shared API client to combine event and meeting records, handle missing data and distinguish empty results from errors. Prototyped calendar views and a FastAPI endpoint for single-event downloads. <a href="https://github.com/Kainanigames/plu-club-hub">GitHub · Kainanigames · PLU Club Hub (access required)</a></li>
-            <li><a href="../supporting/plu-walking-map.html">PLU Walking Map</a> — implemented camera tracking and collision checks on an interactive campus map using JavaScript and Canvas.</li>
-            <li><a href="../featured/protein-ai-pipeline.html" target="_blank" rel="noopener">Protein AI Pipeline</a> — I turned protein sequences into similarity maps, then compared AI-generated captions with Gene Ontology definitions. <a href="https://github.com/Cao-Labs/lutesAI2025/tree/main/ChrisB">GitHub · Cao-Labs · ChrisB</a></li>
-            <li><a href="../featured/pixel-progression.html" target="_blank" rel="noopener">Pixel Progression</a> — In our team’s platformer, players collect candy, unlock abilities, and save their progress between sessions.</li>
-            <li><a href="../featured/valorant-discord-bot.html" target="_blank" rel="noopener">Valorant Discord Bot</a> — The /valorant-profile command summarizes ranked matches and suggests plays to review. Select Details to see round counts.</li>
-            <li><a href="../featured/ai-caption-generator.html" target="_blank" rel="noopener">AI Caption Generator</a> — A Streamlit prototype drafts captions in a selected tone. Its image analysis step is a placeholder.</li>
-            <li><a href="../featured/html-resume-portfolio.html" target="_blank" rel="noopener">HTML Resume Portfolio</a> — An HTML and CSS résumé grew into this portfolio, with a full web résumé and a one-page PDF.</li>
-            <li><a href="../featured/grocery-retail-consumer-analytics.html" target="_blank" rel="noopener">Grocery Retail Consumer Analytics</a> — I compared weekday and weekend spending for grocery baskets with and without West Coast brands.</li>
-            <li><a href="../featured/opioid-prescribing-risk-analysis.html" target="_blank" rel="noopener">Opioid Prescribing Risk Analysis</a> — I compared Medicare Part D opioid prescribing patterns across provider types and regions.</li>
-            <li><a href="../featured/mabi-ai.html">Mabi AI</a> — XML rules tell a Mabinogi pet how to react to game events. The demo shows the rules in action.</li>
-            <li><a href="../featured/minesweeper-game.html">Minesweeper Game</a> — JavaScript tracks hidden mines, flags, and revealed tiles. See the gameplay demo or inspect the source.</li>
-            <li><a href="../featured/battleship-game.html">Battleship Game</a> — A Java console game tracks hits, misses, and remaining missiles on a 10×10 board.</li>
-            <li><a href="../featured/gan-discord-bot.html">GAN Discord Bot</a> — A Discord message containing “horse” triggers a generator trained on horse images from CIFAR-10.</li>
-            <li><a href="../featured/data-collab-room-studio.html">RoomStudio Design Consultation</a> — I reviewed the RoomStudio app, proposed three logo directions, and recommended changes to its layout tools.</li>
-            <li><a href="../featured/env-design.html">Mount Rainier Environmental Design</a> — An illustrated design board compares seasons, plants, and wildlife in Mount Rainier’s Paradise area.</li>
-            <li><a href="../featured/financial-reporting-risk.html">Financial Reporting Risk</a> — won second place with Group 5. We compared logistic regression and a random forest for screening financial reports.</li>
-            <li><a href="../supporting/praxis.html">Praxis Interview Transcription</a> — prepared seven transcripts for Sociology 387, reviewed timestamps and speaker labels, and flagged unclear speech.</li>
-            <li><a href="../supporting/cs330-model-comparison.html">PCA and SVM Model Comparison</a> — evaluated six configurations on a validation split that kept companies separate.</li>
-            <li><a href="../supporting/seattle-phoenix-weather.html">Seattle and Phoenix Weather</a> — matched 52 weekly readings per station and visualized temperature differences with Python.</li>
-            <li><a href="../projects.html#supporting-reel">Supporting work</a> — additional programming, design, and media projects.</li>
+            <li>As the main software developer for <a href="../featured/speakcraft.html">SpeakCraft</a>, I built Python and PHP tools to import lecture transcripts, review quotations, and check how AI models categorized them.</li>
+            <li>Built a separate practice game using fictional examples. I helped students play <a href="https://renzhitech.com/dsai/index.php/club/human-or-ai">Human or AI?</a> at Tyee High School during <a href="../featured/speakcraft.html#steampire">STEAMpire EXPO 2026: Powering Pathways</a>.</li>
+            <li>As the sole developer and researcher on the <a href="../featured/protein-ai-pipeline.html">protein visualization project</a>, I converted ESM-3 embeddings into similarity maps and compared BLIP-2 captions with Gene Ontology definitions.</li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <div class="resume-row"><span>PC Technician · Pacific Lutheran University</span><span>August 2024 – June 2025</span></div>
+          <p>Diagnosed hardware and software problems in the PLU PC Shop, assisted campus users, and mentored new student technicians.</p>
+        </div>
+        <div class="resume-item">
+          <div class="resume-row"><span>UX/UI Design Intern · TestUnlimited.com</span><span>January – March 2024</span></div>
+          <p>Turned sketches into high-fidelity product page designs, revised layouts and graphics, and worked with engineers to implement the approved designs.</p>
+        </div>
+        <div class="resume-item">
+          <h3 class="resume-row">Earlier experience</h3>
+          <ul>
+            <li>Computer Sales Consultant · Best Buy, Tacoma, WA · June 2016 – June 2017</li>
+            <li>Event Security, promoted to Alcohol Enforcement · Staff Pro, Seattle, WA · September – December 2016</li>
+            <li>Bartender · Unicorn Sports Bar, Ruston, WA · March – August 2015</li>
+            <li>Cashier · Pick-N-Pull, Lakewood, WA · December 2013 – March 2014</li>
+            <li>Cashier · Jack in the Box, Tacoma, WA · September – December 2012</li>
           </ul>
         </div>
       </section>
 
-      <section class="resume-section">
+      <section class="resume-section" id="education">
         <h2>Education</h2>
         <div class="resume-item">
-          <div class="resume-row"><span>Pacific Lutheran University</span><span>February 2024 – December 2026 / Tacoma, WA</span></div>
+          <div class="resume-row"><span>Pacific Lutheran University</span><span>February 2024 – December 2026 · Tacoma, WA</span></div>
           <p>Bachelor of Arts, Individualized Major in Web Development and Interactive Design</p>
         </div>
         <div class="resume-item">
-          <div class="resume-row"><span>Tacoma Community College</span><span>June 2017 - June 2022 / Tacoma, WA</span></div>
+          <div class="resume-row"><span>Tacoma Community College</span><span>June 2017 – June 2022 · Tacoma, WA</span></div>
           <p>Associate of Arts, Direct Transfer Agreement</p>
         </div>
       </section>
@@ -200,84 +210,108 @@
         </div>
       </section>
 
-      <section class="resume-section">
-        <h2>Technical Activities</h2>
-        <div class="resume-item">
-          <div class="resume-row"><span>UX/UI Design Intern / TestUnlimited.com</span><span>January 2024 - March 2024</span></div>
-          <ul>
-            <li>Converted sketches into UI blueprints and high-fidelity design deliverables.</li>
-            <li>Redesigned product page layouts and visual assets to improve usability and clarity.</li>
-            <li>Worked with engineering to implement frontend updates that matched approved designs.</li>
-          </ul>
-        </div>
-        <div class="resume-item">
-          <div class="resume-row"><span><a href="../supporting/derailed.html">Derailed</a> / React, CSS, JavaScript, JSON</span><span>June 2025 - September 2025</span></div>
-          <ul>
-            <li>Built a browser game interface with React, JavaScript, CSS, and JSON-based state data.</li>
-            <li>Designed responsive game controls for browser-based play.</li>
-            <li>Implemented player movement, collision logic, and state updates for gameplay interactions.</li>
-          </ul>
-        </div>
-        <div class="resume-item">
-          <div class="resume-row"><span><a href="../featured/grocery-retail-consumer-analytics.html">Grocery Retail Consumer Analytics</a> / Python</span><span>March 2026</span></div>
-          <ul>
-            <li>Grouped grocery purchases by transaction and compared weekend and weekday baskets in Python.</li>
-            <li>Charted spending and product variety for baskets with and without West Coast brands.</li>
-          </ul>
-        </div>
-        <div class="resume-item">
-          <div class="resume-row"><span>AI Protein Sequence Visualization / Python, ESM-3, BLIP-2</span><span>June 2025 – December 2026</span></div>
-          <ul>
-            <li>Built a Python research pipeline using ESM-3 and BLIP-2 to generate visual embeddings and natural language captions from protein sequences.</li>
-            <li>Evaluated embedding-based similarity across protein pairs to support function inference and research interpretation.</li>
-          </ul>
-        </div>
-        <div class="resume-item">
-          <div class="resume-row"><span><a href="../featured/valorant-discord-bot.html">Valorant Discord Bot</a> / Node.js, JavaScript, Discord.js, REST API</span><span>May 2026 – June 2026</span></div>
-          <ul>
-            <li>Built a Discord slash-command bot that retrieves Valorant player profiles, rank, RR trends, recent match history, and combat statistics.</li>
-            <li>Integrated external API data and formatted results into readable Discord embeds for competitive performance review.</li>
-            <li>Added error handling and iterative stat refinement for missing profiles, API responses, and rank-tracking edge cases.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="resume-section">
-        <h2>Work And Research Experience</h2>
-        <div class="resume-item">
-          <div class="resume-row"><span>Undergraduate Research Assistant / Pacific Lutheran University</span><span>June 2025 – December 2026</span></div>
-          <ul>
-            <li>Developed a multimodal AI pipeline combining protein embeddings, image captioning, and similarity analysis for protein function inference.</li>
-            <li>Converted ESM-3 embeddings into similarity maps, generated captions with BLIP-2, and compared them with Gene Ontology definitions.</li>
-            <li>Served as the sole developer and researcher on the protein visualization project selected for a flash talk at the International Conference on Intelligent Biology and Medicine (ICIBM 2026).</li>
-          </ul>
-        </div>
-        <div class="resume-item">
-          <div class="resume-row"><span>PC Technician / Pacific Lutheran University</span><span>August 2024 - June 2025</span></div>
-          <ul>
-            <li>Troubleshot hardware and software issues, supported campus users, and mentored new student workers.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="resume-section">
-        <h2>Achievements And Awards</h2>
+      <section class="resume-section" id="recognition">
+        <h2>Awards and conference recognition</h2>
         <div class="skill-lines">
           <p><strong><a href="../featured/financial-reporting-risk.html#award">Second Place Award</a></strong> — AI Financial Reporting Risk Detection Competition, Pacific Lutheran University · Group 5 · Fall 2026</p>
-          <p><strong><a href="../featured/protein-ai-pipeline.html#icibm">ICIBM 2026</a></strong> — I was the sole developer and researcher on the protein visualization project selected for a flash talk. Dr. Renzhi Cao represented me in New York. <a href="../assets/supporting/design/protein-function-icibm-2026.pdf">Research poster (PDF)</a></p>
-          <p><strong>Dean's List</strong> / University of Washington, Tacoma / June 2024 - Current</p>
-          <p><strong>First Generation Fellow</strong> / University of Washington, Tacoma / June 2023</p>
-          <p><strong>Outstanding Student Award</strong> / Tacoma Community College / 2022 - 2023</p>
+          <p><strong><a href="../featured/protein-ai-pipeline.html#icibm">ICIBM 2026</a></strong> — The International Conference on Intelligent Biology and Medicine selected my protein visualization research for a flash talk. Dr. Renzhi Cao represented me in New York. <a href="../assets/supporting/design/protein-function-icibm-2026.pdf">ICIBM research poster (PDF)</a></p>
+          <p><strong>First Generation Fellow</strong> · University of Washington Tacoma · June 2023</p>
+          <p><strong>Outstanding Student Award</strong> · Tacoma Community College · 2022–2023</p>
         </div>
       </section>
 
-      <section class="resume-section">
+      <section class="resume-section" id="skills">
         <h2>Technical Skills</h2>
         <div class="skill-lines">
-          <p><strong>Frontend:</strong> HTML5, CSS3, JavaScript, PHP, React, Material UI</p>
+          <p><strong>Frontend:</strong> HTML5, CSS3, JavaScript, React, Material UI</p>
           <p><strong>Applied AI &amp; Data:</strong> Python, Streamlit, OpenAI API, ESM-3, BLIP-2, R, data visualization</p>
-          <p><strong>Programming:</strong> Node.js, Discord.js, REST API, Java, JSON, JUnit</p>
+          <p><strong>Programming:</strong> PHP, Node.js, Discord.js, REST APIs, Java, JSON, JUnit</p>
           <p><strong>Tools:</strong> Git, GitHub, Figma, VS Code, Docker, IntelliJ</p>
+        </div>
+      </section>
+
+      <section class="resume-section" id="projects">
+        <h2>Portfolio projects</h2>
+        <div class="resume-item"><a href="../projects.html">Browse the illustrated project gallery</a></div>
+        <div class="resume-item">
+          <h3 class="resume-row">Research and applied AI</h3>
+          <ul>
+            <li><a href="../featured/speakcraft.html">SpeakCraft</a> — Designed a ten-card practice round that records confidence before each choice and keeps practice separate from research. <a href="https://github.com/Cao-Labs/SpeakCraft/tree/everyone_demo" aria-label="View SpeakCraft on GitHub (access required)">GitHub (access required)</a></li>
+            <li><a href="../featured/protein-ai-pipeline.html">Protein AI Pipeline</a> — Built a Python pipeline to visualize similarity between protein sequences and evaluate AI-generated descriptions. <a href="https://github.com/Cao-Labs/lutesAI2025/tree/main/ChrisB" aria-label="View Protein AI Pipeline on GitHub">GitHub</a></li>
+            <li><a href="../featured/financial-reporting-risk.html">Financial Reporting Risk</a> — Our team compared logistic regression and random forest models to flag financial reports for review. Group 5 placed second at PLU. <a href="https://github.com/ChristopherDSBarker/for_fraud" aria-label="View Financial Reporting Risk on GitHub">GitHub</a></li>
+            <li><a href="../supporting/praxis.html">Praxis Interview Transcription</a> — Prepared seven interview transcripts for Sociology 387, checked timestamps and speaker labels, and flagged unclear passages.</li>
+            <li><a href="../assets/supporting/data/llm-bias-report.md">LLM Bias Detection Classifier</a> — A text classifier using TF-IDF and logistic regression predicted one class for all six test examples. It got two right. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/train_bias_classifier.py" aria-label="View LLM Bias Detection Classifier on GitHub">GitHub</a></li>
+            <li><a href="../featured/ai-caption-generator.html">AI Caption Generator</a> — Built a Streamlit prototype that drafts captions in a selected tone. Image analysis remains a placeholder. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/ai-caption/vibe_caption_generator.py" aria-label="View AI Caption Generator on GitHub">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <h3 class="resume-row">Web applications and bots</h3>
+          <ul>
+            <li><a href="../featured/plu-club-hub.html">PLU Club Hub</a> — Built the React homepage, searchable directory, club profiles, and shared API client. Handled missing records and request failures. Prototyped week and month views and single-event calendar exports with FastAPI. <a href="https://github.com/Kainanigames/plu-club-hub" aria-label="View PLU Club Hub on GitHub (access required)">GitHub (access required)</a></li>
+            <li><a href="../supporting/plu-walking-map.html">PLU Walking Map</a> — Implemented camera tracking and collision checks around buildings and water on a JavaScript Canvas map. <a href="https://github.com/ChristopherDSBarker/interactive_amp" aria-label="View PLU Walking Map on GitHub">GitHub</a></li>
+            <li><a href="../featured/html-resume-portfolio.html">HTML Resume Portfolio</a> — Expanded an HTML and CSS résumé into this portfolio with linked case studies and a one-page PDF. <a href="https://github.com/ChristopherDSBarker/webpage" aria-label="View HTML Resume Portfolio on GitHub">GitHub</a></li>
+            <li><a href="../featured/valorant-discord-bot.html">Valorant Discord Bot</a> — Built a Node.js bot that summarizes ranked matches and rating changes in Discord, handles missing profiles, and suggests rounds to review (2026). <a href="https://github.com/ChristopherDSBarker/val_bot_api_data_tracker" aria-label="View Valorant Discord Bot on GitHub">GitHub</a></li>
+            <li><a href="../featured/gan-discord-bot.html">GAN Discord Bot</a> — Connected a Discord keyword trigger to an image generator trained on CIFAR-10 horse images. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/featured/gan-discord-bot/GAN_image.py" aria-label="View GAN Discord Bot on GitHub">GitHub</a></li>
+            <li><a href="../supporting/regex-pattern-analyzer.html">Regex Pattern Analyzer</a> — A PHP and JavaScript exercise tests regular expressions against uploaded text. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/regex-form.js" aria-label="View Regex Pattern Analyzer on GitHub">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <h3 class="resume-row">Data analysis and machine learning</h3>
+          <ul>
+            <li><a href="../featured/opioid-prescribing-risk-analysis.html">Opioid Prescribing Risk Analysis</a> — Compared Medicare Part D opioid prescribing patterns across provider types and regions. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/opioid/Project2.ipynb" aria-label="View Opioid Prescribing Risk Analysis on GitHub">GitHub</a></li>
+            <li><a href="../featured/grocery-retail-consumer-analytics.html">Grocery Retail Consumer Analytics</a> — Grouped purchases into baskets in Python and compared weekday and weekend spending and product variety with and without West Coast brands (March 2026). <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/featured/grocery-retail-consumer-analytics/project1_analysis.ipynb" aria-label="View Grocery Retail Consumer Analytics on GitHub">GitHub</a></li>
+            <li><a href="../supporting/seattle-phoenix-weather.html">Seattle and Phoenix Weather</a> — Across 52 matching weekly reports in 2016, Phoenix averaged 21.50°F warmer than Seattle. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/weather.ipynb" aria-label="View Seattle and Phoenix Weather on GitHub">GitHub</a></li>
+            <li><a href="../supporting/tree-validation.html">Decision Tree Validation</a> — I compared decision tree settings with five-fold cross-validation, then evaluated the selected tree on a reserved split. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/decision-tree.ipynb" aria-label="View Decision Tree Validation on GitHub">GitHub</a></li>
+            <li><a href="../supporting/cs330-model-comparison.html">PCA and SVM Model Comparison</a> — Compared six configurations with and without principal component analysis, keeping companies separate across training and validation sets. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/pca.ipynb" aria-label="View PCA and SVM Model Comparison on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/data/stock-market-data-analysis.html">Stock Market Visualization Analysis</a> — An R analysis uses ggplot2 to compare stock data across ten companies. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/stock-market-data-analysis.R" aria-label="View Stock Market Visualization Analysis on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/data/corgis-data-analysis.html">CORGIS Super Bowl Ad Analysis</a> — I used Python to chart Super Bowl ads by brand, year, and content, then explored patterns in views. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/corgis-data-analysis.html" aria-label="View CORGIS Super Bowl Ad Analysis on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/data/logistic_regression_analysis.ipynb">Logistic Regression Analysis</a> — A Python notebook explores binary classification and fits logistic regression to the Iris dataset. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/logistic_regression_analysis.ipynb" aria-label="View Logistic Regression Analysis on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/data/decision_tree_analysis.ipynb">Decision Tree Analysis</a> — An entropy exercise leads into a decision tree that classifies Iris flowers from their measurements. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/decision_tree_analysis.ipynb" aria-label="View Decision Tree Analysis on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/data/neural_network_analysis.ipynb">Neural Network Analysis</a> — A notebook connects basic neuron calculations to a multilayer classifier trained on Iris data. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/neural_network_analysis.ipynb" aria-label="View Neural Network Analysis on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/data/multiple_regression_analysis.ipynb">Multiple Regression Analysis</a> — I used California housing data to explore how adding predictors changes a linear regression model. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/multiple_regression_analysis.ipynb" aria-label="View Multiple Regression Analysis on GitHub">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <h3 class="resume-row">Games and interactive systems</h3>
+          <ul>
+            <li><a href="../featured/pixel-progression.html">Pixel Progression</a> — Our team built a platformer where players collect candy, unlock abilities, and save progress. <a href="https://github.com/ChristopherDSBarker/pixel_progression/blob/main/game.js" aria-label="View Pixel Progression on GitHub">GitHub</a></li>
+            <li><a href="../supporting/csci367-game-systems.html">CSCI 367 Game Systems</a> — Technical breakdown of Pixel Progression covering JavaScript gameplay, PHP accounts, saved progress, and scores. <a href="https://github.com/ChristopherDSBarker/pixel_progression/blob/main/game.js" aria-label="View CSCI 367 Game Systems on GitHub">GitHub</a></li>
+            <li><a href="../supporting/derailed.html">Derailed</a> — Built responsive React controls and implemented player movement, collisions, and game state updates (June – September 2025).</li>
+            <li><a href="../featured/mabi-ai.html">Mabi AI</a> — Wrote XML rules that control how a Mabinogi pet responds to game events. <a href="https://github.com/ChristopherDSBarker/Mabinogi" aria-label="View Mabi AI on GitHub">GitHub</a></li>
+            <li><a href="../featured/minesweeper-game.html">Minesweeper Game</a> — Used JavaScript to track mines, flags, and revealed tiles. <a href="https://github.com/ChristopherDSBarker/webpage/tree/main/assets/minesweeper" aria-label="View Minesweeper Game on GitHub">GitHub</a></li>
+            <li><a href="../featured/battleship-game.html">Battleship Game</a> — Built a Java console game that tracks hits, misses, and available missiles on a 10×10 board. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/featured/battleship-game/battleship/BattleShipsGame.java" aria-label="View Battleship Game on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/code/spelling-bee-puzzle/SpellingBee.java">Spelling Bee Puzzle</a> — Java code checks puzzle letters, the required center letter, and whether a word uses every letter. <a href="https://github.com/ChristopherDSBarker/webpage/tree/main/assets/supporting/code/spelling-bee-puzzle" aria-label="View Spelling Bee Puzzle on GitHub">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <h3 class="resume-row">Java and creative coding</h3>
+          <ul>
+            <li><a href="../supporting/programming-studies.html">Java and Processing Studies</a> — Five Java exercises and two Processing sketches explore input, game rules, drawing and motion. <a href="https://github.com/ChristopherDSBarker/webpage/tree/main/downloads/coursework" aria-label="View Java and Processing Studies on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/code/mountain-terrain-pathfinding/MountainPaths.java">Mountain Terrain Pathfinding</a> — A Java program draws a terrain map from Colorado elevation data and traces routes across it. <a href="https://github.com/ChristopherDSBarker/webpage/tree/main/assets/supporting/code/mountain-terrain-pathfinding" aria-label="View Mountain Terrain Pathfinding on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/code/image-tool/ImageModify.java">Image Tool</a> — Java routines convert images to grayscale, invert colors, reduce color levels, and flip pixels. <a href="https://github.com/ChristopherDSBarker/webpage/tree/main/assets/supporting/code/image-tool" aria-label="View Image Tool on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/code/abstract-art/AbstractArtTest.java">Abstract Art</a> — Java drawing classes combine stars, nested squares, and checkerboards on a canvas. <a href="https://github.com/ChristopherDSBarker/webpage/tree/main/assets/supporting/code/abstract-art" aria-label="View Abstract Art on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/code/processing-visual-experiment.pde">Birthday Frequency Visualization</a> — A Processing calendar shows the frequency rank of each birthday when the pointer moves over a date. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/code/processing-visual-experiment.pde" aria-label="View Birthday Frequency Visualization on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/code/array-visualization-study.pde">Array Visualization Study</a> — Arrays track the positions and colors of circles that form a moving caterpillar. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/code/array-visualization-study.pde" aria-label="View Array Visualization Study on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/code/animal-function-animation.pde">Animal Function Drawing</a> — Drawing functions repeat a character in rows and vary the colors across a grid. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/code/animal-function-animation.pde" aria-label="View Animal Function Drawing on GitHub">GitHub</a></li>
+            <li><a href="../assets/supporting/code/random-circles-generator.pde">Random Shape Generator</a> — Keyboard and mouse input change the shapes and colors in a randomized Processing sketch. <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/code/random-circles-generator.pde" aria-label="View Random Shape Generator on GitHub">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <h3 class="resume-row">Design and media</h3>
+          <ul>
+            <li><a href="../featured/data-collab-room-studio.html">RoomStudio Design Consultation</a> — Reviewed the app, proposed three logo directions, and recommended changes to the layout tools.</li>
+            <li><a href="../featured/env-design.html">Mount Rainier Environmental Design</a> — Illustrated seasonal changes, plants, and wildlife in the Paradise area of Mount Rainier.</li>
+            <li><a href="../assets/supporting/design/grid-system-dynamic-composition.pdf">Grid System Dynamic Composition</a> — A three-page study uses a Korean Jindo as the subject for experiments with image placement and type.</li>
+            <li><a href="../supporting/package-series-design.html">Package Series Design</a> — Three packages distinguish regular, light roast, and dark roast varieties of Song Family Wheat Tea.</li>
+            <li><a href="../supporting/sidiya-branding-system.html">SiDiYa Branding System</a> — Sketches, type studies, and an emblem show how I developed the identity used on this site.</li>
+            <li><a href="../assets/supporting/design/typography-poster-design.pdf">Typography Poster Design</a> — A typographic poster arranges a design manifesto and its signatories using contrasting type sizes and spacing.</li>
+            <li><a href="../assets/supporting/design/favorite-things-magazine-spread.pdf">Favorite Things Magazine Spread</a> — A two-page editorial layout pairs restaurant recommendations with photography and a ranked list.</li>
+            <li><a href="../assets/supporting/design/interactive-number-learning-publication.pdf">Interactive Number Learning Publication</a> — An illustrated counting book pairs the numbers one through ten with their written names.</li>
+            <li><a href="../supporting/wang-center-collab-sticker.html">Wang Center Collab Sticker</a> — Collaborated on sticker artwork for the Wang Center.</li>
+            <li><a href="../assets/supporting/animated-short-scene.gif">Animated Short Scene</a> — A short animated GIF demonstrates timing and movement in a single scene.</li>
+            <li><a href="../supporting/short-film-antiracist-exhibit.html">Community Documentary Media</a> — Contributed an interview with Joe Bushnell to a University of Washington Tacoma project on anti-racism.</li>
+            <li><a href="../supporting/bjug-day-campaign.html">BJUG Day Campaign</a> — Our team created a promotional video for Bjug Day using motion graphics and campaign messaging.</li>
+          </ul>
         </div>
       </section>
     </article>
