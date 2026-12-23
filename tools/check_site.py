@@ -1,0 +1,102 @@
+"""Check the Git index, including staged edits, before publishing the static site."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import posixpath
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = "https://github.com/ChristopherDSBarker/webpage/"
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT).decode()
+
+
+class Page(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.ids = set()
+        self.refs = []
+        self.cards = []
+        self.feed(text)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        if data.get("id"):
+            self.ids.add(data["id"])
+        if "project-card" in data.get("class", "").split():
+            self.cards.append(data.get("href", ""))
+        for key in ("href", "src", "poster"):
+            if data.get(key):
+                self.refs.append(data[key])
+        for item in data.get("srcset", "").split(","):
+            if item.strip():
+                self.refs.append(item.split()[0])
+
+
+def main():
+    files = set(git("ls-files", "-z").strip("\0").split("\0"))
+    issues = []
+    pages = {}
+    refs = []
+    for name in sorted(files):
+        path = Path(name)
+        if {"knowledge", "core_knowledge", ".recovery", "content"} & set(path.parts) or (
+            path.name in {"authority.md", ".env"} or path.suffix in {".key", ".pem", ".db"}
+        ):
+            issues.append(f"Private file staged: {name}")
+        if name.endswith(".html"):
+            page = pages[name] = Page(git("show", ":" + name))
+            refs.extend((name, url) for url in page.refs)
+        if name.endswith(".css") or name == "assets/plu-map/game.js":
+            text = git("show", ":" + name)
+            refs.extend((name, url) for url in re.findall(
+                r"""(?:url|fetch)\(\s*["']?([^"')\s]+)""", text
+            ))
+
+    checked = 0
+    for source, ref in refs:
+        url = urlsplit(ref)
+        if ref.startswith(REPO + "blob/main/"):
+            target = unquote(ref.split("/blob/main/", 1)[1])
+        elif ref.startswith(REPO + "tree/main/"):
+            folder = unquote(ref.split("/tree/main/", 1)[1]).rstrip("/") + "/"
+            if not any(f.startswith(folder) for f in files):
+                issues.append(f"{source}: missing GitHub folder {folder}")
+            continue
+        elif url.scheme or url.netloc:
+            continue
+        else:
+            target = posixpath.normpath(posixpath.join(
+                posixpath.dirname(source), unquote(url.path)
+            )) if url.path else source
+        checked += 1
+        if target not in files:
+            issues.append(f"{source}: missing {ref}")
+        elif url.fragment and target in pages and pages[target].ids.isdisjoint(
+            {url.fragment, unquote(url.fragment)}
+        ):
+            issues.append(f"{source}: missing anchor {ref}")
+
+    home = pages["index.html"].cards
+    cards = pages["projects.html"].cards
+    if len(cards) < 50 or len(set(cards)) != len(cards) or "" in cards:
+        issues.append("Expected at least 50 distinct project destinations")
+    if len(home) < 16 or sorted(home) != sorted(c for c in cards if c.startswith("featured/")):
+        issues.append("Featured project sets differ or a featured project is missing")
+    for name in ("projects.html", "archive.html"):
+        page = pages[name]
+        for card in cards:
+            if page.refs.count(card) <= page.cards.count(card):
+                issues.append(f"{name}: missing directory entry for {card}")
+    print(f"{len(pages)} HTML files, {checked} references, {len(cards)} projects, {len(home)} featured")
+    if issues:
+        raise SystemExit("\n".join(issues))
+    print("Site checks passed.")
+
+
+if __name__ == "__main__":
+    main()

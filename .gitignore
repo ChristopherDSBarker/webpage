@@ -28,3 +28,12 @@ coverage/
 dist/
 build/
 .cache/
+
+# Local workspace, recovery copies and private instructions
+/knowledge/
+/core_knowledge/
+/content/
+/.recovery/
+authority.md
+__pycache__/
+*.pyc

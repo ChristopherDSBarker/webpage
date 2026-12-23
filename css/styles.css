@@ -509,10 +509,6 @@ p {
    - Branding placeholder (abstract visual → master board crop priority)
    - Full poster thumbnails (document previews → tight hero moments)
    - Missing Derailed gameplay (interaction proof-point)
-   
-   Asset workflow: hero PNGs exported → placed in images/thumbnails/ → thumbnail-map.json
-   updated atomically with verification. Never update JSON before files exist (prevents
-   placeholder drift). See docs/thumbnails/thumbnail-map-doc.md for complete export + verification workflow.
 */
 
 .project-grid {
@@ -719,11 +715,6 @@ p {
       projects without PNG exports. Generates abstract visual that suggests project
       type: .ai-thumb (radial + gradient), .design-thumb (grid), .data-thumb (bars),
       .code-thumb (lines), .creative-thumb (organic).
-   
-   Workflow: replace visual-thumbs with real PNGs as exports complete. Update
-   thumbnail-map.json atomically after all exports verified in images/thumbnails/.
-   See docs/thumbnails/thumbnail-map-doc.md for export + verification workflow. Critical: never update
-   JSON before files exist (prevents placeholder drift).
 */
 
 .thumb {
@@ -1977,9 +1968,6 @@ p {
    
    Result: Thumbnails read as curated hero moments with clear focal regions,
    not scaled-down documents with random center crops.
-   
-   See docs/thumbnails/thumbnail-curation-architecture.md for complete strategy, crop
-   coordinates, and export priority roadmap.
 */
 
 /* Protein AI Pipeline: derived crop removes title block and centers implementation panels */
