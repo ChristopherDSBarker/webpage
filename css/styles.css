@@ -73,7 +73,9 @@ button:focus-visible {
   background-color: #030303;
   background-image: url("../images/film-strip-motion.png");
   background-repeat: repeat-x;
-  background-size: auto 100%;
+  --film-tile: 93px;
+  --film-tiles: 7;
+  background-size: var(--film-tile) 100%;
   animation: filmMoveRight 24s linear infinite;
   opacity: 0.92;
 }
@@ -435,7 +437,8 @@ p {
 
 .film-runner {
   width: min(1280px, calc(100% - 32px));
-  height: clamp(96px, 13vw, 168px);
+  --film-height: clamp(96px, 13vw, 168px);
+  height: var(--film-height);
   margin: 8px auto 28px;
   border-radius: 8px;
   border: 1px solid rgba(244, 200, 74, 0.28);
@@ -449,12 +452,22 @@ p {
   content: "";
   position: absolute;
   inset: 0;
-  width: 220%;
+  /* Match the PNG aspect ratio inside the two 1px borders. */
+  --film-width: calc((var(--film-height) - 2px) * 2071 / 759);
+  --film-tile: var(--film-width);
+  --film-tiles: 3;
   background-image: url("../images/film-strip-motion.png");
   background-repeat: repeat-x;
-  background-size: auto 100%;
+  background-size: var(--film-tile) 100%;
   animation: filmMoveRight 18s linear infinite;
   filter: contrast(1.08) saturate(0.9);
+}
+
+/* Align the loop boundary to a full pixel when CSS rounding is supported. */
+@supports (width: round(1px, 1px)) {
+  .film-runner::before {
+    --film-tile: round(var(--film-width), 1px);
+  }
 }
 
 .film-runner::after {
@@ -467,13 +480,14 @@ p {
   pointer-events: none;
 }
 
+/* Move only the texture. Whole repeats keep the first and last frames aligned. */
 @keyframes filmMoveRight {
   from {
-    transform: translateX(-50%);
+    background-position: calc(-1 * var(--film-tile) * var(--film-tiles)) 0;
   }
 
   to {
-    transform: translateX(0);
+    background-position: 0 0;
   }
 }
 
@@ -2545,10 +2559,6 @@ p {
   .site-header::before,
   .film-runner::before {
     animation: none;
-  }
-
-  .film-runner::before {
-    transform: translateX(-22%);
   }
 
   html {
