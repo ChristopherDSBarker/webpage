@@ -108,6 +108,20 @@ def main():
         issues.append("GitHub links differ between the project directory and archive")
     if len(sources) < 36 or not set(sources).issubset(cards):
         issues.append("Missing or unmatched GitHub project links")
+    # Verify the source handoff across the directories and both résumé formats.
+    project_sources = {
+        "speakcraft": "https://github.com/Cao-Labs/SpeakCraft/tree/everyone_demo",
+        "protein-ai-pipeline": "https://github.com/Cao-Labs/lutesAI2025/tree/main/ChrisB",
+        "plu-club-hub": "https://github.com/Kainanigames/plu-club-hub",
+    }
+    for slug, url in project_sources.items():
+        card = f"featured/{slug}.html"
+        resume = pages["resume/resume2026.html"]
+        if sources.get(card) != url or url not in resume.refs or "../" + card not in resume.refs:
+            issues.append(f"{slug}: check repository and web résumé links")
+        public_url = "https://christopherdsbarker.github.io/webpage/" + card
+        if public_url not in pages["assets/resume/source-resume2026.html"].refs:
+            issues.append(f"{slug}: missing case study in PDF source")
     for card in cards:
         if card not in pages or not card.startswith(("featured/", "supporting/")):
             continue
