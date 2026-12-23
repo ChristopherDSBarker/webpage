@@ -24,6 +24,8 @@ class Page(HTMLParser):
         self.refs = []
         self.cards = []
         self.card_images = {}
+        self.card_copy = {}
+        self.reading_description = False
         self.current_card = None
         self.list_items = []
         self.active_lists = []
@@ -36,7 +38,13 @@ class Page(HTMLParser):
         self.feed(text)
         self.close()
 
+    def handle_data(self, data):
+        if self.reading_description:
+            self.card_copy[self.current_card] += data
+
     def handle_endtag(self, tag):
+        if tag == "p":
+            self.reading_description = False
         if tag == "div" and self.team_depth:
             self.team_depth -= 1
         if tag == "li" and self.active_lists:
@@ -83,6 +91,9 @@ class Page(HTMLParser):
         if "project-card" in data.get("class", "").split():
             self.current_card = data.get("href", "")
             self.cards.append(self.current_card)
+        if tag == "p" and self.current_card:
+            self.reading_description = True
+            self.card_copy[self.current_card] = ""
         if tag == "img" and self.current_card:
             self.card_images[self.current_card] = data.get("src")
         for key in ("href", "src", "poster"):
@@ -174,6 +185,13 @@ def main():
         issues.append("Keep the CSCI 367 overview linked from featured Pixel Progression")
     if len(home) < 16 or sorted(home) != sorted(c for c in cards if c.startswith("featured/")):
         issues.append("Featured project sets differ or a featured project is missing")
+    # Shared descriptions should match even when the HTML wraps differently.
+    for card in cards:
+        description = pages["projects.html"].card_copy.get(card, "").split()
+        if not description or re.search(r"\b(i|we|me|my|our|us)\b", " ".join(description), re.I):
+            issues.append(f"{card}: missing or first-person project description")
+        if card in home and pages["index.html"].card_copy.get(card, "").split() != description:
+            issues.append(f"{card}: different project descriptions on the two reels")
     # Featured previews should stay in sync when an app changes its interface.
     for card in home:
         preview = pages["index.html"].card_images.get(card)
