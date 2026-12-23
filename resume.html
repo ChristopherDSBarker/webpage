@@ -3,20 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png" />
+    <link rel="icon" href="images/optimized/sidiya-emblem-authentic-navbar.webp" type="image/webp" />
     <meta
       name="description"
       content="Christopher Barker’s web résumé and one-page PDF cover AI research at Pacific Lutheran University, frontend development, and interactive design."
     />
+    <link rel="canonical" href="https://christopherdsbarker.github.io/webpage/resume.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Resume | Christopher Barker" />
+    <meta property="og:description" content="Christopher Barker’s web résumé and one-page PDF cover AI research at Pacific Lutheran University, frontend development, and interactive design." />
+    <meta property="og:url" content="https://christopherdsbarker.github.io/webpage/resume.html" />
+    <meta property="og:image" content="https://christopherdsbarker.github.io/webpage/assets/brand/sidiya-emblem-final.png" />
     <title>Resume | Christopher Barker</title>
-    <link rel="stylesheet" href="css/styles.css?v=20261222d" />
+    <link rel="stylesheet" href="css/styles.css?v=0a4cb2c-1" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <nav class="nav" aria-label="Main navigation">
-        <a class="brand" href="index.html">
+        <a class="brand" href="index.html" aria-label="Christopher Barker home">
           <span class="brand-mark">
-            <img src="assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true" />
+            <img width="192" height="192" class="intrinsic-media" src="images/optimized/sidiya-emblem-authentic-navbar.webp" alt="" aria-hidden="true" />
           </span>
           <span>Christopher Barker</span>
         </a>
@@ -27,18 +34,17 @@
         </div>
       </nav>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="section page-title">
         <p class="eyebrow">AI research · Frontend development · Interactive design</p>
         <h1>Christopher Barker</h1>
         <p class="lead">
-          BA in Web Development and Interactive Design · Pacific Lutheran University · December 2026
+          BA in Web Development and Interactive Design · Pacific Lutheran University · December 2026.
+          The individualized major combined programming, visual design, and applied AI research.
         </p>
         <div class="actions">
-          <a class="button" href="resume/resume2026.html">Read full resume</a>
-          <a class="button secondary" href="resume/christopher-barker-resume.pdf" download>
-            Download one-page PDF
-          </a>
+          <a class="button" href="resume/christopher-barker-resume.pdf" download>Download one-page PDF</a>
+          <a class="button secondary" href="resume/resume2026.html">Full career history</a>
         </div>
         <p class="hero-links">
           <a href="projects.html#ai-research">AI research</a> ·
@@ -144,7 +150,13 @@
       </section>
       <section class="section">
         <h2><a href="resume/christopher-barker-resume.pdf">View one-page resume (PDF)</a></h2>
-        <iframe
+        <p class="hero-links">
+          Role-specific PDFs ·
+          <a href="resume/christopher-barker-frontend.pdf">Frontend development</a> ·
+          <a href="resume/christopher-barker-research.pdf">Research software</a> ·
+          <a href="resume/christopher-barker-support.pdf">IT support</a>
+        </p>
+        <iframe loading="lazy"
           class="resume-frame"
           src="resume/christopher-barker-resume.pdf"
           title="Christopher Barker resume PDF"
@@ -152,8 +164,8 @@
       </section>
       <section class="section">
         <div class="section-head">
-          <h2>Letters and archived documents</h2>
-          <p>Earlier applications and coursework may contain outdated contact details.</p>
+          <h2>Recommendation and archives</h2>
+          <p>The recommendation includes the writer’s contact details. Older applications reflect earlier career goals.</p>
         </div>
         <div class="credential-grid">
           <a
@@ -174,7 +186,7 @@
           >
             <span>02</span>
             <h2>Recommendation</h2>
-            <p>Letter of recommendation for supporting context.</p>
+            <p>Read the original letter from PLU’s technology support team.</p>
           </a>
           <a
             class="credential-card"

@@ -9,6 +9,34 @@ function setupReel(shell) {
 
   if (!reel || !prev || !next) return;
 
+  const cards = Array.from(reel.querySelectorAll(".project-card"));
+  const status = document.createElement("span");
+  status.className = "reel-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-atomic", "true");
+  shell.append(status);
+
+  // Announce the visible range after scrolling settles, including touch swipes.
+  let timer;
+  function announce() {
+    const bounds = reel.getBoundingClientRect();
+    const visible = cards.filter((card) => {
+      const rect = card.getBoundingClientRect();
+      const center = rect.left + rect.width / 2;
+      return center >= bounds.left && center <= bounds.right;
+    });
+    if (!visible.length) return;
+    const start = cards.indexOf(visible[0]) + 1;
+    const end = start + visible.length - 1;
+    const names = visible.map((card) => card.querySelector("h3").textContent.trim());
+    const range = start === end ? start : start + " to " + end;
+    status.textContent = reel.getAttribute("aria-label") + ", " + range + " of " + cards.length + ". " + names.join(", ");
+  }
+  reel.addEventListener("scroll", () => {
+    clearTimeout(timer);
+    timer = setTimeout(announce, 180);
+  }, { passive: true });
+
   const move = (direction) => {
     const card = reel.querySelector(".project-card");
     const styles = window.getComputedStyle(reel);

@@ -3,20 +3,45 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png" />
+    <link rel="preload" as="image" fetchpriority="high" media="(max-width: 620px)" href="images/optimized/username-entry-desktop.webp" />
+    <link rel="icon" href="images/optimized/sidiya-emblem-authentic-navbar.webp" type="image/webp" />
     <meta
       name="description"
       content="Christopher Barker’s portfolio spans AI research, frontend development, and interactive design. Explore SpeakCraft, protein visualization, web apps, and games."
     />
-    <title>Christopher Barker | AI Research, Web Development &amp; Design</title>
-    <link rel="stylesheet" href="css/styles.css?v=20261222d" />
+    <link rel="canonical" href="https://christopherdsbarker.github.io/webpage/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Christopher Barker | Frontend Development, AI Research &amp; Design" />
+    <meta property="og:description" content="Christopher Barker’s portfolio spans AI research, frontend development, and interactive design. Explore SpeakCraft, protein visualization, web apps, and games." />
+    <meta property="og:url" content="https://christopherdsbarker.github.io/webpage/" />
+    <meta property="og:image" content="https://christopherdsbarker.github.io/webpage/images/thumbnails/username-entry-mobile.png" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Christopher Barker",
+  "url": "https://christopherdsbarker.github.io/webpage/",
+  "jobTitle": "Frontend Developer and Designer",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Pacific Lutheran University"
+  },
+  "sameAs": [
+    "https://github.com/ChristopherDSBarker",
+    "https://www.linkedin.com/in/christopher-barker-/"
+  ]
+}
+    </script>
+    <title>Christopher Barker | Frontend Development, AI Research &amp; Design</title>
+    <link rel="stylesheet" href="css/styles.css?v=0a4cb2c-1" />
   </head>
   <body class="home-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <nav class="nav" aria-label="Main navigation">
         <a class="brand" href="index.html" aria-label="Christopher Barker home">
           <span class="brand-mark">
-            <img src="assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true" />
+            <img width="192" height="192" class="intrinsic-media" src="images/optimized/sidiya-emblem-authentic-navbar.webp" alt="" aria-hidden="true" />
           </span>
           <span>Christopher Barker</span>
         </a>
@@ -28,16 +53,16 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="hero" id="about">
         <div class="hero-grid">
           <div>
             <p class="eyebrow">AI research · Frontend development · Interactive design</p>
             <h1>Christopher Barker</h1>
             <p class="lead">
-              Frontend developer and designer with a BA in Web Development and Interactive Design from
-              Pacific Lutheran University (December 2026). At PLU, Christopher tested how AI models
-              interpret lecture transcripts and protein similarity maps.
+              Frontend developer building web apps that help students find clubs and researchers review AI results.
+              BA in Web Development and Interactive Design, Pacific Lutheran University, December 2026.
+              <a href="featured/protein-ai-pipeline.html#icibm">ICIBM 2026 flash talk selection</a>.
             </p>
             <div class="actions">
               <a class="button" href="projects.html">View Projects</a>
@@ -55,9 +80,9 @@
             <a class="hero-preview speakcraft-preview" href="featured/speakcraft.html">
               <!-- The collage slot is wide on phones and tall beside the two posters. -->
               <picture>
-                <source media="(max-width: 620px)" srcset="images/thumbnails/username-entry-desktop.png?v=c0d471a" />
+                <source media="(max-width: 620px)" srcset="images/optimized/username-entry-desktop.webp" />
                 <source media="(min-width: 881px)" srcset="images/thumbnails/username-entry-tall.png?v=c0d471a" />
-                <img
+                <img width="561" height="776" class="intrinsic-media" fetchpriority="high"
                   src="images/thumbnails/username-entry-mobile.png?v=c0d471a"
                   alt="SpeakCraft — Human or AI? Classroom quote activity with instructions for choosing a nickname"
                 />
@@ -65,7 +90,9 @@
             </a>
             <div class="stack">
               <a class="hero-preview poster-preview" href="featured/protein-ai-pipeline.html">
-                <img
+                <img width="1152" height="864" class="intrinsic-media" fetchpriority="low"
+                  sizes="(max-width: 620px) 44vw, (max-width: 880px) 48vw, 280px"
+                  srcset="images/optimized/protein-icibm-2026-small.webp 440w, images/optimized/protein-icibm-2026.webp 840w"
                   src="images/thumbnails/protein-icibm-2026.png"
                   alt="Protein AI Pipeline — ICIBM 2026 poster on multimodal protein function inference"
                 />
@@ -76,7 +103,9 @@
                 target="_blank"
                 rel="noopener"
               >
-                <img
+                <img width="1536" height="1024" class="intrinsic-media" fetchpriority="low"
+                  sizes="(max-width: 620px) 44vw, (max-width: 880px) 48vw, 280px"
+                  srcset="images/optimized/SpeakCraft_Research_Poster_v2-small.webp 440w, images/optimized/SpeakCraft_Research_Poster_v2.webp 840w"
                   src="images/thumbnails/SpeakCraft_Research_Poster_v2.png"
                   alt="SpeakCraft: Identifying Instructor Talk and Preparing Human–AI Comparisons — open full-size research poster"
                 />
@@ -101,16 +130,16 @@
 
         <div class="reel-shell">
           <div class="reel-controls" role="group" aria-label="Featured scenes controls">
-            <button class="reel-button" type="button" data-reel-prev aria-label="Previous featured project">
+            <button class="reel-button" type="button" data-reel-prev aria-controls="featured-cards" aria-label="Prev featured project">
               Prev
             </button>
-            <button class="reel-button" type="button" data-reel-next aria-label="Next featured project">
+            <button class="reel-button" type="button" data-reel-next aria-controls="featured-cards" aria-label="Next featured project">
               Next
             </button>
           </div>
-          <div class="project-grid" data-reel>
+          <div class="project-grid" id="featured-cards" role="region" aria-label="Featured projects" data-reel>
             <a class="project-card" href="featured/speakcraft.html">
-              <img
+              <img width="1380" height="837" loading="lazy" srcset="images/optimized/username-entry-desktop.webp 1x"
                 class="thumb light-artifact-thumb"
                 src="images/thumbnails/username-entry-desktop.png?v=c0d471a"
                 alt="Human or AI? Classroom quote activity with instructions for choosing a nickname"
@@ -128,27 +157,8 @@
                 </ul>
               </div>
             </a>
-            <a class="project-card" href="featured/protein-ai-pipeline.html">
-              <img
-                class="thumb protein-ai-thumb light-artifact-thumb"
-                src="images/thumbnails/protein-icibm-2026.png"
-                alt="ICIBM 2026 poster on protein function inference"
-              />
-              <div class="project-body">
-                <h3>Protein AI Pipeline</h3>
-                <p>
-                  Can AI describe protein function from a similarity map? ICIBM 2026 selected this study
-                  for a flash talk.
-                </p>
-                <ul class="tag-list">
-                  <li>AI Research</li>
-                  <li>Python</li>
-                  <li>Protein</li>
-                </ul>
-              </div>
-            </a>
             <a class="project-card" href="featured/plu-club-hub.html">
-              <img
+              <img width="1430" height="820" loading="lazy" srcset="images/optimized/club-hub-directory.webp 1x"
                 class="thumb light-artifact-thumb"
                 src="images/thumbnails/club-hub-directory.png"
                 alt="PLU Club Hub directory on the main branch with three fictional sample clubs"
@@ -166,8 +176,27 @@
                 </ul>
               </div>
             </a>
+            <a class="project-card" href="featured/protein-ai-pipeline.html">
+              <img width="1152" height="864" loading="lazy" srcset="images/optimized/protein-icibm-2026.webp 1x"
+                class="thumb protein-ai-thumb light-artifact-thumb"
+                src="images/thumbnails/protein-icibm-2026.png"
+                alt="ICIBM 2026 poster on protein function inference"
+              />
+              <div class="project-body">
+                <h3>Protein AI Pipeline</h3>
+                <p>
+                  Can AI describe protein function from a similarity map? ICIBM 2026 selected this study
+                  for a flash talk.
+                </p>
+                <ul class="tag-list">
+                  <li>AI Research</li>
+                  <li>Python</li>
+                  <li>Protein</li>
+                </ul>
+              </div>
+            </a>
             <a class="project-card" href="featured/financial-reporting-risk.html">
-              <img
+              <img width="1280" height="720" loading="lazy" srcset="images/optimized/group-5.webp 1x"
                 class="thumb light-artifact-thumb"
                 src="images/financial-risk/group-5.png"
                 alt="Group 5 with certificates in front of the second-place announcement at PLU"
@@ -185,176 +214,8 @@
                 </ul>
               </div>
             </a>
-            <a class="project-card" href="featured/mabi-ai.html">
-              <img
-                class="thumb repository-preview"
-                src="images/thumbnails/pet-rule.png"
-                alt="Healing rule excerpt from final_pet_ai.xml showing the two conditions"
-              />
-              <div class="project-body">
-                <h3>Mabi AI</h3>
-                <p>
-                  XML rules guide how a Mabinogi pet responds to events in the game.
-                </p>
-                <ul class="tag-list">
-                  <li>Rule-based AI</li>
-                  <li>XML</li>
-                  <li>Game AI</li>
-                </ul>
-              </div>
-            </a>
-            <a class="project-card" href="featured/pixel-progression.html">
-              <img
-                class="thumb artifact-thumb"
-                src="images/thumbnails/homepage/pixel-progression-home.png"
-                alt="Pixel Progression gameplay screen with platforms and player"
-              />
-              <div class="project-body">
-                <h3>Pixel Progression</h3>
-                <p>
-                  Players collect candy, unlock abilities, and save their progress in this team-built
-                  platformer.
-                </p>
-                <ul class="tag-list">
-                  <li>PHP</li>
-                  <li>JavaScript</li>
-                  <li>Game</li>
-                </ul>
-              </div>
-            </a>
-            <a class="project-card" href="featured/minesweeper-game.html">
-              <img
-                class="thumb"
-                src="images/thumbnails/homepage/minesweeper-game-home.png"
-                alt="Minesweeper revealed gameplay board"
-              />
-              <div class="project-body">
-                <h3>Minesweeper Game</h3>
-                <p>
-                  Reveal tiles and use the numbers to locate hidden mines. JavaScript tracks flags and
-                  uncovered tiles.
-                </p>
-                <ul class="tag-list">
-                  <li>JavaScript</li>
-                  <li>Game Logic</li>
-                  <li>UI</li>
-                </ul>
-              </div>
-            </a>
-            <a class="project-card" href="featured/opioid-prescribing-risk-analysis.html">
-              <img
-                class="thumb opioid-thumb"
-                src="images/thumbnails/opioid-prescribing-risk-hero-refined.png"
-                alt="Opioid prescribing risk analysis poster preview"
-              />
-              <div class="project-body">
-                <h3>Opioid Prescribing Risk Analysis</h3>
-                <p>
-                  Medicare Part D data shows how opioid prescribing varies by provider type and region.
-                </p>
-                <ul class="tag-list">
-                  <li>Python</li>
-                  <li>Public Data</li>
-                  <li>ML</li>
-                </ul>
-              </div>
-            </a>
-            <a class="project-card" href="featured/grocery-retail-consumer-analytics.html">
-              <img
-                class="thumb grocery-thumb"
-                src="images/thumbnails/grocery-retail-consumer-home-preview.png"
-                alt="Grocery retail analytics poster preview"
-              />
-              <div class="project-body">
-                <h3>Grocery Retail Consumer Analytics</h3>
-                <p>
-                  Weekend baskets held more items on average. The sample was too small to isolate the
-                  effect of West Coast brands.
-                </p>
-                <ul class="tag-list">
-                  <li>Analytics</li>
-                  <li>Visualization</li>
-                  <li>Strategy</li>
-                </ul>
-              </div>
-            </a>
-            <a class="project-card" href="featured/ai-caption-generator.html">
-              <img
-                class="thumb light-artifact-thumb"
-                src="images/thumbnails/caption-generator.png"
-                alt="Streamlit photo uploader and tone selector in the caption generator"
-              />
-              <div class="project-body">
-                <h3>AI Caption Generator</h3>
-                <p>
-                  Choose a tone to draft captions in Streamlit. The prototype doesn’t analyze uploaded
-                  images.
-                </p>
-                <ul class="tag-list">
-                  <li>Streamlit</li>
-                  <li>OpenAI</li>
-                  <li>Python</li>
-                </ul>
-              </div>
-            </a>
-            <a class="project-card" href="featured/battleship-game.html">
-              <img
-                class="thumb"
-                src="images/thumbnails/homepage/battleship-game-home.png"
-                alt="Battleship terminal gameplay board"
-              />
-              <div class="project-body">
-                <h3>Battleship Game</h3>
-                <p>
-                  Find the ships on a 10×10 grid before running out of missiles in this Java console game.
-                </p>
-                <ul class="tag-list">
-                  <li>Java</li>
-                  <li>OOP</li>
-                  <li>Game</li>
-                </ul>
-              </div>
-            </a>
-            <a class="project-card" href="featured/html-resume-portfolio.html">
-              <img
-                class="thumb repository-preview"
-                src="images/thumbnails/master-resume.png"
-                alt="Current master résumé with AI research and chronological career history"
-              />
-              <div class="project-body">
-                <h3>HTML Resume Portfolio</h3>
-                <p>
-                  A class résumé became a portfolio linking career history, project examples, and a
-                  one-page PDF.
-                </p>
-                <ul class="tag-list">
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>Portfolio</li>
-                </ul>
-              </div>
-            </a>
-            <a class="project-card" href="featured/gan-discord-bot.html">
-              <img
-                class="thumb repository-preview"
-                src="images/thumbnails/gan-trigger.png"
-                alt="Python message handler that listens for the word horse and calls the generator"
-              />
-              <div class="project-body">
-                <h3>GAN Discord Bot</h3>
-                <p>
-                  Type “horse” in Discord to generate an image with a model trained on horse photos from
-                  CIFAR-10.
-                </p>
-                <ul class="tag-list">
-                  <li>Python</li>
-                  <li>Bot</li>
-                  <li>AI</li>
-                </ul>
-              </div>
-            </a>
             <a class="project-card" href="featured/valorant-discord-bot.html">
-              <img
+              <img width="598" height="344" loading="lazy"
                 class="thumb repository-preview"
                 src="images/thumbnails/ranked-report.png"
                 alt="Sample ranked report with a coaching tip and rating changes from the bot’s test data"
@@ -374,7 +235,7 @@
               </div>
             </a>
             <a class="project-card" href="featured/data-collab-room-studio.html">
-              <img
+              <img width="864" height="576" loading="lazy"
                 class="thumb artifact-thumb light-artifact-thumb"
                 src="images/thumbnails/homepage/data-collaboration-room-studio-home.png"
                 alt="RoomStudio team capstone title slide preview"
@@ -392,8 +253,27 @@
                 </ul>
               </div>
             </a>
+            <a class="project-card" href="featured/pixel-progression.html">
+              <img width="864" height="576" loading="lazy"
+                class="thumb artifact-thumb"
+                src="images/thumbnails/homepage/pixel-progression-home.png"
+                alt="Pixel Progression gameplay screen with platforms and player"
+              />
+              <div class="project-body">
+                <h3>Pixel Progression</h3>
+                <p>
+                  Players collect candy, unlock abilities, and save their progress in this team-built
+                  platformer.
+                </p>
+                <ul class="tag-list">
+                  <li>PHP</li>
+                  <li>JavaScript</li>
+                  <li>Game</li>
+                </ul>
+              </div>
+            </a>
             <a class="project-card" href="featured/env-design.html">
-              <img
+              <img width="902" height="1296" loading="lazy" srcset="images/optimized/env-design-hero.webp 1x"
                 class="thumb"
                 src="images/thumbnails/heroes/env-design-hero.png"
                 alt="Mount Rainier Paradise Area ecosystem environmental design board preview"
@@ -408,6 +288,155 @@
                   <li>Design</li>
                   <li>Environment</li>
                   <li>Visual</li>
+                </ul>
+              </div>
+            </a>
+            <a class="project-card" href="featured/mabi-ai.html">
+              <img width="598" height="253" loading="lazy"
+                class="thumb repository-preview"
+                src="images/thumbnails/pet-rule.png"
+                alt="Healing rule excerpt from final_pet_ai.xml showing the two conditions"
+              />
+              <div class="project-body">
+                <h3>Mabi AI</h3>
+                <p>
+                  XML rules guide how a Mabinogi pet responds to events in the game.
+                </p>
+                <ul class="tag-list">
+                  <li>Rule-based AI</li>
+                  <li>XML</li>
+                  <li>Game AI</li>
+                </ul>
+              </div>
+            </a>
+            <a class="project-card" href="featured/minesweeper-game.html">
+              <img width="864" height="576" loading="lazy"
+                class="thumb"
+                src="images/thumbnails/homepage/minesweeper-game-home.png"
+                alt="Minesweeper revealed gameplay board"
+              />
+              <div class="project-body">
+                <h3>Minesweeper Game</h3>
+                <p>
+                  Reveal tiles and use the numbers to locate hidden mines. JavaScript tracks flags and
+                  uncovered tiles.
+                </p>
+                <ul class="tag-list">
+                  <li>JavaScript</li>
+                  <li>Game Logic</li>
+                  <li>UI</li>
+                </ul>
+              </div>
+            </a>
+            <a class="project-card" href="featured/opioid-prescribing-risk-analysis.html">
+              <img width="864" height="576" loading="lazy" srcset="images/optimized/opioid-prescribing-risk-hero-refined.webp 1x"
+                class="thumb opioid-thumb"
+                src="images/thumbnails/opioid-prescribing-risk-hero-refined.png"
+                alt="Opioid prescribing risk analysis poster preview"
+              />
+              <div class="project-body">
+                <h3>Opioid Prescribing Risk Analysis</h3>
+                <p>
+                  Medicare Part D data shows how opioid prescribing varies by provider type and region.
+                </p>
+                <ul class="tag-list">
+                  <li>Python</li>
+                  <li>Public Data</li>
+                  <li>ML</li>
+                </ul>
+              </div>
+            </a>
+            <a class="project-card" href="featured/grocery-retail-consumer-analytics.html">
+              <img width="720" height="1080" loading="lazy" srcset="images/optimized/grocery-retail-consumer-home-preview.webp 1x"
+                class="thumb grocery-thumb"
+                src="images/thumbnails/grocery-retail-consumer-home-preview.png"
+                alt="Grocery retail analytics poster preview"
+              />
+              <div class="project-body">
+                <h3>Grocery Retail Consumer Analytics</h3>
+                <p>
+                  Weekend baskets held more items on average. The sample was too small to isolate the
+                  effect of West Coast brands.
+                </p>
+                <ul class="tag-list">
+                  <li>Analytics</li>
+                  <li>Visualization</li>
+                  <li>Strategy</li>
+                </ul>
+              </div>
+            </a>
+            <a class="project-card" href="featured/ai-caption-generator.html">
+              <img width="740" height="357" loading="lazy"
+                class="thumb light-artifact-thumb"
+                src="images/thumbnails/caption-generator.png"
+                alt="Streamlit photo uploader and tone selector in the caption generator"
+              />
+              <div class="project-body">
+                <h3>AI Caption Generator</h3>
+                <p>
+                  Choose a tone to draft captions in Streamlit. The prototype doesn’t analyze uploaded
+                  images.
+                </p>
+                <ul class="tag-list">
+                  <li>Streamlit</li>
+                  <li>OpenAI</li>
+                  <li>Python</li>
+                </ul>
+              </div>
+            </a>
+            <a class="project-card" href="featured/battleship-game.html">
+              <img width="864" height="576" loading="lazy"
+                class="thumb"
+                src="images/thumbnails/homepage/battleship-game-home.png"
+                alt="Battleship terminal gameplay board"
+              />
+              <div class="project-body">
+                <h3>Battleship Game</h3>
+                <p>
+                  Find the ships on a 10×10 grid before running out of missiles in this Java console game.
+                </p>
+                <ul class="tag-list">
+                  <li>Java</li>
+                  <li>OOP</li>
+                  <li>Game</li>
+                </ul>
+              </div>
+            </a>
+            <a class="project-card" href="featured/html-resume-portfolio.html">
+              <img width="1050" height="733" loading="lazy" srcset="images/optimized/master-resume.webp 1x"
+                class="thumb repository-preview"
+                src="images/thumbnails/master-resume.png"
+                alt="Current master résumé with AI research and chronological career history"
+              />
+              <div class="project-body">
+                <h3>HTML Resume Portfolio</h3>
+                <p>
+                  A class résumé became a portfolio linking career history, project examples, and a
+                  one-page PDF.
+                </p>
+                <ul class="tag-list">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>Portfolio</li>
+                </ul>
+              </div>
+            </a>
+            <a class="project-card" href="featured/gan-discord-bot.html">
+              <img width="598" height="276" loading="lazy"
+                class="thumb repository-preview"
+                src="images/thumbnails/gan-trigger.png"
+                alt="Python message handler that listens for the word horse and calls the generator"
+              />
+              <div class="project-body">
+                <h3>GAN Discord Bot</h3>
+                <p>
+                  Type “horse” in Discord to generate an image with a model trained on horse photos from
+                  CIFAR-10.
+                </p>
+                <ul class="tag-list">
+                  <li>Python</li>
+                  <li>Bot</li>
+                  <li>AI</li>
                 </ul>
               </div>
             </a>
@@ -430,6 +459,6 @@
         </p>
       </div>
     </footer>
-    <script src="js/site.js"></script>
+    <script defer src="js/site.js?v=0a4cb2c-1"></script>
   </body>
 </html>

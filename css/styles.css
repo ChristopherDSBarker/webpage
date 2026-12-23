@@ -71,7 +71,7 @@ button:focus-visible {
   display: block;
   height: 34px;
   background-color: #030303;
-  background-image: url("../images/film-strip-motion.png");
+  background-image: url("../images/optimized/film-strip-motion.webp");
   background-repeat: repeat-x;
   --film-tile: 93px;
   --film-tiles: 7;
@@ -200,7 +200,7 @@ button:focus-visible {
   left: max(18px, calc((100vw - 1120px) / 2));
   top: 50%;
   transform: translateY(-50%);
-  background: url("../assets/brand/sidiya-emblem-authentic-navbar.png") center / contain no-repeat;
+  background: url("../images/optimized/sidiya-emblem-authentic-navbar.webp") center / contain no-repeat;
   opacity: 0.042;
   filter: saturate(0.9) contrast(1.05);
   pointer-events: none;
@@ -244,7 +244,8 @@ h2 {
   font-size: clamp(2rem, 4vw, 3.35rem);
 }
 
-h3 {
+h3,
+.supporting-title {
   font-size: 1.25rem;
 }
 
@@ -422,6 +423,7 @@ p {
 }
 
 .section-head {
+  overflow-wrap: anywhere;
   display: flex;
   align-items: end;
   justify-content: space-between;
@@ -456,7 +458,7 @@ p {
   --film-width: calc((var(--film-height) - 2px) * 2071 / 759);
   --film-tile: var(--film-width);
   --film-tiles: 3;
-  background-image: url("../images/film-strip-motion.png");
+  background-image: url("../images/optimized/film-strip-motion.webp");
   background-repeat: repeat-x;
   background-size: var(--film-tile) 100%;
   animation: filmMoveRight 18s linear infinite;
@@ -2328,6 +2330,8 @@ p {
 }
 
 .credential-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   min-height: 220px;
   display: grid;
   align-content: space-between;
@@ -2760,4 +2764,34 @@ p {
   object-fit: contain;
   object-position: center top;
   background: #111827;
+}
+
+/* Keyboard navigation and screen reader feedback leave the resting layout unchanged. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  color: var(--navy);
+  background: var(--accent);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus { transform: none; }
+#main-content { scroll-margin-top: 112px; }
+#main-content:focus { outline: none; }
+.intrinsic-media { height: auto; }
+.reel-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-grid { scroll-behavior: auto; }
+  .project-card, .project-card .thumb, .project-card .visual-thumb { transition: none; }
 }

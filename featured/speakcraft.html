@@ -3,20 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png" />
+    <link rel="icon" href="../images/optimized/sidiya-emblem-authentic-navbar.webp" type="image/webp" />
     <meta
       name="description"
       content="Christopher Barker built the SpeakCraft review workspace at PLU to check how AI models identify and categorize instructor quotes in lecture transcripts."
     />
+    <link rel="canonical" href="https://christopherdsbarker.github.io/webpage/featured/speakcraft.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SpeakCraft | Christopher Barker" />
+    <meta property="og:description" content="Christopher Barker built the SpeakCraft review workspace at PLU to check how AI models identify and categorize instructor quotes in lecture transcripts." />
+    <meta property="og:url" content="https://christopherdsbarker.github.io/webpage/featured/speakcraft.html" />
+    <meta property="og:image" content="https://christopherdsbarker.github.io/webpage/images/thumbnails/username-entry-desktop.png" />
     <title>SpeakCraft | Christopher Barker</title>
-    <link rel="stylesheet" href="../css/styles.css?v=20261222d" />
+    <link rel="stylesheet" href="../css/styles.css?v=0a4cb2c-1" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <nav class="nav" aria-label="Main navigation">
-        <a class="brand" href="../index.html">
+        <a class="brand" href="../index.html" aria-label="Christopher Barker home">
           <span class="brand-mark">
-            <img src="../assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true" />
+            <img width="192" height="192" class="intrinsic-media" src="../images/optimized/sidiya-emblem-authentic-navbar.webp" alt="" aria-hidden="true" />
           </span>
           <span>Christopher Barker</span>
         </a>
@@ -27,7 +34,7 @@
         </div>
       </nav>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="case-hero">
         <div class="case-summary">
           <p class="eyebrow">AI research · Pacific Lutheran University</p>
@@ -48,7 +55,7 @@
             </a>
           </div>
         </div>
-        <img
+        <img width="1380" height="837"
           class="artifact-hero light-artifact-hero"
           src="../images/thumbnails/username-entry-desktop.png?v=c0d471a"
           alt="Human or AI? Classroom quote activity with instructions for choosing a nickname"
@@ -80,6 +87,12 @@
         </aside>
         <div class="content-panel">
           <section>
+            <h2>How the review works</h2>
+            <p>An instructor might say, “A mistake can show what to try next.” This fictional example
+              encourages students without teaching course content. Reviewers first check whether the model
+              found the remark, then whether its label fits the context.</p>
+          </section>
+          <section>
             <h2>What counts as Instructor Talk?</h2>
             <p>
               An instructor might pause a lesson to explain why mistakes are useful. SpeakCraft asks whether
@@ -88,6 +101,11 @@
           </section>
           <section>
             <h2>From transcript to review</h2>
+            <p>Python processes transcripts and model results. The PHP interface lets reviewers compare
+              each result with the original passage.</p>
+            <p aria-label="Review sequence" role="group">
+              Lecture transcript → Quote detection → Category label → Human review
+            </p>
             <p>
               Reviewers can import transcripts and inspect each step separately. Finding a quote and
               assigning it a category are different decisions. Keeping the original passage linked to each
@@ -126,7 +144,10 @@
             <h2>What the poster shows</h2>
             <p>
               The poster separates quote detection from category matching. It reports earlier software
-              diagnostics. The human comparison remains an open research question, and practice scores are
+              diagnostics. In one 22-item check, GPT-4.1 mini found 17 quotes. Only 5 of those 17 matched
+              the reference category. Finding a quote and labeling it correctly are separate tasks.
+              The poster records 1,874 passing software tests in each of two environments on December 16,
+              2026. The human comparison remains an open research question, and practice scores are
               excluded from participant results.
             </p>
           </section>

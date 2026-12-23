@@ -42,7 +42,7 @@ When adding a project, update both directories. Keep the same featured projects 
 
 Keep the [web résumé](resume/resume2026.html) in chronological order and list each project once. Group related demos, technical write-ups and code under that entry.
 
-For the one-page résumé, update the selected experience and contact details in the print template. Print `assets/resume/source-resume2026.html` to Letter PDF with browser headers and footers disabled. Check that the PDF fits on one page before replacing `resume/christopher-barker-resume.pdf`.
+Edit the primary résumé in `assets/resume/source-resume2026.html`. The frontend, research software and IT support editions use the same template with selections in `tools/export_resumes.cjs`. Run `node tools/export_resumes.cjs` with Playwright and Chromium installed. Review all four PDFs for one-page fit, readable text and working links. The recommendation letter is a separate original document.
 
 ## Release checks
 
@@ -55,3 +55,21 @@ git diff --cached --stat
 ```
 
 Check both project reels, the film strips, the walking map and the résumé on mobile and desktop. After publishing, verify the live pages against the commit.
+
+
+### Optional browser and markup checks
+
+From the repository root, install development tools outside the published site. Use Node 22 or later.
+
+```sh
+qa=$(mktemp -d)
+npm install --prefix "$qa" playwright axe-core html-validate@9 css-tree
+export NODE_PATH="$qa/node_modules"
+"$qa/node_modules/.bin/playwright" install chromium webkit firefox
+node tools/validate.cjs
+SITE_URL=http://127.0.0.1:8000/ node tools/browser.cjs "$qa/screenshots"
+ENGINE=webkit SITE_URL=http://127.0.0.1:8000/ node tools/browser.cjs
+ENGINE=firefox SITE_URL=http://127.0.0.1:8000/ node tools/browser.cjs
+```
+
+Start the local server in a separate terminal first. These checks use the working files. Review screenshots, keyboard navigation and screen reader announcements separately. Automated checks cover only part of accessibility testing.

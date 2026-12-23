@@ -2,6 +2,7 @@
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
+from xml.etree import ElementTree
 from urllib.parse import unquote, urlsplit
 import posixpath
 import re
@@ -82,7 +83,7 @@ class Page(HTMLParser):
             if self.awaiting_entry:
                 self.directory_links.append(href)
                 self.awaiting_entry = False
-            if href.startswith("https://github.com/") and "on GitHub" in data.get("aria-label", ""):
+            if href.startswith("https://github.com/") and self.directory_entry and "GitHub" in data.get("aria-label", ""):
                 self.sources[self.directory_entry] = href
             else:
                 self.directory_entry = href
@@ -175,6 +176,23 @@ def main():
         ):
             issues.append(f"{source}: missing anchor {ref}")
 
+    base = "https://christopherdsbarker.github.io/webpage/"
+    sitemap = ElementTree.fromstring(git("show", ":sitemap.xml"))
+    expected = set()
+    for name in pages:
+        if name.startswith("assets/") or name == "about.html":
+            continue
+        canonical = base if name == "index.html" else base + name
+        expected.add(canonical)
+        source = git("show", ":" + name)
+        for token in (f'rel="canonical" href="{canonical}"', 'name="description"',
+                      f'property="og:url" content="{canonical}"', 'property="og:image"',
+                      'href="#main-content"'):
+            if token not in source:
+                issues.append(f"{name}: missing {token}")
+    if Counter(loc.text for loc in sitemap.findall(".//{*}loc")) != Counter(expected):
+        issues.append("Sitemap must list each public portfolio page once")
+
     home = pages["index.html"].cards
     cards = pages["projects.html"].cards
     if len(cards) < 49 or len(set(cards)) != len(cards) or "" in cards:
@@ -183,8 +201,8 @@ def main():
     game = "featured/pixel-progression.html"
     if game not in home or "../" + overview not in pages[game].refs:
         issues.append("Keep the CSCI 367 overview linked from featured Pixel Progression")
-    if len(home) < 16 or sorted(home) != sorted(c for c in cards if c.startswith("featured/")):
-        issues.append("Featured project sets differ or a featured project is missing")
+    if len(home) < 16 or home != [c for c in cards if c.startswith("featured/")]:
+        issues.append("Featured project lists or order differ or a featured project is missing")
     # Shared descriptions should match even when the HTML wraps differently.
     for card in cards:
         description = pages["projects.html"].card_copy.get(card, "").split()
