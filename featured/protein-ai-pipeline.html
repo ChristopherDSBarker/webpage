@@ -1,54 +1,192 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png">
-    <meta name="description" content="Christopher Barker evaluated AI captions for protein similarity maps. Explore the ICIBM 2026 flash talk selection and research poster.">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png" />
+    <meta
+      name="description"
+      content="Christopher Barker evaluated AI captions for protein similarity maps. Explore the ICIBM 2026 flash talk selection and research poster."
+    />
     <title>Protein AI Pipeline | Christopher Barker</title>
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/styles.css" />
   </head>
   <body>
-    <header class="site-header"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="brand-mark"><img src="../assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true"></span><span>Christopher Barker</span></a><div class="nav-links"><a href="../projects.html">Projects</a><a href="../resume.html">Resume</a><a href="../contact.html">Contact</a></div></nav></header>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">
+            <img src="../assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true" />
+          </span>
+          <span>Christopher Barker</span>
+        </a>
+        <div class="nav-links">
+          <a href="../projects.html">Projects</a>
+          <a href="../resume.html">Resume</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
     <main>
       <section class="case-hero">
         <div class="case-summary">
           <p class="eyebrow">ICIBM 2026 · Flash talk and poster</p>
           <h1>Protein AI Pipeline</h1>
-          <p class="lead">As the sole developer and researcher on this project, I tested whether an AI model could describe what a protein does from a visual map of its sequence.</p>
-          <div class="actions"><a class="button" href="https://github.com/Cao-Labs/lutesAI2025/tree/main/ChrisB" target="_blank" rel="noopener">Cao-Labs · ChrisB on GitHub</a><a class="button secondary" href="../assets/supporting/design/protein-function-icibm-2026.pdf" target="_blank" rel="noopener">ICIBM 2026 poster</a></div>
+          <p class="lead">
+            As the sole developer and researcher on this project, I tested whether an AI model could describe
+            what a protein does from a visual map of its sequence.
+          </p>
+          <div class="actions">
+            <a
+              class="button"
+              href="https://github.com/Cao-Labs/lutesAI2025/tree/main/ChrisB"
+              target="_blank"
+              rel="noopener"
+            >
+              Cao-Labs · ChrisB on GitHub
+            </a>
+            <a
+              class="button secondary"
+              href="../assets/supporting/design/protein-function-icibm-2026.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              ICIBM 2026 poster
+            </a>
+          </div>
         </div>
-        <img class="artifact-hero" src="../images/thumbnails/protein-icibm-2026.png" alt="ICIBM 2026 research poster on multimodal protein function inference">
+        <img
+          class="artifact-hero"
+          src="../images/thumbnails/protein-icibm-2026.png"
+          alt="ICIBM 2026 research poster on multimodal protein function inference"
+        />
       </section>
       <section class="case-layout">
         <aside class="side-panel">
           <h2>Role</h2>
-          <ul class="tag-list"><li>AI Research</li><li>ESM-3</li><li>BLIP-2</li><li>Evaluation</li><li>Python</li></ul>
+          <ul class="tag-list">
+            <li>AI Research</li>
+            <li>ESM-3</li>
+            <li>BLIP-2</li>
+            <li>Evaluation</li>
+            <li>Python</li>
+          </ul>
           <p class="meta">Source repo: Cao-Labs/lutesAI2025.</p>
           <p class="meta">My code and experiments are in the ChrisB folder of the lab repository.</p>
         </aside>
         <div class="content-panel">
-          <section><h2>Problem</h2><p>Protein sequences are strings of amino acids. To test an image captioning model, I first needed a visual representation of the sequence.</p></section>
-          <section><h2>Process</h2><p>I used ESM-3 to represent amino acids as vectors and plotted their pairwise similarities. BLIP-2 generated captions for the resulting maps. I then compared the captions with Gene Ontology definitions.</p></section>
-          <section id="icibm"><h2>ICIBM 2026 flash talk and poster</h2>
-            <p>The International Conference on Intelligent Biology and Medicine accepted the submission, <em>Multimodal Protein Function Inference via Vision-Language Models and Structural Similarity Representations</em>, for a flash talk. Dr. Renzhi Cao represented me at the conference in New York.</p>
-            <p>The poster shows why I looked beyond the average similarity score. A model could score well while repeating the same caption for different proteins. I also checked how much the captions varied.</p>
+          <section>
+            <h2>Problem</h2>
+            <p>
+              Protein sequences are strings of amino acids. To test an image captioning model, I first needed
+              a visual representation of the sequence.
+            </p>
           </section>
-          <section><h2>Feedback on the earlier submission</h2>
-            <p>CCSC Northwest 2026 declined an earlier submission about this project. Reviewers differed on how accessible the paper was to computing educators. One found the caption examples helpful, while others recommended a specialist audience and a closer look at the evaluation.</p>
+          <section>
+            <h2>Process</h2>
+            <p>
+              I used ESM-3 to represent amino acids as vectors and plotted their pairwise similarities. BLIP-2
+              generated captions for the resulting maps. I then compared the captions with Gene Ontology
+              definitions.
+            </p>
           </section>
-          <section><h2>Project Artifacts</h2><div class="archive-list">
-            <a class="archive-item" href="../assets/supporting/design/protein-function-icibm-2026.pdf"><strong>ICIBM 2026 poster</strong><span>Pilot results and limitations / PDF</span></a>
-            <a class="archive-item" href="../assets/supporting/design/protein-visualization-slides.pdf"><strong>Related research slides</strong><span>Earlier submission title / 8 slides / PDF</span></a>
-            <a class="archive-item" href="https://github.com/Cao-Labs/lutesAI2025/tree/main/ChrisB" target="_blank" rel="noopener"><strong>ChrisB Workstream</strong><span>README / Scripts / Evaluation outputs / Public GitHub folder</span></a>
-            <a class="archive-item" href="https://github.com/Cao-Labs/lutesAI2025/blob/main/ChrisB/generate_protein_image.py" target="_blank" rel="noopener"><strong>Protein Image Generation</strong><span>Embedding visualization workflow / Python</span></a>
-            <a class="archive-item" href="https://github.com/Cao-Labs/lutesAI2025/blob/main/ChrisB/run_blip2.py" target="_blank" rel="noopener"><strong>BLIP-2 Caption Workflow</strong><span>Vision-language generation / Python</span></a>
-            <a class="archive-item" href="https://github.com/Cao-Labs/lutesAI2025/blob/main/ChrisB/eval_similarity_gpu.py" target="_blank" rel="noopener"><strong>Similarity Evaluation</strong><span>GO similarity scoring / Evaluation script</span></a>
-            <a class="archive-item" href="../assets/supporting/design/bridging-biology-and-ai-understanding.pdf" target="_blank" rel="noopener"><strong>Bridging Biology And AI</strong><span>Earlier research poster / PDF</span></a>
-          </div></section>
+          <section id="icibm">
+            <h2>ICIBM 2026 flash talk and poster</h2>
+            <p>
+              The International Conference on Intelligent Biology and Medicine accepted the submission,
+              <em>
+                Multimodal Protein Function Inference via Vision-Language Models and Structural Similarity
+                Representations
+              </em>, for a flash talk. Dr. Renzhi Cao represented me at the conference in New York.
+            </p>
+            <p>
+              The poster shows why I looked beyond the average similarity score. A model could score well
+              while repeating the same caption for different proteins. I also checked how much the captions
+              varied.
+            </p>
+          </section>
+          <section>
+            <h2>Feedback on the earlier submission</h2>
+            <p>
+              CCSC Northwest 2026 declined an earlier submission about this project. Reviewers differed on how
+              accessible the paper was to computing educators. One found the caption examples helpful, while
+              others recommended a specialist audience and a closer look at the evaluation.
+            </p>
+          </section>
+          <section>
+            <h2>Project Artifacts</h2>
+            <div class="archive-list">
+              <a class="archive-item" href="../assets/supporting/design/protein-function-icibm-2026.pdf">
+                <strong>ICIBM 2026 poster</strong>
+                <span>Pilot results and limitations / PDF</span>
+              </a>
+              <a class="archive-item" href="../assets/supporting/design/protein-visualization-slides.pdf">
+                <strong>Related research slides</strong>
+                <span>Earlier submission title / 8 slides / PDF</span>
+              </a>
+              <a
+                class="archive-item"
+                href="https://github.com/Cao-Labs/lutesAI2025/tree/main/ChrisB"
+                target="_blank"
+                rel="noopener"
+              >
+                <strong>ChrisB Workstream</strong>
+                <span>README / Scripts / Evaluation outputs / Public GitHub folder</span>
+              </a>
+              <a
+                class="archive-item"
+                href="https://github.com/Cao-Labs/lutesAI2025/blob/main/ChrisB/generate_protein_image.py"
+                target="_blank"
+                rel="noopener"
+              >
+                <strong>Protein Image Generation</strong>
+                <span>Embedding visualization workflow / Python</span>
+              </a>
+              <a
+                class="archive-item"
+                href="https://github.com/Cao-Labs/lutesAI2025/blob/main/ChrisB/run_blip2.py"
+                target="_blank"
+                rel="noopener"
+              >
+                <strong>BLIP-2 Caption Workflow</strong>
+                <span>Vision-language generation / Python</span>
+              </a>
+              <a
+                class="archive-item"
+                href="https://github.com/Cao-Labs/lutesAI2025/blob/main/ChrisB/eval_similarity_gpu.py"
+                target="_blank"
+                rel="noopener"
+              >
+                <strong>Similarity Evaluation</strong>
+                <span>GO similarity scoring / Evaluation script</span>
+              </a>
+              <a
+                class="archive-item"
+                href="../assets/supporting/design/bridging-biology-and-ai-understanding.pdf"
+                target="_blank"
+                rel="noopener"
+              >
+                <strong>Bridging Biology And AI</strong>
+                <span>Earlier research poster / PDF</span>
+              </a>
+            </div>
+          </section>
         </div>
       </section>
     </main>
-    <footer class="footer"><div class="footer-inner"><p>Christopher Barker Portfolio</p><p><a href="../index.html#about">About</a> / <a href="../projects.html">Projects</a> / <a href="../resume.html">Resume</a> / <a href="../contact.html">Contact</a></p></div></footer>
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>Christopher Barker Portfolio</p>
+        <p>
+          <a href="../index.html#about">About</a>
+          /
+          <a href="../projects.html">Projects</a>
+          /
+          <a href="../resume.html">Resume</a>
+          /
+          <a href="../contact.html">Contact</a>
+        </p>
+      </div>
+    </footer>
   </body>
 </html>

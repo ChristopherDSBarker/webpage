@@ -44,6 +44,17 @@ a {
   color: inherit;
 }
 
+/* Keep anchor targets below the sticky navigation and film strip. */
+.site-header ~ main [id] {
+  scroll-margin-top: 112px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -53,12 +64,7 @@ a {
   backdrop-filter: blur(18px);
 }
 
-/*
-  NAVBAR / BRANDING SYSTEM
-  - Purpose: keep the navbar compact and product-focused; brand anchor sizing lives in `.brand-mark`.
-  - Intent: visual weight changes should be made in CSS (scale, padding) not by swapping images.
-  - Accessibility: emblem images are decorative; use visible text for accessibility and navigation.
-*/
+/* The emblem size is controlled by .brand-mark. */
 
 .site-header::before {
   content: "";
@@ -499,17 +505,7 @@ p {
   background: rgba(63, 140, 255, 0.22);
 }
 
-/* ─── FEATURED REEL SYSTEM ───
-   Curated hero visuals for recruiter-facing proof-points. Horizontal scroll reel with
-   snap alignment. Purpose: showcase strongest projects with tight 3:2 hero crops (not
-   full poster previews). Each card is ~320–35vw wide depending on container.
-   
-   Curation strategy: featured reel prioritizes visual energy (gameplay, results, UI)
-   over artifact documentation. Underperforming assets flagged for replacement:
-   - Branding placeholder (abstract visual → master board crop priority)
-   - Full poster thumbnails (document previews → tight hero moments)
-   - Missing Derailed gameplay (interaction proof-point)
-*/
+/* Each project reel scrolls horizontally and snaps to one card at a time. */
 
 .project-grid {
   /* Horizontal scroll container with snap alignment for mobile + desktop */
@@ -523,10 +519,10 @@ p {
   overscroll-behavior-inline: contain;
   scroll-snap-type: inline mandatory;
   scroll-padding-inline: 12px;
-  
+
   /* Tight padding to maximize poster visibility; reduced from 34px → 18px vertical */
   padding: 18px 12px 24px;
-  
+
   /* Film-strip background: header/footer accent bars with repeating sprocket pattern */
   background:
     linear-gradient(#030303 0 22px, transparent 22px calc(100% - 22px), #030303 calc(100% - 22px)),
@@ -705,17 +701,7 @@ p {
   box-sizing: border-box;
 }
 
-/* ─── THUMBNAIL SYSTEM ───
-   Two-tier visual fallback for when hero PNG exports aren't ready:
-   
-   1. .thumb (img element): displays PNG from images/thumbnails/ or falls back to
-      CSS fallback if path missing. 260px tall for featured; 204px for supporting.
-   
-   2. .visual-thumb (div): CSS-generated gradient + pattern fallback for design/data/code
-      projects without PNG exports. Generates abstract visual that suggests project
-      type: .ai-thumb (radial + gradient), .design-thumb (grid), .data-thumb (bars),
-      .code-thumb (lines), .creative-thumb (organic).
-*/
+/* Use .thumb for image files and .visual-thumb for CSS illustrations. */
 
 .thumb {
   /* Real image: PNG from images/thumbnails/ directory */
@@ -1955,32 +1941,16 @@ p {
   background: rgba(255, 250, 240, 0.28);
 }
 
-/* ─── PROJECT-SPECIFIC FOCAL POSITIONING ───
-   Curated hero thumbnail system: each featured project intentionally crops
-   to highlight the strongest implementation proof-point, not a generic
-   document preview centered on the canvas.
-   
-   Philosophy: Posters, dashboards, diagrams, and UI screenshots are NOT
-   treated as generic images. Each has:
-   - Intentional hero visual (recruiter-facing proof-point)
-   - Intentional focal crop (visual hierarchy + removes whitespace)
-   - Intentional object-position anchor (vertical shift from "center")
-   
-   Result: Thumbnails read as curated hero moments with clear focal regions,
-   not scaled-down documents with random center crops.
-*/
+/* These rules position individual project thumbnails inside their frames. */
 
-/* Protein AI Pipeline: derived crop removes title block and centers implementation panels */
 .thumb.protein-ai-thumb {
   object-position: center;
 }
 
-/* Opioid Analysis: derived crop anchors chart cluster and key findings */
 .thumb.opioid-thumb {
   object-position: center;
 }
 
-/* Grocery Analytics: derived crop favors dashboard/methods proof over poster title */
 .thumb.grocery-thumb {
   object-position: center;
 }
@@ -2570,8 +2540,12 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-header::before,
   .film-runner::before {
     animation: none;
+  }
+
+  .film-runner::before {
     transform: translateX(-22%);
   }
 

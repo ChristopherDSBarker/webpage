@@ -1,6 +1,8 @@
 document.documentElement.classList.add("js-enabled");
 
-document.querySelectorAll(".reel-shell").forEach((shell) => {
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function setupReel(shell) {
   const reel = shell.querySelector("[data-reel]");
   const prev = shell.querySelector("[data-reel-prev]");
   const next = shell.querySelector("[data-reel-next]");
@@ -14,30 +16,36 @@ document.querySelectorAll(".reel-shell").forEach((shell) => {
     const distance = card
       ? card.getBoundingClientRect().width + (Number.isNaN(gap) ? 0 : gap)
       : reel.clientWidth * 0.8;
-    reel.scrollBy({ left: direction * distance, behavior: "smooth" });
+    reel.scrollBy({ left: direction * distance, behavior: reducedMotion.matches ? "instant" : "smooth" });
   };
 
   prev.addEventListener("click", () => move(-1));
   next.addEventListener("click", () => move(1));
-});
+}
 
-const badgeTone = (label) => {
-  const value = label.toLowerCase();
-  if (value.includes("featured")) return "featured";
-  if (value.includes("complete")) return "complete";
-  if (value.includes("archived")) return "archived";
-  if (value.includes("experimental") || value.includes("in progress")) return "experimental";
-  if (value.includes("research")) return "research";
-  if (value.includes("ai") || value.includes("ml") || value.includes("notebook") || value.includes("data")) return "data";
-  if (value.includes("java") || value.includes("processing") || value.includes("code") || value.includes("algorithm")) return "code";
-  if (value.includes("design") || value.includes("pdf") || value.includes("typography") || value.includes("editorial") || value.includes("packaging")) return "design";
-  if (value.includes("documentary") || value.includes("video") || value.includes("animation") || value.includes("campaign") || value.includes("sticker")) return "media";
-  return "neutral";
-};
+document.querySelectorAll(".reel-shell").forEach(setupReel);
 
-document.querySelectorAll(".archive-item > span").forEach((metadata) => {
+// Match whole words so HTML and email never receive the ML or AI badge color.
+const badgeRules = [
+  ["featured", /\bfeatured\b/i],
+  ["complete", /\bcomplete\b/i],
+  ["archived", /\barchived\b/i],
+  ["experimental", /\b(experimental|in progress)\b/i],
+  ["research", /\bresearch\b/i],
+  ["data", /\b(ai|ml|notebook|data|machine learning)\b/i],
+  ["code", /\b(java|javascript|html|php|python|processing|code|algorithms?)\b/i],
+  ["design", /\b(design|pdf|typography|editorial|packaging)\b/i],
+  ["media", /\b(documentary|video|animation|campaign|sticker)\b/i],
+];
+
+function badgeTone(label) {
+  const rule = badgeRules.find(([, pattern]) => pattern.test(label));
+  return rule ? rule[0] : "neutral";
+}
+
+function renderBadges(metadata) {
   const labels = metadata.textContent
-    .split("/")
+    .split(/\s+\/\s+/)
     .map((label) => label.trim())
     .filter(Boolean)
     .filter((label, index) => !(index === 0 && label.toLowerCase() === "supporting"));
@@ -55,4 +63,6 @@ document.querySelectorAll(".archive-item > span").forEach((metadata) => {
   });
 
   metadata.replaceWith(badges);
-});
+}
+
+document.querySelectorAll(".archive-item > span").forEach(renderBadges);

@@ -1,42 +1,142 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png" />
     <title>PCA and SVM Model Comparison | Christopher Barker</title>
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/styles.css" />
   </head>
   <body>
-    <header class="site-header"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="brand-mark"><img src="../assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true"></span><span>Christopher Barker</span></a><div class="nav-links"><a href="../projects.html">Projects</a><a href="../resume.html">Resume</a><a href="../contact.html">Contact</a></div></nav></header>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">
+            <img src="../assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true" />
+          </span>
+          <span>Christopher Barker</span>
+        </a>
+        <div class="nav-links">
+          <a href="../projects.html">Projects</a>
+          <a href="../resume.html">Resume</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
     <main>
       <section class="case-hero">
         <div class="case-summary">
           <p class="eyebrow">CS330 · Model evaluation</p>
           <h1>PCA and SVM Model Comparison</h1>
-          <p class="lead">I tested whether adding principal components helped classification and compared three support vector machines on the same company split.</p>
-          <div class="actions"><a class="button" href="../downloads/cs330/cs330-validation.csv" download>Validation data (CSV)</a><a class="button secondary" href="../featured/financial-reporting-risk.html">Team project · 2nd place</a></div>
+          <p class="lead">
+            I tested whether adding principal components helped classification and compared three support
+            vector machines on the same company split.
+          </p>
+          <div class="actions">
+            <a class="button" href="../downloads/cs330/cs330-validation.csv" download>
+              Validation data (CSV)
+            </a>
+            <a class="button secondary" href="../featured/financial-reporting-risk.html">
+              Team project · 2nd place
+            </a>
+          </div>
         </div>
-        <img class="artifact-hero light-artifact-hero" src="../assets/supporting/data/cs330-model-comparison.svg" alt="Validation F1 fell from 0.3660 to 0.3356 with added principal components.">
+        <img
+          class="artifact-hero light-artifact-hero"
+          src="../assets/supporting/data/cs330-model-comparison.svg"
+          alt="Validation F1 fell from 0.3660 to 0.3356 with added principal components."
+        />
       </section>
       <section class="section case-layout">
         <aside class="side-panel">
           <h2>Coursework</h2>
-          <ul class="tag-list"><li>Python</li><li>PCA</li><li>SVM</li></ul>
-          <p class="meta">Two experiments used the same six financial inputs and the same company split. The CSV contains aggregate counts and scores.</p>
+          <ul class="tag-list">
+            <li>Python</li>
+            <li>PCA</li>
+            <li>SVM</li>
+          </ul>
+          <p class="meta">
+            Two experiments used the same six financial inputs and the same company split. The CSV contains
+            aggregate counts and scores.
+          </p>
           <a href="../projects.html#project-directory">All projects</a>
-        <p class="meta"><a href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/pca.ipynb">PCA notebook on GitHub</a></p></aside>
+          <p class="meta">
+            <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/pca.ipynb">
+              PCA notebook on GitHub
+            </a>
+          </p>
+        </aside>
         <div class="content-panel">
-          <section><h2>Exploring financial profiles</h2><p>In a separate clustering exercise, I grouped 1,309 rows by six financial features. The two groups contained 290 of 1,194 rows (24.29%) and 34 of 115 rows (29.57%) with an accounting enforcement label. These percentages describe the observed groups. They do not measure accuracy on new companies.</p></section>
-          <section><h2>Keeping companies separate</h2><p>The training set contained 1,053 rows from 678 companies. The validation set contained 256 rows from 170 other companies, including 58 positive rows. Keeping companies separate prevented the same company from appearing on both sides.</p></section>
-          <section><h2>Principal component analysis</h2><p>The first two principal components summarized 81.23% of variation in the training inputs. Adding either the first component or both to logistic regression reduced F1 from 0.3660 to 0.3356. Explaining more variation did not improve detection here.</p></section>
-          <section><h2>Support vector machines</h2><p>The linear model found 45 of 58 positive rows and raised 139 false alarms. Its F1 of 0.3719 narrowly exceeded the two radial basis function models at 0.3651 and 0.3563. The first radial model found one more positive row at the cost of nine more false alarms.</p></section>
-          <section><h2>Did tuning help?</h2><p>In Lab 3, our group compared nine radial SVM settings using three folds grouped by company. The best setting averaged 0.3939 F1 across folds. On the held-out companies it scored 0.3563, below the baseline of 0.3651.</p>
-            <p><a href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/svm.py">SVM training script on GitHub</a> · Both experiments require the course training file, train.csv.</p></section>
-          <section><h2>Scope</h2><p>F1 balances precision and recall. These scores come from one validation split. I did not run a final test or select the team’s submitted model from these results.</p></section>
+          <section>
+            <h2>Exploring financial profiles</h2>
+            <p>
+              In a separate clustering exercise, I grouped 1,309 rows by six financial features. The two
+              groups contained 290 of 1,194 rows (24.29%) and 34 of 115 rows (29.57%) with an accounting
+              enforcement label. These percentages describe the observed groups. They do not measure accuracy
+              on new companies.
+            </p>
+          </section>
+          <section>
+            <h2>Keeping companies separate</h2>
+            <p>
+              The training set contained 1,053 rows from 678 companies. The validation set contained 256 rows
+              from 170 other companies, including 58 positive rows. Keeping companies separate prevented the
+              same company from appearing on both sides.
+            </p>
+          </section>
+          <section>
+            <h2>Principal component analysis</h2>
+            <p>
+              The first two principal components summarized 81.23% of variation in the training inputs. Adding
+              either the first component or both to logistic regression reduced F1 from 0.3660 to 0.3356.
+              Explaining more variation did not improve detection here.
+            </p>
+          </section>
+          <section>
+            <h2>Support vector machines</h2>
+            <p>
+              The linear model found 45 of 58 positive rows and raised 139 false alarms. Its F1 of 0.3719
+              narrowly exceeded the two radial basis function models at 0.3651 and 0.3563. The first radial
+              model found one more positive row at the cost of nine more false alarms.
+            </p>
+          </section>
+          <section>
+            <h2>Did tuning help?</h2>
+            <p>
+              In Lab 3, our group compared nine radial SVM settings using three folds grouped by company. The
+              best setting averaged 0.3939 F1 across folds. On the held-out companies it scored 0.3563, below
+              the baseline of 0.3651.
+            </p>
+            <p>
+              <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/svm.py">
+                SVM training script on GitHub
+              </a>
+              · Both experiments require the course training file, train.csv.
+            </p>
+          </section>
+          <section>
+            <h2>Scope</h2>
+            <p>
+              F1 balances precision and recall. These scores come from one validation split. I did not run a
+              final test or select the team’s submitted model from these results.
+            </p>
+          </section>
         </div>
       </section>
     </main>
-    <footer class="footer"><div class="footer-inner"><p>Christopher Barker Portfolio</p><p><a href="../index.html#about">About</a> / <a href="../projects.html">Projects</a> / <a href="../resume.html">Resume</a> / <a href="../contact.html">Contact</a></p></div></footer>
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>Christopher Barker Portfolio</p>
+        <p>
+          <a href="../index.html#about">About</a>
+          /
+          <a href="../projects.html">Projects</a>
+          /
+          <a href="../resume.html">Resume</a>
+          /
+          <a href="../contact.html">Contact</a>
+        </p>
+      </div>
+    </footer>
   </body>
 </html>

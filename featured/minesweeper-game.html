@@ -1,36 +1,153 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png" />
     <title>Minesweeper Game | Christopher Barker</title>
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/styles.css" />
   </head>
   <body>
-    <header class="site-header"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="brand-mark"><img src="../assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true"></span><span>Christopher Barker</span></a><div class="nav-links"><a href="../projects.html">Projects</a><a href="../resume.html">Resume</a><a href="../contact.html">Contact</a></div></nav></header>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">
+            <img src="../assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true" />
+          </span>
+          <span>Christopher Barker</span>
+        </a>
+        <div class="nav-links">
+          <a href="../projects.html">Projects</a>
+          <a href="../resume.html">Resume</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
     <main>
       <section class="case-hero">
         <div class="case-summary">
           <p class="eyebrow">Featured project</p>
           <h1>Minesweeper Game</h1>
-          <p class="lead">A tile-based game project focused on board state, player interaction, win/loss feedback, and visual clarity.</p>
-          <div class="actions"><a class="button" href="../assets/minesweeper/function.js" target="_blank" rel="noopener">View Game Logic</a><a class="button secondary" href="https://www.youtube.com/watch?v=UMuGY4mPuxc" target="_blank" rel="noopener">Watch Gameplay Demo</a><a class="button secondary" href="../assets/minesweeper/index.php" target="_blank" rel="noopener">Open PHP Entry</a></div>
+          <p class="lead">
+            I built a browser game where players reveal tiles, flag suspected mines, and use nearby numbers to
+            choose their next move.
+          </p>
+          <div class="actions">
+            <a class="button" href="../assets/minesweeper/function.js" target="_blank" rel="noopener">
+              View Game Logic
+            </a>
+            <a
+              class="button secondary"
+              href="https://www.youtube.com/watch?v=UMuGY4mPuxc"
+              target="_blank"
+              rel="noopener"
+            >
+              Watch Gameplay Demo
+            </a>
+            <a class="button secondary" href="../assets/minesweeper/index.php" target="_blank" rel="noopener">
+              Open PHP Entry
+            </a>
+          </div>
         </div>
-        <img src="../images/thumbnails/heroes/minesweeper-game-hero.png" alt="Minesweeper revealed gameplay board">
+        <img
+          src="../images/thumbnails/heroes/minesweeper-game-hero.png"
+          alt="Minesweeper revealed gameplay board"
+        />
       </section>
       <section class="case-layout">
-        <aside class="side-panel"><h2>Technologies</h2><ul class="tag-list"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Game logic</li></ul><p class="meta">Curated evidence: source files, tile assets, and gameplay screenshots. No live deployment is claimed.</p><p class="meta"><a href="https://github.com/ChristopherDSBarker/webpage/tree/main/assets/minesweeper">Source on GitHub</a></p></aside>
+        <aside class="side-panel">
+          <h2>Technologies</h2>
+          <ul class="tag-list">
+            <li>JavaScript</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Game logic</li>
+          </ul>
+          <p class="meta">
+            Watch the walkthrough or inspect the source files. This page does not run the game.
+          </p>
+          <p class="meta">
+            <a href="https://github.com/ChristopherDSBarker/webpage/tree/main/assets/minesweeper">
+              Source on GitHub
+            </a>
+          </p>
+        </aside>
         <div class="content-panel">
-          <section><h2>Problem</h2><p>Create a playable browser game with predictable tile behavior and readable game state.</p></section>
-          <section><h2>Process</h2><p>Built core game logic around hidden cells, bombs, flags, revealed tiles, and player feedback.</p></section>
-          <section><h2>Outcome</h2><p>The project demonstrates interactive programming fundamentals through source files, tile assets, and captured gameplay states.</p></section>
-          <section><h2>Screenshots</h2><div class="screenshot-grid"><img src="../assets/minesweeper/screenshots/minesweeper-start-board.png" alt="Minesweeper starting board"><img src="../assets/minesweeper/screenshots/minesweeper-revealed-board.png" alt="Minesweeper revealed board with numbered cells"></div></section>
-          <section><h2>Video</h2><p>The screenshots and source files remain the primary evidence. A short gameplay walkthrough is available as supporting context.</p><div class="video-embed"><iframe src="https://www.youtube.com/embed/UMuGY4mPuxc" title="Minesweeper gameplay demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p><a href="https://www.youtube.com/watch?v=UMuGY4mPuxc" target="_blank" rel="noopener">Watch Gameplay Demo</a></p></section>
-          <section><h2>Source Materials</h2><p><a href="../assets/minesweeper/index.php" target="_blank" rel="noopener">PHP entry file</a> / <a href="../assets/minesweeper/function.js" target="_blank" rel="noopener">Function logic</a> / <a href="../assets/minesweeper/class.js" target="_blank" rel="noopener">Class logic</a></p></section>
+          <section>
+            <h2>Problem</h2>
+            <p>Players need to tell hidden, revealed, and flagged tiles apart at a glance.</p>
+          </section>
+          <section>
+            <h2>Process</h2>
+            <p>
+              I used JavaScript to track which tiles contain mines and which ones the player has revealed or
+              flagged.
+            </p>
+          </section>
+          <section>
+            <h2>Outcome</h2>
+            <p>
+              Compare the starting board with the next screenshot to see how the tiles change as the player
+              moves.
+            </p>
+          </section>
+          <section>
+            <h2>Screenshots</h2>
+            <div class="screenshot-grid">
+              <img
+                src="../assets/minesweeper/screenshots/minesweeper-start-board.png"
+                alt="Minesweeper starting board"
+              />
+              <img
+                src="../assets/minesweeper/screenshots/minesweeper-revealed-board.png"
+                alt="Minesweeper revealed board with numbered cells"
+              />
+            </div>
+          </section>
+          <section>
+            <h2>Video</h2>
+            <p>Watch a short round of Minesweeper.</p>
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube.com/embed/UMuGY4mPuxc"
+                title="Minesweeper gameplay demo"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p>
+              <a href="https://www.youtube.com/watch?v=UMuGY4mPuxc" target="_blank" rel="noopener">
+                Watch Gameplay Demo
+              </a>
+            </p>
+          </section>
+          <section>
+            <h2>Source Materials</h2>
+            <p>
+              <a href="../assets/minesweeper/index.php" target="_blank" rel="noopener">PHP entry file</a>
+              /
+              <a href="../assets/minesweeper/function.js" target="_blank" rel="noopener">Function logic</a>
+              /
+              <a href="../assets/minesweeper/class.js" target="_blank" rel="noopener">Class logic</a>
+            </p>
+          </section>
         </div>
       </section>
     </main>
-    <footer class="footer"><div class="footer-inner"><p>Christopher Barker Portfolio</p><p><a href="../index.html#about">About</a> / <a href="../projects.html">Projects</a> / <a href="../resume.html">Resume</a> / <a href="../contact.html">Contact</a></p></div></footer>
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>Christopher Barker Portfolio</p>
+        <p>
+          <a href="../index.html#about">About</a>
+          /
+          <a href="../projects.html">Projects</a>
+          /
+          <a href="../resume.html">Resume</a>
+          /
+          <a href="../contact.html">Contact</a>
+        </p>
+      </div>
+    </footer>
   </body>
 </html>

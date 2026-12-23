@@ -1,38 +1,105 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png" />
     <title>PLU Walking Map | Christopher Barker</title>
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/styles.css" />
   </head>
   <body>
-    <header class="site-header"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="brand-mark"><img src="../assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true"></span><span>Christopher Barker</span></a><div class="nav-links"><a href="../projects.html">Projects</a><a href="../resume.html">Resume</a><a href="../contact.html">Contact</a></div></nav></header>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">
+            <img src="../assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true" />
+          </span>
+          <span>Christopher Barker</span>
+        </a>
+        <div class="nav-links">
+          <a href="../projects.html">Projects</a>
+          <a href="../resume.html">Resume</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
     <main>
       <section class="case-hero">
         <div class="case-summary">
           <p class="eyebrow">Supporting project</p>
           <h1>PLU Walking Map</h1>
-          <p class="lead">Explore a top-down campus map with a camera that follows the player and collision checks around buildings and water.</p>
-          <div class="actions"><a class="button" href="../assets/plu-map/index.html">Open walking demo</a><a class="button secondary" href="https://github.com/ChristopherDSBarker/interactive_amp">GitHub repository</a></div>
+          <p class="lead">
+            Explore a top-down campus map with a camera that follows the player and collision checks around
+            buildings and water.
+          </p>
+          <div class="actions">
+            <a class="button" href="../assets/plu-map/index.html">Open walking demo</a>
+            <a class="button secondary" href="https://github.com/ChristopherDSBarker/interactive_amp">
+              GitHub repository
+            </a>
+          </div>
         </div>
-        <img class="artifact-hero light-artifact-hero" src="../assets/plu-map/overview.svg" alt="Campus map drawn from OpenStreetMap geometry">
+        <img
+          class="artifact-hero light-artifact-hero"
+          src="../assets/plu-map/overview.svg"
+          alt="Campus map drawn from OpenStreetMap geometry"
+        />
       </section>
       <section class="section case-layout">
         <aside class="side-panel">
           <h2>Browser prototype</h2>
-          <ul class="tag-list"><li>JavaScript</li><li>Canvas</li><li>OpenStreetMap</li></ul>
-          <p class="meta">I developed the JavaScript walking prototype. The map supports arrow keys and touch controls. <a href="../assets/plu-map/game.js">View renderer</a></p>
+          <ul class="tag-list">
+            <li>JavaScript</li>
+            <li>Canvas</li>
+            <li>OpenStreetMap</li>
+          </ul>
+          <p class="meta">
+            I developed the JavaScript walking prototype. The map supports arrow keys and touch controls.
+            <a href="../assets/plu-map/game.js">View renderer</a>
+          </p>
           <a href="../projects.html#project-directory">All projects</a>
         </aside>
         <div class="content-panel">
-          <section><h2>From geographic data to a canvas</h2><p>The project converts a local OpenStreetMap export into a 2,400 × 1,873 coordinate space. The browser loads the paths, roads, and building outlines once and draws the visible area as you move.</p></section>
-          <section><h2>Movement and collisions</h2><p>Hold WASD, the arrow keys, or the on-screen buttons. The renderer checks the player’s feet against building and water boundaries. The camera follows the player and stops at the map edges.</p></section>
-          <section><h2>Map source</h2><p>The preview uses <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> data. <a href="../assets/plu-map/gameMap.json" download>Download the derived map data (ODbL 1.0)</a>. Some door locations are generated for illustration. Use an official campus map for directions.</p></section>
+          <section>
+            <h2>From geographic data to a canvas</h2>
+            <p>
+              The project converts a local OpenStreetMap export into a 2,400 × 1,873 coordinate space. The
+              browser loads the paths, roads, and building outlines once and draws the visible area as you
+              move.
+            </p>
+          </section>
+          <section>
+            <h2>Movement and collisions</h2>
+            <p>
+              Hold WASD, the arrow keys, or the on-screen buttons. The renderer checks the player’s feet
+              against building and water boundaries. The camera follows the player and stops at the map edges.
+            </p>
+          </section>
+          <section>
+            <h2>Map source</h2>
+            <p>
+              The preview uses
+              <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+              data.
+              <a href="../assets/plu-map/gameMap.json" download>Download the derived map data (ODbL 1.0)</a>. Some door locations are generated for illustration. Use an official campus map for directions.
+            </p>
+          </section>
         </div>
       </section>
     </main>
-    <footer class="footer"><div class="footer-inner"><p>Christopher Barker Portfolio</p><p><a href="../index.html#about">About</a> / <a href="../projects.html">Projects</a> / <a href="../resume.html">Resume</a> / <a href="../contact.html">Contact</a></p></div></footer>
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>Christopher Barker Portfolio</p>
+        <p>
+          <a href="../index.html#about">About</a>
+          /
+          <a href="../projects.html">Projects</a>
+          /
+          <a href="../resume.html">Resume</a>
+          /
+          <a href="../contact.html">Contact</a>
+        </p>
+      </div>
+    </footer>
   </body>
 </html>

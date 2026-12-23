@@ -18,6 +18,8 @@ class Page(HTMLParser):
     def __init__(self, text):
         super().__init__()
         self.ids = set()
+        self.issues = []
+        self.heading_count = 0
         self.refs = []
         self.cards = []
         self.sources = {}
@@ -27,6 +29,16 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == "h1":
+            self.heading_count += 1
+        if data.get("id") in self.ids:
+            self.issues.append(f"duplicate id {data['id']}")
+        if tag == "img" and "alt" not in data:
+            self.issues.append(f"missing alt text on {data.get('src')}")
+        if tag == "iframe" and not data.get("title"):
+            self.issues.append(f"missing frame title on {data.get('src')}")
+        if tag == "div" and data.get("aria-label") and not data.get("role"):
+            self.issues.append(f"label requires a role on {data.get('class')}")
         # Pair the project and source links within each directory entry.
         if "archive-item" in data.get("class", "").split():
             self.directory_entry = None
@@ -62,6 +74,11 @@ def main():
         if name.endswith(".html"):
             page = pages[name] = Page(git("show", ":" + name))
             refs.extend((name, url) for url in page.refs)
+            # Exported notebooks and historical assignments keep their original markup.
+            if not name.startswith("assets/") and name != "about.html":
+                if page.heading_count != 1:
+                    issues.append(f"{name}: expected one main heading")
+                issues.extend(f"{name}: {message}" for message in page.issues)
         if name.endswith(".css") or name == "assets/plu-map/game.js":
             text = git("show", ":" + name)
             refs.extend((name, url) for url in re.findall(
