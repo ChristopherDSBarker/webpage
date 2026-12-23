@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png" />
     <title>Mabi AI | Christopher Barker</title>
-    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/styles.css?v=20261222c" />
   </head>
   <body>
     <header class="site-header">
@@ -57,10 +57,14 @@
             <a class="button secondary" href="../assets/featured/mabi-ai/FinalAI.ipynb">View Notebook</a>
           </div>
         </div>
-        <img
-          src="../images/thumbnails/heroes/mabi-ai-hero.png"
-          alt="Mabi AI legacy pet behavior logic thumbnail with XML rule text"
-        />
+        <figure class="source-preview">
+          <figcaption>final_pet_ai.xml · Healing conditions</figcaption>
+          <pre><code>&lt;rule name="Heal - Master Targeted"&gt;
+    &lt;conditions&gt;
+        &lt;condition name="skill_preparable" pet_skill="healing"/&gt;
+        &lt;condition name="master_damaged_life_greater" life="200"/&gt;
+    &lt;/conditions&gt;</code></pre>
+        </figure>
       </section>
       <section class="case-layout">
         <aside class="side-panel">
@@ -90,7 +94,12 @@
             </p>
           </section>
           <section>
-            <h2>Outcome</h2>
+            <h2>How the healing rule works</h2>
+            <p>
+              The <a href="https://github.com/ChristopherDSBarker/Mabinogi/blob/main/final_pet_ai.xml">current XML file</a>
+              checks whether the pet can prepare a healing skill and whether its owner has lost more than
+              200 life points. Both checks must pass before the pet starts the healing sequence.
+            </p>
             <p>
               Each rule specifies a trigger, a condition, and an action. I checked those parts when a pet
               behaved unexpectedly.

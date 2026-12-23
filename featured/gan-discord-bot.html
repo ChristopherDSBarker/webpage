@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png" />
     <title>GAN Discord Bot | Christopher Barker</title>
-    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/styles.css?v=20261222c" />
   </head>
   <body>
     <header class="site-header">
@@ -43,19 +43,17 @@
             <a class="button secondary" href="../projects.html">All Projects</a>
           </div>
         </div>
-        <div class="media-frame">
-          <div
-            class="visual-thumb discord-thumb case-thumb"
-            role="img"
-            aria-label="GAN Discord bot interface preview"
-          >
-            <div class="thumb-art discord-bot" aria-hidden="true">
-              <span class="discord-rail"></span>
-              <span class="bot-message"></span>
-              <span class="generated-image"></span>
-            </div>
-          </div>
-        </div>
+        <figure class="source-preview">
+          <figcaption>GAN_image.py · Discord message handler</figcaption>
+          <pre><code>async def on_message(message):
+    if message.author.bot: return
+    content = message.content.lower()
+    if "horse" in content:
+        await message.channel.send("🎨 pic please")
+        z = torch.randn(1, Z_DIM, 1, 1).to(DEVICE)
+        with torch.no_grad():
+            img = generator(z)</code></pre>
+        </figure>
       </section>
       <section class="case-layout">
         <aside class="side-panel">

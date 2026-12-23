@@ -2703,26 +2703,39 @@ p {
   }
 }
 
-/* ─── VALORANT DISCORD BOT: portrait screenshot patch ────────────────────────
-   Discord embed screenshots are portrait/tall. These rules override the global
-   cover-crop defaults so the full embed is always visible without distortion.
-   Every selector here is scoped to this project only — no other card is affected. */
-
-/* Reel card thumbnail — homepage and projects page */
-.home-page .project-grid[data-reel] a[href="featured/valorant-discord-bot.html"] .thumb,
-.projects-page .project-grid[data-reel] a[href="featured/valorant-discord-bot.html"] .thumb {
+.project-grid .thumb.repository-preview {
   object-fit: contain;
-  object-position: center top;
-  background: #111827;
+  background: var(--paper);
+  padding: 0.45rem;
 }
 
-/* Detail page: hero image — allow portrait height, no fixed clamp */
-.artifact-hero.val-discord-hero {
-  height: auto;
-  min-height: 280px;
-  max-height: none;
-  object-fit: contain;
-  object-position: center top;
+/* Repository excerpts double as the source for their project card previews. */
+.source-preview {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.source-preview figcaption {
+  background: #172a48;
+  padding: 14px 18px;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.source-preview pre {
+  margin: 0;
+  padding: 18px;
+  font: 0.92rem/1.55 ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.source-preview code {
+  font: inherit;
 }
 
 /* Detail page: screenshot section — single-column, portrait-safe */

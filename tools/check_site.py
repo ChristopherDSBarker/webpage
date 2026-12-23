@@ -22,10 +22,16 @@ class Page(HTMLParser):
         self.heading_count = 0
         self.refs = []
         self.cards = []
+        self.card_images = {}
+        self.current_card = None
         self.sources = {}
         self.directory_entry = None
         self.feed(text)
         self.close()
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.current_card = None
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
@@ -51,7 +57,10 @@ class Page(HTMLParser):
         if data.get("id"):
             self.ids.add(data["id"])
         if "project-card" in data.get("class", "").split():
-            self.cards.append(data.get("href", ""))
+            self.current_card = data.get("href", "")
+            self.cards.append(self.current_card)
+        if tag == "img" and self.current_card:
+            self.card_images[self.current_card] = data.get("src")
         for key in ("href", "src", "poster"):
             if data.get(key):
                 self.refs.append(data[key])
@@ -115,6 +124,11 @@ def main():
         issues.append("Expected at least 50 distinct project destinations")
     if len(home) < 16 or sorted(home) != sorted(c for c in cards if c.startswith("featured/")):
         issues.append("Featured project sets differ or a featured project is missing")
+    # Featured previews should stay in sync when an app changes its interface.
+    for card in home:
+        preview = pages["index.html"].card_images.get(card)
+        if not preview or preview != pages["projects.html"].card_images.get(card):
+            issues.append(f"{card}: missing or inconsistent featured preview")
     for name in ("projects.html", "archive.html"):
         page = pages[name]
         for card in cards:

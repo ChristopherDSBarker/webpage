@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png" />
     <title>Valorant Discord Bot | Christopher Barker</title>
-    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/styles.css?v=20261222c" />
   </head>
   <body>
     <header class="site-header">
@@ -51,11 +51,19 @@
             </a>
           </div>
         </div>
-        <img
-          class="artifact-hero val-discord-hero"
-          src="../assets/featured/val-discord-bot/val-discord-bot-hero.png"
-          alt="Valorant Discord bot profile embed for SiDi254#NA1 showing Gold 1 rank, 46 RR, recent competitive match history, combat stats, and estimated MMR signal"
-        />
+        <figure class="source-preview">
+          <figcaption>Ranked report · Test data</figcaption>
+          <pre><code>Player#NA1
+
+Gold 3  ·  41 RR
+
+[🎯 Coach · Latest Match]
+Won 13–8 on Sunset.
+On attack, check one first fight. Was a teammate close enough to trade if you fell?
+
+[📈 Momentum]
++100 Rank Rating over 5 updates, all RR gains.</code></pre>
+        </figure>
       </section>
       <section class="case-layout">
         <aside class="side-panel">
@@ -82,7 +90,12 @@
         </aside>
         <div class="content-panel">
           <section>
-            <h2>Overview</h2>
+            <h2>Current ranked report</h2>
+            <p>
+              The example above comes from the bot’s
+              <a href="https://github.com/ChristopherDSBarker/val_bot_api_data_tracker/blob/main/tests/report-snapshots/ranked-ten-solo.txt">ten-match test report</a>.
+              It shows sample output from the command, with Discord formatting removed.
+            </p>
             <p>
               The current Discord command opens with a short coaching summary. Select Details to see the
               matches and rounds behind it, including who you queued with.
@@ -120,7 +133,7 @@
             </p>
           </section>
           <section>
-            <h2>Screenshot</h2>
+            <h2>Earlier profile screenshot</h2>
             <div class="screenshot-grid val-discord-grid">
               <img
                 src="../assets/featured/val-discord-bot/val-discord-bot-hero.png"
