@@ -129,7 +129,11 @@ def main():
     for path in resumes | {"index.html", "projects.html", "contact.html"}:
         if site + path not in destinations:
             issues.append(f"README.md: missing public link to {path}")
-    for name in ("index.html", "resume.html"):
+    profile = REPO.rstrip("/").rsplit("/", 1)[0]
+    github_links = [url.rstrip("/") for url in pages["index.html"].refs if urlsplit(url).hostname == "github.com"]
+    if github_links != [profile]:
+        issues.append("index.html: expected one GitHub profile link")
+    for name in ("resume.html", "featured/html-resume-portfolio.html"):
         if REPO.rstrip("/") not in pages[name].refs:
             issues.append(f"{name}: missing portfolio repository link")
     for path in resumes:
