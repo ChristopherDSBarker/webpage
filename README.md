@@ -2,22 +2,22 @@
 
 [Portfolio](https://christopherdsbarker.github.io/webpage/index.html) · [Projects](https://christopherdsbarker.github.io/webpage/projects.html) · [Full résumé](https://christopherdsbarker.github.io/webpage/resume/resume2026.html) · [One-page PDF](https://christopherdsbarker.github.io/webpage/resume/christopher-barker-resume.pdf) · [Contact](https://christopherdsbarker.github.io/webpage/contact.html)
 
-I’m Christopher Barker, a frontend developer and designer based in Tacoma, Washington. At Pacific Lutheran University, I studied how AI models interpret lecture transcripts and protein similarity maps. I earned my BA in Web Development and Interactive Design in December 2026.
+Christopher Barker is a frontend developer and designer based in Tacoma, Washington. His research at Pacific Lutheran University explored how AI models interpret lecture transcripts and protein similarity maps. He earned a BA in Web Development and Interactive Design in December 2026.
 
 ## Selected work
 
-| Project | My contribution | Explore |
+| Project | Christopher’s contribution | Explore |
 | --- | --- | --- |
-| [SpeakCraft](https://christopherdsbarker.github.io/webpage/featured/speakcraft.html) | I built the Python and PHP tools for reviewing classroom transcripts. Students at Tyee High School played an adaptation of the game at STEAMpire EXPO 2026. | [Play Human or AI?](https://renzhitech.com/dsai/index.php/club/human-or-ai) |
-| [Protein visualization](https://christopherdsbarker.github.io/webpage/featured/protein-ai-pipeline.html#icibm) | I developed the visualization software and conducted the research. ICIBM 2026 selected the work for a flash talk. Dr. Renzhi Cao represented me in New York. | [Poster](https://christopherdsbarker.github.io/webpage/assets/supporting/design/protein-function-icibm-2026.pdf) · [Code](https://github.com/Cao-Labs/lutesAI2025/tree/main/ChrisB) |
-| [PLU Club Hub](https://christopherdsbarker.github.io/webpage/featured/plu-club-hub.html) | I built the searchable React club directory and shared API client for our team’s app. | [Sample calendar event](https://christopherdsbarker.github.io/webpage/downloads/club-hub/sample.ics) |
-| [PLU Walking Map](https://christopherdsbarker.github.io/webpage/supporting/plu-walking-map.html) | I built an interactive map for exploring campus. | [Open map](https://christopherdsbarker.github.io/webpage/assets/plu-map/index.html) · [Code](https://github.com/ChristopherDSBarker/interactive_amp) |
+| [SpeakCraft](https://christopherdsbarker.github.io/webpage/featured/speakcraft.html) | Built the Python and PHP tools for reviewing classroom transcripts. Students at Tyee High School played an adaptation of the game at STEAMpire EXPO 2026. | [Play Human or AI?](https://renzhitech.com/dsai/index.php/club/human-or-ai) |
+| [Protein visualization](https://christopherdsbarker.github.io/webpage/featured/protein-ai-pipeline.html#icibm) | Developed the visualization software and conducted the research. ICIBM 2026 selected the work for a flash talk. Dr. Renzhi Cao represented Christopher in New York. | [Poster](https://christopherdsbarker.github.io/webpage/assets/supporting/design/protein-function-icibm-2026.pdf) · [Code](https://github.com/Cao-Labs/lutesAI2025/tree/main/ChrisB) |
+| [PLU Club Hub](https://christopherdsbarker.github.io/webpage/featured/plu-club-hub.html) | Built the searchable React club directory and shared API client for the team’s app. | [Sample calendar event](https://christopherdsbarker.github.io/webpage/downloads/club-hub/sample.ics) |
+| [PLU Walking Map](https://christopherdsbarker.github.io/webpage/supporting/plu-walking-map.html) | Built an interactive map for exploring campus. | [Open map](https://christopherdsbarker.github.io/webpage/assets/plu-map/index.html) · [Code](https://github.com/ChristopherDSBarker/interactive_amp) |
 
 The [project directory](https://christopherdsbarker.github.io/webpage/projects.html#project-directory) links each project to its case study and available source code. SpeakCraft and PLU Club Hub require repository access. Their case studies are public.
 
 ## About this repository
 
-This repository publishes my portfolio through GitHub Pages. The site uses plain HTML, CSS and JavaScript. It runs without a build step.
+This repository publishes the portfolio through GitHub Pages. The site uses plain HTML, CSS and JavaScript. It runs without a build step.
 
 ## Local preview
 

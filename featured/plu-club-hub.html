@@ -29,8 +29,8 @@
           <p class="eyebrow">Featured project</p>
           <h1>PLU Club Hub</h1>
           <p class="lead">
-            I built a React homepage, searchable club directory and club profiles. I wrote the API client that
-            connects them to club, meeting and event data.
+            Christopher built the React homepage, searchable directory, club profiles, and shared API
+            client that connects them to club, meeting and event data.
           </p>
           <div class="actions">
             <a class="button" href="https://github.com/Kainanigames/plu-club-hub">
@@ -63,9 +63,8 @@
             <li>FastAPI</li>
           </ul>
           <p class="meta">
-            I worked on the PLU student team. My responsibilities included frontend development, API
-            integration, responsive design and testing. I also built a Python endpoint for my calendar
-            prototype.
+            Christopher’s role on the PLU student team covered frontend development, API integration,
+            responsive design and testing. He also built a Python endpoint for the calendar prototype.
           </p>
           <h2>GitHub</h2>
           <p class="meta">Both links require repository access. The sample calendar file is public.</p>
@@ -76,7 +75,7 @@
           </p>
           <p>
             <a href="https://github.com/Kainanigames/plu-club-hub/tree/chris_b">
-              My calendar prototype (chris_b, access required)
+              Calendar prototype (chris_b, access required)
             </a>
           </p>
           <a href="../projects.html#project-directory">All projects</a>
@@ -85,47 +84,46 @@
           <section>
             <h2>From the homepage to a club meeting</h2>
             <p>
-              I built the homepage sections for featured clubs and upcoming events. In the directory, students
-              can search by name, filter by category or status, and switch between cards and a list. I built
-              club profiles that bring together meeting times, rules, tags, departments and events hosted with
-              other clubs.
+              The homepage highlights featured clubs and upcoming events. In the directory, students can
+              search by name, filter by category or status, and switch between cards and a list. Club
+              profiles bring together meeting times, rules, tags, departments and events hosted with other
+              clubs.
             </p>
           </section>
           <section>
             <h2>Connecting React to FastAPI</h2>
             <p>
-              Events and meetings store their dates and locations in separate records. I wrote a shared
-              JavaScript client that retrieves those details in parallel and matches them by ID. If one lookup
-              fails, students can still browse the other events.
+              Events and meetings store their dates and locations in separate records. A shared JavaScript
+              client retrieves those details in parallel and matches them by ID. If one lookup fails,
+              students can still browse the other events.
             </p>
             <p>
-              I made the API address configurable so teammates could run the frontend against their own
-              development servers.
+              Each teammate could set the API address to use a local development server.
             </p>
           </section>
           <section>
             <h2>Fixing misleading error messages</h2>
             <p>
-              The API returned a 404 both for an empty event list and for a missing club. I updated the client
-              to recognize the specific response for an empty list. Students now see an empty state when there
-              are no events, while a missing club still shows an error.
+              The API returned a 404 both for an empty event list and for a missing club. The updated
+              client recognizes the specific response for an empty list. Students now see an empty state
+              when there are no events, while a missing club still shows an error.
             </p>
           </section>
           <section>
             <h2>Testing the mobile layout</h2>
             <p>
-              I checked the homepage, directory and club profiles in Chromium and Safari. I fixed navigation
-              links that overflowed on narrow screens, stacked the homepage sections on phones and repaired
-              the logo link on club pages.
+              Christopher tested the homepage, directory, and club profiles in Chromium and Safari. He
+              fixed overflowing navigation links, stacked homepage sections on phones, and repaired the
+              logo link on club pages.
             </p>
           </section>
           <section>
             <h2>Calendar filters and prototype views</h2>
             <p>
-              The main branch lists events and lets students filter by date, club, department, event type and
-              club status. It shows undated events separately. On my
+              The main branch lists events and lets students filter by date, club, department, event type
+              and club status. It shows undated events separately. On the
               <code>chris_b</code>
-              branch, I added week and month grids that use the same filters.
+              branch, week and month grids use the same filters.
             </p>
           </section>
           <section>
@@ -142,17 +140,17 @@
               sample file. The Google and Apple calendar buttons are mockups.
             </p>
             <p>
-              In my prototype, a React button requests one iCalendar file from the Python API. The main branch
-              still has a placeholder for this control. Students can import the event into their calendar
-              without connecting an account. Later changes require a fresh download.
+              In the prototype, a React button requests one iCalendar file from the Python API. The main
+              branch still has a placeholder for this control. Students can import the event into their
+              calendar without connecting an account. Later changes require a fresh download.
             </p>
           </section>
           <section>
             <h2>Checking the export</h2>
             <p>
-              I tested how the exporter handles timed and all-day events, daylight saving changes, and
-              incomplete dates. The sample file contains one fictional event on October 20, 2026, from 2:00 to
-              3:30 PM Pacific.
+              Tests covered how the exporter handles timed and all-day events, daylight saving changes,
+              and incomplete dates. The sample file contains one fictional event on October 20, 2026, from
+              2:00 to 3:30 PM Pacific.
             </p>
           </section>
         </div>
