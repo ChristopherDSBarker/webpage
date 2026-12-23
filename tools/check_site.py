@@ -187,9 +187,19 @@ def main():
         card = f"featured/{slug}.html"
         if sources.get(card) != url or url not in resume.refs or "../" + card not in resume.refs:
             issues.append(f"{slug}: check repository and web résumé links")
-        public_url = site + card
-        if public_url not in pages["assets/resume/source-resume2026.html"].refs:
-            issues.append(f"{slug}: missing case study in PDF source")
+    # The one-page résumé features a subset of the full project history.
+    selected = [
+        "featured/protein-ai-pipeline.html",
+        "featured/speakcraft.html",
+        "featured/financial-reporting-risk.html",
+        "supporting/praxis.html",
+        "featured/valorant-discord-bot.html",
+    ]
+    print_links = pages["assets/resume/source-resume2026.html"].refs
+    if [url for url in print_links if url.startswith((site + "featured/", site + "supporting/"))] != [
+        site + card for card in selected
+    ]:
+        issues.append("Check the five selected project links and their order in the PDF source")
     for card in cards:
         if card not in pages or not card.startswith(("featured/", "supporting/")):
             continue
