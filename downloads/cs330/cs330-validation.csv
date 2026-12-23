@@ -1,0 +1,7 @@
+model,configuration,TN,FP,FN,TP,precision,recall,F1
+Logistic regression,Original,131,67,30,28,0.2947,0.4828,0.3660
+Logistic regression,Original + PC1,132,66,33,25,0.2747,0.4310,0.3356
+Logistic regression,Original + PC1 + PC2,132,66,33,25,0.2747,0.4310,0.3356
+SVM,A - Linear,59,139,13,45,0.2446,0.7759,0.3719
+SVM,B - RBF,50,148,12,46,0.2371,0.7931,0.3651
+SVM,C - RBF (C=10),53,145,14,44,0.2328,0.7586,0.3563

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 390" font-family="Arial,sans-serif"><title>Ranking financial reports</title><desc>Average precision on validation data</desc><rect width="600" height="390" fill="#f8fafc"/>
+<text x="32" y="49" fill="#193652" font-size="30" font-weight="700">Ranking financial reports</text>
+<text x="32" y="84" fill="#193652" font-size="22" font-weight="500">Average precision on validation data</text>
+<text x="32" y="137" fill="#193652" font-size="22" font-weight="600">Logistic regression</text>
+<text x="477" y="137" fill="#193652" font-size="24" font-weight="700">0.3840</text>
+<rect x="32" y="149" width="530" height="23" rx="4" fill="#dce6f1"/><rect x="32" y="149" width="203.52" height="23" rx="4" fill="#2159aa"/>
+<text x="32" y="234" fill="#193652" font-size="22" font-weight="600">Random forest</text>
+<text x="477" y="234" fill="#193652" font-size="24" font-weight="700">0.4555</text>
+<rect x="32" y="246" width="530" height="23" rx="4" fill="#dce6f1"/><rect x="32" y="246" width="241.42" height="23" rx="4" fill="#b45214"/>
+<text x="32" y="363" fill="#193652" font-size="19" font-weight="500">Scale 0–1  ·  Higher scores indicate better ranking</text>
+</svg>

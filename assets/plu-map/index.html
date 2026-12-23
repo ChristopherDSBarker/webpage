@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLU Walking Map | Christopher Barker</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="app-shell">
+<header class="topbar"><div><a href="../../supporting/plu-walking-map.html">← Project overview</a> · <a href="https://github.com/ChristopherDSBarker/interactive_amp">GitHub</a>
+<h1>PLU Walking Map</h1></div><div><strong id="map-source" role="status">Loading map…</strong> · <span id="position"></span><br>Hold WASD, arrow keys, or the buttons below to move.</div></header>
+<section class="game-layout"><canvas id="game" width="960" height="640" tabindex="0" aria-label="Campus walking prototype. Move with WASD or arrow keys."></canvas></section>
+<div class="pad" role="group" aria-label="Walk">
+<button data-move="a" aria-label="Walk left">←</button><button data-move="w" aria-label="Walk up">↑</button>
+<button data-move="s" aria-label="Walk down">↓</button><button data-move="d" aria-label="Walk right">→</button>
+</div>
+<footer>Prototype for exploring campus. Some doorways are illustrative. Use an official map for directions.<br>
+<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="gameMap.json" download>Derived map data (ODbL 1.0)</a></footer>
+</main><script src="game.js?v=2"></script></body></html>

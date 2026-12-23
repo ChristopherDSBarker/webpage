@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png">
+    <title>Seattle and Phoenix Weather | Christopher Barker</title>
+    <link rel="stylesheet" href="../css/styles.css">
+  </head>
+  <body>
+    <header class="site-header"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="brand-mark"><img src="../assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true"></span><span>Christopher Barker</span></a><div class="nav-links"><a href="../projects.html">Projects</a><a href="../resume.html">Resume</a><a href="../contact.html">Contact</a></div></nav></header>
+    <main>
+      <section class="case-hero">
+        <div class="case-summary">
+          <p class="eyebrow">CS330 · Data visualization</p>
+          <h1>Seattle and Phoenix Weather</h1>
+          <p class="lead">Across 52 matching weekly reports in 2016, Phoenix averaged 21.50°F warmer than Seattle.</p>
+          <div class="actions"><a class="button" href="../downloads/cs330/cs330-weather.csv" download>Weekly data (CSV)</a><a class="button secondary" href="../assets/supporting/data/seattle-phoenix-weather.svg">Open chart</a></div>
+        </div>
+        <img class="artifact-hero light-artifact-hero" src="../assets/supporting/data/seattle-phoenix-weather.svg" alt="Weekly temperatures for Seattle and Phoenix in 2016. Seattle averaged 55.19°F and Phoenix averaged 76.69°F.">
+      </section>
+      <section class="section case-layout">
+        <aside class="side-panel">
+          <h2>Weather lab</h2>
+          <ul class="tag-list"><li>Python</li><li>pandas</li><li>Visualization</li></ul>
+          <p class="meta">The chart uses the weekly average temperature field for Seattle (SEA) and Phoenix (PHX). The CSV contains the matching station reports.</p>
+          <a href="../projects.html#project-directory">All projects</a>
+        <p class="meta"><a href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/weather.ipynb">Notebook on GitHub</a></p><p class="meta"><a href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/weather.csv">Notebook input on GitHub</a> · Save as weather.csv beside the notebook.</p></aside>
+        <div class="content-panel">
+          <section><h2>Matching the reports</h2><p>I filtered the weather file by station and report date, checked for duplicate dates, and paired the readings. Both stations had a valid measurement on each of 52 dates in 2016.</p></section>
+          <section><h2>Comparing temperatures</h2><p>The mean of the weekly averages was 55.19°F in Seattle and 76.69°F in Phoenix. Subtracting the paired readings and averaging the differences gives a gap of 21.50°F.</p></section>
+          <section><h2>What the chart covers</h2><p>The solid line follows Seattle and the dashed line follows Phoenix. Each point represents a weekly report. One year at two stations cannot establish a long-term climate trend.</p></section>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><div class="footer-inner"><p>Christopher Barker Portfolio</p><p><a href="../index.html#about">About</a> / <a href="../projects.html">Projects</a> / <a href="../resume.html">Resume</a> / <a href="../contact.html">Contact</a></p></div></footer>
+  </body>
+</html>

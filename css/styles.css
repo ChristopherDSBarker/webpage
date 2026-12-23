@@ -372,13 +372,31 @@ p {
   padding: 0;
 }
 
-/* Hero image focal positioning: support same project-specific classes */
-.hero-image img.grocery-thumb {
-  object-position: center 58%;
+.hero-preview {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
 }
 
-.hero-image img.opioid-thumb {
-  object-position: center 30%;
+.hero-preview img {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-image .speakcraft-preview img {
+  object-position: center 40%;
+}
+
+.hero-image .poster-preview img {
+  object-fit: contain;
+  background: #fff;
+}
+
+@media (max-width: 620px) {
+  .speakcraft-preview, .poster-preview {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
 }
 
 .hero-image .visual-thumb {
@@ -2690,7 +2708,6 @@ p {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .project-grid,
   .screenshot-grid {
     grid-template-columns: 1fr;
   }

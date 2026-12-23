@@ -1,284 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>Christopher Barker - Resume</title>
-    <style>
-        /* Global Reset */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: Arial, sans-serif;
-            background-color: gray;
-        }
-        
-        /* The Master Paper Wrapper */
-        #paper {
-            background-color: gray;
-            color: white;
-            width: 100%;
-            max-width: 850px; /* Restored to standard letter size width for 1-page look */
-            margin: 0 auto; /* Centers the paper on the screen */
-            min-height: 100vh;
-            padding: 40px 60px; 
-            line-height: 1.4;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.5); /* Adds the paper drop shadow back */
-        }
-
-        /* Typography & Custom Tag Replacements */
-        a {
-            color: white;
-            text-decoration: none;
-            border-bottom: 1px dotted white; /* Makes links slightly visible to you */
-        }
-        .red-text {
-            color: red;
-        }
-
-        /* Centered Headings */
-        h1 {
-            text-align: center;
-            padding-top: 5px;
-            padding-bottom: 10px;
-            border-top: 5px double blue;
-            font-size: 28px;
-        }
-        h2 {
-            text-align: center;
-            border-bottom: 2px solid red;
-            margin-top: 20px;
-            margin-bottom: 12px;
-            padding-bottom: 5px;
-            font-size: 18px;
-            text-transform: uppercase;
-        }
-        
-        /* Contact Info */
-        .contact-info {
-            text-align: center; /* Centered to match name */
-            color: white;
-            background-color: gray;
-            border-top: 5px dashed green;
-            padding-top: 5px;
-            padding-bottom: 5px;
-            margin-bottom: 15px;
-        }
-
-        /* Flexbox Layout for Dates */
-        .flex-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 3px;
-        }
-        .resume-item {
-            margin-bottom: 12px;
-            text-align: left;
-        }
-
-        /* Lists */
-        ul {
-            margin-left: 20px;
-            margin-top: 3px;
-            text-align: left;
-        }
-        li {
-            margin-bottom: 4px;
-            font-size: 13.5px; /* Slightly scaled down to fit one page comfortably */
-        }
-        p {
-            font-size: 13.5px;
-            margin-bottom: 4px;
-            text-align: left;
-        }
-
-        /* Specific Classes */
-        .reference {
-            background-color: orange;
-            display: inline-block;
-            padding: 2px 5px;
-            margin-right: 10px;
-            color: black;
-            font-weight: bold;
-        }
-    </style>
+<meta charset="utf-8">
+<title>Christopher Barker | Resume</title>
+<style>
+@page { size:letter; margin:.52in .58in; }
+body { max-width:7.34in; margin:auto; font:10.5pt/1.26 Arial,sans-serif; color:#142536; }
+h1 { margin:0; font-size:26pt; letter-spacing:-1px; }
+h2 { font-size:11pt; color:#195876; text-transform:uppercase; letter-spacing:1pt; border-bottom:1px solid #97afbe; margin:9pt 0 4pt; }
+h3 { font-size:10.6pt; margin:5pt 0 1pt; }
+time { float:right; font-size:10pt; font-weight:400; }
+p { margin:2pt 0; }
+a { color:#164f70; text-underline-offset:2px; }
+header { font-size:10pt; }
+ul { padding-left:16pt; margin:2pt 0; }
+</style>
 </head>
 <body>
-
-    <div id="paper">
-        
-        <header>
-            <h1><span class="red-text">Christopher</span> Barker</h1>
-            <div class="contact-info">
-                Tacoma, WA | +1(253)3534474 |
-                <a href="mailto:Christopher.Barker@plu.edu">Christopher.Barker@plu.edu</a> |
-                <a href="https://www.linkedin.com/in/christopher-barker-/">linkedin.com/in/christopher-barker</a> |
-                <a href="https://github.com/ChristopherDSBarker">github.com/ChristopherDSBarker</a>
-            </div>
-        </header>
-
-        <p style="margin-bottom: 12px; font-style: italic; text-align: center; font-size: 13px;">
-            Student developer building frontend, applied AI, data visualization, and interactive systems with portfolio-backed implementation evidence across web apps, Discord bots, research pipelines, and data projects.
-        </p>
-
-        <section>
-            <h2>Selected Projects &amp; Evidence</h2>
-            <div class="resume-item">
-                <ul>
-                    <li><a href="../../featured/protein-ai-pipeline.html">Protein AI Pipeline</a> — Python research pipeline using ESM-3 and BLIP-2 for protein embeddings, image captioning, and similarity evaluation.</li>
-                    <li><a href="../../featured/pixel-progression.html">Pixel Progression</a> — PHP and JavaScript game system with authentication, save states, leaderboards, and gameplay logic.</li>
-                    <li><a href="../../featured/valorant-discord-bot.html">Valorant Discord Bot</a> — Node.js and Discord.js bot using slash commands and the Valorant API for player profiles, rank tracking, match history, and statistics.</li>
-                    <li><a href="../../featured/ai-caption-generator.html">AI Caption Generator</a> — Streamlit and OpenAI app for image-aware social captions.</li>
-                    <li><a href="../../featured/html-resume-portfolio.html">HTML Resume Portfolio</a> — responsive HTML/CSS portfolio focused on structure, readability, and presentation.</li>
-                    <li><a href="../../featured/grocery-retail-consumer-analytics.html">Grocery Retail Consumer Analytics</a> — retail analytics using survey data for segmentation and visualization.</li>
-                    <li><a href="../../featured/opioid-prescribing-risk-analysis.html">Opioid Prescribing Risk Analysis</a> — healthcare data analysis using public prescribing data and model interpretation.</li>
-                </ul>
-            </div>
-        </section>
-
-        <section>
-            <h2>Education</h2>
-            <div class="resume-item">
-                <div class="flex-row">
-                    <strong>Pacific Lutheran University</strong>
-                    <span>February 2024 - May 2026 | Tacoma, WA</span>
-                </div>
-                <p>Bachelor of Arts, Individualized Major in Web Development and Interactive Design</p>
-            </div>
-            <div class="resume-item">
-                <div class="flex-row">
-                    <strong>Tacoma Community College</strong>
-                    <span>June 2017 - June 2022 | Tacoma, WA</span>
-                </div>
-                <p>Associate of Arts, Direct Transfer Agreement</p>
-            </div>
-        </section>
-
-        <section>
-            <h2>Technical Activities</h2>
-
-            <div class="resume-item">
-                <div class="flex-row">
-                    <strong>UX/UI Design Intern / TestUnlimited.com</strong>
-                    <span>January 2024 - March 2024</span>
-                </div>
-                <ul>
-                    <li>Converted sketches into UI blueprints and high-fidelity design deliverables.</li>
-                    <li>Redesigned product page layouts and visual assets to improve usability and clarity.</li>
-                    <li>Worked with engineering to implement frontend updates that matched approved designs.</li>
-                </ul>
-            </div>
-
-            <div class="resume-item">
-                <div class="flex-row">
-                    <strong>Derailed / React, CSS, JavaScript, JSON</strong>
-                    <span>June 2025 - September 2025</span>
-                </div>
-                <ul>
-                    <li>Built a browser game interface with React, JavaScript, CSS, and JSON-based state data.</li>
-                    <li>Designed responsive game controls for browser-based play.</li>
-                    <li>Implemented player movement, collision logic, and state updates for gameplay interactions.</li>
-                </ul>
-            </div>
-
-            <div class="resume-item">
-                <div class="flex-row">
-                    <strong>West Coast Tourism Data Analysis / Python</strong>
-                    <span>March 2026</span>
-                </div>
-                <ul>
-                    <li>Analyzed a retail dataset with Python to segment weekend tourism patterns by region, spending tier, and basket composition.</li>
-                    <li>Produced comparative visualizations surfacing consumer behavior differences across tourism-driven market segments.</li>
-                </ul>
-            </div>
-
-            <div class="resume-item">
-                <div class="flex-row">
-                    <strong>AI Protein Sequence Visualization / Python, ESM-3, BLIP-2</strong>
-                    <span>June 2025 - Current</span>
-                </div>
-                <ul>
-                    <li>Built a Python research pipeline using ESM-3 and BLIP-2 to generate visual embeddings and natural language captions from protein sequences.</li>
-                    <li>Evaluated embedding-based similarity across protein pairs to support function inference and research interpretation.</li>
-                </ul>
-            </div>
-
-            <div class="resume-item">
-                <div class="flex-row">
-                    <strong>Valorant Discord Bot / Node.js, JavaScript, Discord.js, REST API</strong>
-                    <span>May 2026 - June 2026</span>
-                </div>
-                <ul>
-                    <li>Built a Discord slash-command bot that retrieves Valorant player profiles, rank, RR trends, recent match history, and combat statistics.</li>
-                    <li>Integrated external API data and formatted results into readable Discord embeds for competitive performance review.</li>
-                    <li>Added error handling and iterative stat refinement for missing profiles, API responses, and rank-tracking edge cases.</li>
-                </ul>
-            </div>
-        </section>
-
-        <section>
-            <h2>Work And Research Experience</h2>
-
-            <div class="resume-item">
-                <div class="flex-row">
-                    <strong>Undergraduate Research Assistant / Pacific Lutheran University</strong>
-                    <span>June 2025 - Current | Tacoma, WA</span>
-                </div>
-                <ul>
-                    <li>Developed a multimodal AI pipeline combining protein embeddings, image captioning, and similarity analysis for protein function inference.</li>
-                    <li>Applied ESM-3 and BLIP-2 models to extract visual embeddings and natural language captions from protein sequences under faculty supervision.</li>
-                    <li>Contributed to research accepted for presentation at ICIBM 2026 (International Conference on Intelligent Biology and Medicine).</li>
-                </ul>
-            </div>
-
-            <div class="resume-item">
-                <div class="flex-row">
-                    <strong>PC Tech / Pacific Lutheran University</strong>
-                    <span>August 2024 - June 2025 | Tacoma, WA</span>
-                </div>
-                <ul>
-                    <li>Troubleshot hardware and software issues, supported campus users, and mentored new student workers.</li>
-                </ul>
-            </div>
-        </section>
-
-        <section>
-            <h2>Achievements &amp; Awards</h2>
-            <div class="resume-item">
-                <div class="flex-row">
-                    <span><strong>ICIBM 2026</strong> — Accepted research paper presentation in applied AI and computational biology</span>
-                    <span>2026</span>
-                </div>
-                <div class="flex-row">
-                    <span><strong>Dean's List</strong> / University of Washington, Tacoma</span>
-                    <span>June 2024 - Current</span>
-                </div>
-                <div class="flex-row">
-                    <span><strong>First Generation Fellow</strong> / University of Washington, Tacoma</span>
-                    <span>June 2023</span>
-                </div>
-                <div class="flex-row">
-                    <span><strong>Outstanding Student Award</strong> / Tacoma Community College</span>
-                    <span>2022 - 2023</span>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <h2>Technical Skills</h2>
-            <div class="resume-item">
-                <p><strong>Frontend:</strong> HTML5, CSS3, JavaScript, PHP, React, Material UI</p>
-                <p><strong>Applied AI &amp; Data:</strong> Python, Streamlit, OpenAI API, ESM-3, BLIP-2, R, data visualization</p>
-                <p><strong>Programming:</strong> Node.js, Discord.js, REST API, Java, JSON, JUnit</p>
-                <p><strong>Tools:</strong> Git, GitHub, Figma, VS Code, Docker, IntelliJ</p>
-            </div>
-        </section>
-
-    </div>
-
+<header>
+<h1>Christopher Barker</h1>
+Tacoma, WA · (253) 353-4474 · <a href="mailto:Christopher.Barker@plu.edu">Christopher.Barker@plu.edu</a> · <a href="https://christopherdsbarker.github.io/webpage/">Portfolio</a> · <a href="https://github.com/ChristopherDSBarker">GitHub</a> · <a href="https://www.linkedin.com/in/christopher-barker-/">LinkedIn</a>
+</header>
+<h2>Education and training</h2>
+<h3><time>December 2026</time>Pacific Lutheran University</h3>
+<p>Bachelor of Arts, Individualized Major in Web Development and Interactive Design</p>
+<h3><time>June 2022</time>Tacoma Community College</h3>
+<p>Associate of Arts, Direct Transfer Agreement</p>
+<h3><time>Oct 15, 2026 – Oct 15, 2030</time>CITI Program · Human Research</h3>
+<p>Social / Behavioral Investigators and Key Personnel · Basic Course</p>
+<h2>Experience</h2>
+<h3><time>June 2025 – December 2026</time>Undergraduate Research Assistant · Pacific Lutheran University</h3>
+<ul>
+<li>Built a Python pipeline that converts protein sequences into ESM-3 embeddings and visualizes similarities in a matrix.</li>
+<li>Generated captions with BLIP-2 and compared them with Gene Ontology definitions to evaluate how well the captions described protein function.</li>
+<li>Contributed to research accepted for presentation at the International Conference on Intelligent Biology and Medicine (ICIBM 2026).</li>
+</ul>
+<h3><time>August 2024 – June 2025</time>PC Technician · Pacific Lutheran University</h3>
+<p>Diagnosed hardware and software problems for campus users and mentored new student technicians.</p>
+<h3><time>January – March 2024</time>UX/UI Design Intern · TestUnlimited.com</h3>
+<p>Turned sketches into high-fidelity product page designs and worked with engineers to implement the layouts and visual assets.</p>
+<h2>Selected projects</h2>
+<h3><time>Fall 2026</time><a href="https://github.com/ChristopherDSBarker/for_fraud">AI Financial Reporting Risk Detection Competition</a> · 2nd Place</h3>
+<p>Compared logistic regression and a random forest with PLU’s Group 5 to flag financial reports for review. Evaluated model rankings and missed cases.</p>
+<h3><a href="https://christopherdsbarker.github.io/webpage/featured/pixel-progression.html">Pixel Progression</a> · PHP, JavaScript</h3>
+<p>Built a browser game with user authentication, saved game states, and a leaderboard so players can resume a session and compare scores.</p>
+<h3><a href="https://christopherdsbarker.github.io/webpage/featured/valorant-discord-bot.html">Valorant Discord Bot</a> · Node.js, Discord.js, REST API</h3>
+<p>Built slash commands to retrieve player profiles and summarize recent matches, rank changes, and combat statistics. Handled missing profiles and incomplete API responses.</p>
+<h3><time>Fall 2026</time>Praxis Interview Transcription · Sociology 387</h3>
+<p>Prepared seven transcripts, checked speaker labels and flagged unclear speech for review.</p>
+<h3>Derailed · React, JavaScript, CSS</h3>
+<p>Designed responsive controls and implemented player movement, collision detection, and game state updates for a browser game.</p>
+<h2>Technical skills</h2>
+<p><b>Web development</b> · HTML, CSS, JavaScript, React, Material UI, PHP, Node.js</p>
+<p><b>Programming and data</b> · Python, Java, R, Streamlit, REST APIs, data visualization</p>
+<p><b>Design and tools</b> · Figma, Git, GitHub, Docker, JUnit</p>
 </body>
 </html>

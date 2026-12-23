@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" font-family="Arial,sans-serif">
+  <rect width="800" height="460" fill="#f4f7fb"/>
+  <rect x="48" y="42" width="704" height="376" rx="18" fill="#fff" stroke="#cad6e6"/>
+  <path d="M48 60Q48 42 66 42H734Q752 42 752 60V150H48Z" fill="#142947"/>
+  <text x="90" y="111" font-size="42" font-weight="bold" fill="white">Praxis transcript review</text>
+  <path d="M90 237H710M90 326H710" stroke="#d3dfed"/>
+  <g font-size="28" fill="#1962aa" font-weight="bold"><text x="90" y="204">01</text><text x="90" y="293">02</text><text x="90" y="382">03</text></g>
+  <g font-size="32" fill="#142947"><text x="160" y="204">Check timestamps</text><text x="160" y="293">Review speaker labels</text><text x="160" y="382">Flag names for removal</text></g>
+</svg>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png">
+    <title>Financial Reporting Risk · 2nd Place | Christopher Barker</title>
+    <link rel="stylesheet" href="../css/styles.css">
+  </head>
+  <body>
+    <header class="site-header"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="brand-mark"><img src="../assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true"></span><span>Christopher Barker</span></a><div class="nav-links"><a href="../projects.html">Projects</a><a href="../resume.html">Resume</a><a href="../contact.html">Contact</a></div></nav></header>
+    <main>
+      <section class="case-hero">
+        <div class="case-summary">
+          <p class="eyebrow">2nd place · Fall 2026 · Group 5</p>
+          <h1>Financial Reporting Risk</h1>
+          <p class="lead">Our team won second place in Pacific Lutheran University’s AI Financial Reporting Risk Detection Competition. We compared two models for identifying financial reports that warrant closer review.</p>
+          <div class="actions"><a class="button" href="https://github.com/ChristopherDSBarker/for_fraud/blob/main/submission/Integrated_Project_Report.pdf">Team report</a><a class="button secondary" href="https://github.com/ChristopherDSBarker/for_fraud">GitHub</a></div>
+        </div>
+        <a href="../images/financial-risk/group-5.png"><img src="../images/financial-risk/group-5.png" width="1280" height="720" style="width:100%;height:auto;display:block" alt="Group 5 with certificates in front of the second-place announcement at PLU"></a>
+      </section>
+      <section class="section case-layout">
+        <aside class="side-panel">
+          <h2>Team project</h2>
+          <ul class="tag-list"><li>Python</li><li>Classification</li><li>Team project</li></ul>
+          <p class="meta">I worked with Group 5 on financial reporting risk. My related coursework examined feature selection and classification errors.</p>
+          <a href="../projects.html#project-directory">All projects</a>
+        </aside>
+        <div class="content-panel">
+          <section id="award">
+            <h2>Second Place Award</h2>
+            <p>PLU’s Department of Computer Science and School of Business recognized our team for creativity and innovation in AI-driven financial risk detection.</p>
+            <a href="../images/financial-risk/certificate.jpg"><img width="1800" height="1350" style="width:100%;height:auto;display:block" src="../images/financial-risk/certificate.jpg" alt="Certificate of Excellence for second place in the Fall 2026 AI Financial Reporting Risk Detection Competition"></a>
+          </section>
+          <section><h2>Which reports should get a closer look?</h2><p>We used accounts receivable, asset growth, return on assets, and accruals to rank financial reports for review. A flag is a reason to investigate, not proof of fraud.</p></section>
+          <section><h2>Ranking versus detection</h2><p>The random forest earned higher average precision on validation data (0.4555 versus 0.3840). This measure summarizes how well a model ranks positive cases across thresholds.</p></section>
+          <section><img src="../assets/supporting/data/financial-reporting-risk.svg" style="width:100%;height:auto" alt="Validation average precision of 0.3840 for logistic regression and 0.4555 for the random forest"></section>
+          <section><h2>What happened at the cutoff?</h2><p>On the 302 rows scored in the public evaluation, 76 were positive. At the service cutoff of 0.50, logistic regression caught one and the random forest caught none. The public evaluation used a different sample, so these results alone cannot explain why detection was low.</p></section>
+          <section><h2>What I learned</h2><p>Before choosing a model, I would check how many cases reviewers can investigate and examine missed cases at several thresholds on validation data. My <a href="../supporting/cs330-model-comparison.html">PCA and SVM study</a> explores that tradeoff using a separate classroom experiment.</p></section>
+          <section>
+            <h2>Competition day</h2>
+            <a href="../images/financial-risk/class.png"><img loading="lazy" width="1280" height="720" style="width:100%;height:auto;display:block" src="../images/financial-risk/class.png" alt="Students and faculty gathered with certificates after the Fall 2026 competition"></a>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><div class="footer-inner"><p>Christopher Barker Portfolio</p><p><a href="../index.html#about">About</a> / <a href="../projects.html">Projects</a> / <a href="../resume.html">Resume</a> / <a href="../contact.html">Contact</a></p></div></footer>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="Arial,sans-serif"><rect width="720" height="480" fill="#f8fafc"/>
+<rect x="66" y="45" width="588" height="390" rx="20" fill="white" stroke="#c7d4e6" stroke-width="3"/>
+<path d="M66 130V65Q66 45 86 45H634Q654 45 654 65V130Z" fill="#14243d"/>
+<text x="98" y="100" font-size="32" font-weight="bold" fill="white">PLU Club Hub</text>
+<text x="620" y="98" text-anchor="end" font-size="21" fill="#ffcf56">SAMPLE EVENT</text>
+<g text-anchor="middle" fill="#183056"><text x="167" y="220" font-size="33">OCT</text><text x="167" y="299" font-weight="bold" font-size="80">20</text></g>
+<path d="M260 176V322" stroke="#ccd6e5" stroke-width="3"/>
+<g fill="#14243d"><text x="292" y="212" font-size="32" font-weight="bold">Sample Workshop</text><text x="292" y="260" font-size="26">2:00–3:30 PM Pacific</text><text x="292" y="304" font-size="26">Demo Room</text></g>
+<path d="M96 348H624" stroke="#ccd6e5" stroke-width="2"/><text x="98" y="400" font-size="26" fill="#2459a4">One event · iCalendar (.ics) export</text></svg>

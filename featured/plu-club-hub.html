@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="../assets/brand/sidiya-emblem-authentic-navbar.png" type="image/png">
+    <title>PLU Club Hub | Christopher Barker</title>
+    <link rel="stylesheet" href="../css/styles.css">
+  </head>
+  <body>
+    <header class="site-header"><nav class="nav" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="brand-mark"><img src="../assets/brand/sidiya-emblem-authentic-navbar.png" alt="" aria-hidden="true"></span><span>Christopher Barker</span></a><div class="nav-links"><a href="../projects.html">Projects</a><a href="../resume.html">Resume</a><a href="../contact.html">Contact</a></div></nav></header>
+    <main>
+      <section class="case-hero">
+        <div class="case-summary">
+          <p class="eyebrow">Featured project</p>
+          <h1>PLU Club Hub</h1>
+          <p class="lead">I built calendar views, event filters, and single-event downloads for a team website that helps students find campus clubs.</p>
+          <div class="actions"><a class="button" href="../downloads/club-hub/sample.ics" download>Download sample .ics</a><a class="button secondary" href="../images/thumbnails/club-hub-calendar.svg">View sample details</a></div>
+        </div>
+        <img class="artifact-hero light-artifact-hero" src="../images/thumbnails/club-hub-calendar.svg" alt="Illustration of the fictional workshop in the sample calendar export">
+      </section>
+      <section class="section case-layout">
+        <aside class="side-panel">
+          <h2>Frontend and API development</h2>
+          <ul class="tag-list"><li>React</li><li>Python</li><li>FastAPI</li></ul>
+          <p class="meta">I worked with the PLU programming club on the directory, club details, and calendar. The sample uses a fictional workshop.</p>
+          <a href="../projects.html#project-directory">All projects</a>
+        <p class="meta">The team’s source code is not publicly available.</p></aside>
+        <div class="content-panel">
+          <section><h2>Finding a club</h2><p>I added a list view for browsing clubs and expanded club pages with meeting details, tags, departments, and collaborating events.</p></section>
+          <section><h2>Planning a week</h2><p>I built list, week, and month views with filters for date, club, department, and event type. Events without a date remain visible in the list.</p></section>
+          <section><h2>Taking an event with you</h2><p>A React button requests one iCalendar file from the Python API. Students can import the event into their calendar without connecting an account. Later changes require a fresh download.</p></section>
+          <section><h2>Checking the export</h2><p>I tested how the exporter handles timed and all-day events, daylight saving changes, and incomplete dates. The sample file contains one fictional event on October 20, 2026, from 2:00 to 3:30 PM Pacific.</p></section>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><div class="footer-inner"><p>Christopher Barker Portfolio</p><p><a href="../index.html#about">About</a> / <a href="../projects.html">Projects</a> / <a href="../resume.html">Resume</a> / <a href="../contact.html">Contact</a></p></div></footer>
+  </body>
+</html>
