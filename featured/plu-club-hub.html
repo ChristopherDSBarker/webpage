@@ -14,22 +14,26 @@
         <div class="case-summary">
           <p class="eyebrow">Featured project</p>
           <h1>PLU Club Hub</h1>
-          <p class="lead">I built calendar views, event filters, and single-event downloads for a team website that helps students find campus clubs.</p>
+          <p class="lead">I built the club directory and event filters, then prototyped week and month views and single-event calendar downloads.</p>
           <div class="actions"><a class="button" href="../downloads/club-hub/sample.ics" download>Download sample .ics</a><a class="button secondary" href="../images/thumbnails/club-hub-calendar.svg">View sample details</a></div>
         </div>
         <img class="artifact-hero light-artifact-hero" src="../images/thumbnails/club-hub-calendar.svg" alt="Illustration of the fictional workshop in the sample calendar export">
       </section>
       <section class="section case-layout">
         <aside class="side-panel">
-          <h2>Frontend and API development</h2>
+          <h2>Frontend developer</h2>
           <ul class="tag-list"><li>React</li><li>Python</li><li>FastAPI</li></ul>
-          <p class="meta">I worked with the PLU programming club on the directory, club details, and calendar. The sample uses a fictional workshop.</p>
+          <p class="meta">I worked with other PLU students on the directory, club pages and calendar. I also wrote the FastAPI export endpoint for my prototype.</p>
+          <h2>GitHub</h2>
+          <p class="meta">Both links require repository access. The sample calendar file is public.</p>
+          <p><a href="https://github.com/Kainanigames/plu-club-hub">PLU Club Hub repository</a></p>
+          <p><a href="https://github.com/Kainanigames/plu-club-hub/tree/chris_b">My calendar prototype (chris_b)</a></p>
           <a href="../projects.html#project-directory">All projects</a>
-        <p class="meta">The team’s source code is not publicly available.</p></aside>
+        </aside>
         <div class="content-panel">
           <section><h2>Finding a club</h2><p>I added a list view for browsing clubs and expanded club pages with meeting details, tags, departments, and collaborating events.</p></section>
-          <section><h2>Planning a week</h2><p>I built list, week, and month views with filters for date, club, department, and event type. Events without a date remain visible in the list.</p></section>
-          <section><h2>Taking an event with you</h2><p>A React button requests one iCalendar file from the Python API. Students can import the event into their calendar without connecting an account. Later changes require a fresh download.</p></section>
+          <section><h2>Planning a week</h2><p>The main branch lists events and lets students filter by date, club, department, event type and club status. It shows undated events separately. On my <code>chris_b</code> branch, I added week and month grids that use the same filters.</p></section>
+          <section><h2>Taking an event with you</h2><p>In my prototype, a React button requests one iCalendar file from the Python API. The main branch still has a placeholder for this control. Students can import the event into their calendar without connecting an account. Later changes require a fresh download.</p></section>
           <section><h2>Checking the export</h2><p>I tested how the exporter handles timed and all-day events, daylight saving changes, and incomplete dates. The sample file contains one fictional event on October 20, 2026, from 2:00 to 3:30 PM Pacific.</p></section>
         </div>
       </section>

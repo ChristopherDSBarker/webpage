@@ -20,11 +20,22 @@ class Page(HTMLParser):
         self.ids = set()
         self.refs = []
         self.cards = []
+        self.sources = {}
+        self.directory_entry = None
         self.feed(text)
         self.close()
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        # Pair the project and source links within each directory entry.
+        if "archive-item" in data.get("class", "").split():
+            self.directory_entry = None
+        if tag == "a" and data.get("href"):
+            href = data["href"]
+            if href.startswith("https://github.com/") and "on GitHub" in data.get("aria-label", ""):
+                self.sources[self.directory_entry] = href
+            else:
+                self.directory_entry = href
         if data.get("id"):
             self.ids.add(data["id"])
         if "project-card" in data.get("class", "").split():
@@ -92,6 +103,18 @@ def main():
         for card in cards:
             if page.refs.count(card) <= page.cards.count(card):
                 issues.append(f"{name}: missing directory entry for {card}")
+    sources = pages["projects.html"].sources
+    if sources != pages["archive.html"].sources:
+        issues.append("GitHub links differ between the project directory and archive")
+    if len(sources) < 36 or not set(sources).issubset(cards):
+        issues.append("Missing or unmatched GitHub project links")
+    for card in cards:
+        if card not in pages or not card.startswith(("featured/", "supporting/")):
+            continue
+        links = [u for u in pages[card].refs if u.startswith("https://github.com/")]
+        if (links or card in sources) and sources.get(card) not in links:
+            issues.append(f"{card}: GitHub link missing or different in directory")
+    print(f"{len(sources)} projects with GitHub links")
     print(f"{len(pages)} HTML files, {checked} references, {len(cards)} projects, {len(home)} featured")
     if issues:
         raise SystemExit("\n".join(issues))
