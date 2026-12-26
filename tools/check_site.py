@@ -83,10 +83,10 @@ class Page(HTMLParser):
             if self.awaiting_entry:
                 self.directory_links.append(href)
                 self.awaiting_entry = False
-            if href.startswith("https://github.com/") and self.directory_entry and "GitHub" in data.get("aria-label", ""):
-                self.sources[self.directory_entry] = href
-            else:
                 self.directory_entry = href
+            # A public preview can appear between the project title and its source.
+            elif href.startswith("https://github.com/") and self.directory_entry and "GitHub" in data.get("aria-label", ""):
+                self.sources[self.directory_entry] = href
         if data.get("id"):
             self.ids.add(data["id"])
         if "project-card" in data.get("class", "").split():
@@ -226,6 +226,11 @@ def main():
         for card in cards:
             if page.directory_links.count(card) != 1:
                 issues.append(f"{name}: expected one directory entry for {card}")
+    for name in ("projects.html", "archive.html"):
+        for ref in ("https://renzhitech.com/dsai/index.php/club/human-or-ai",
+                    "images/thumbnails/club-hub-directory.png", "downloads/club-hub/sample.ics"):
+            if ref not in pages[name].refs:
+                issues.append(f"{name}: missing public project preview {ref}")
     sources = pages["projects.html"].sources
     if sources != pages["archive.html"].sources:
         issues.append("GitHub links differ between the project directory and archive")

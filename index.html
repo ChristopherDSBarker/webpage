@@ -7,12 +7,12 @@
     <link rel="icon" href="images/optimized/sidiya-emblem-authentic-navbar.webp" type="image/webp" />
     <meta
       name="description"
-      content="Christopher Barker’s portfolio spans AI research, frontend development, and interactive design. Explore SpeakCraft, protein visualization, web apps, and games."
+      content="Christopher Barker is a frontend developer, designer and Pacific Lutheran University graduate. Explore his web apps, AI research and interactive design work."
     />
     <link rel="canonical" href="https://christopherdsbarker.github.io/webpage/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Christopher Barker | Frontend Development, AI Research &amp; Design" />
-    <meta property="og:description" content="Christopher Barker’s portfolio spans AI research, frontend development, and interactive design. Explore SpeakCraft, protein visualization, web apps, and games." />
+    <meta property="og:description" content="Christopher Barker is a frontend developer, designer and Pacific Lutheran University graduate. Explore his web apps, AI research and interactive design work." />
     <meta property="og:url" content="https://christopherdsbarker.github.io/webpage/" />
     <meta property="og:image" content="https://christopherdsbarker.github.io/webpage/images/thumbnails/username-entry-mobile.png" />
     <script type="application/ld+json">
@@ -33,7 +33,7 @@
 }
     </script>
     <title>Christopher Barker | Frontend Development, AI Research &amp; Design</title>
-    <link rel="stylesheet" href="css/styles.css?v=0a4cb2c-1" />
+    <link rel="stylesheet" href="css/styles.css?v=projects-20261226" />
   </head>
   <body class="home-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -57,12 +57,17 @@
       <section class="hero" id="about">
         <div class="hero-grid">
           <div>
-            <p class="eyebrow">AI research · Frontend development · Interactive design</p>
+            <p class="eyebrow">Frontend developer &amp; designer</p>
             <h1>Christopher Barker</h1>
             <p class="lead">
-              Frontend developer building web apps that help students find clubs and researchers review AI results.
-              BA in Web Development and Interactive Design, Pacific Lutheran University, December 2026.
-              <a href="featured/protein-ai-pipeline.html#icibm">ICIBM 2026 flash talk selection</a>.
+              Christopher built the React interface for <a href="featured/plu-club-hub.html">PLU Club Hub</a>
+              so students can find clubs and compare meeting times. His research tool,
+              <a href="featured/speakcraft.html">SpeakCraft</a>, lets reviewers check AI results
+              against original lecture transcripts.
+            </p>
+            <p class="hero-degree">
+              <strong>Pacific Lutheran University graduate · December&nbsp;2026</strong>
+              BA in Web Development and Interactive Design
             </p>
             <div class="actions">
               <a class="button" href="projects.html">View Projects</a>
@@ -74,6 +79,8 @@
               <a href="https://www.linkedin.com/in/christopher-barker-/" target="_blank" rel="noopener">
                 LinkedIn
               </a>
+              ·
+              <a href="contact.html">Get in touch</a>
             </p>
           </div>
           <div class="hero-image" role="group" aria-label="Portfolio project preview collage">
@@ -87,15 +94,17 @@
                   alt="SpeakCraft — Human or AI? Classroom quote activity with instructions for choosing a nickname"
                 />
               </picture>
+              <span>SpeakCraft · Project overview</span>
             </a>
             <div class="stack">
-              <a class="hero-preview poster-preview" href="featured/protein-ai-pipeline.html">
+              <a class="hero-preview poster-preview" href="featured/protein-ai-pipeline.html#icibm">
                 <img width="1152" height="864" class="intrinsic-media" fetchpriority="low"
                   sizes="(max-width: 620px) 44vw, (max-width: 880px) 48vw, 280px"
                   srcset="images/optimized/protein-icibm-2026-small.webp 440w, images/optimized/protein-icibm-2026.webp 840w"
                   src="images/thumbnails/protein-icibm-2026.png"
                   alt="Protein AI Pipeline — ICIBM 2026 poster on multimodal protein function inference"
                 />
+                <span>ICIBM 2026 · Flash talk selection</span>
               </a>
               <a
                 class="hero-preview poster-preview"
@@ -109,6 +118,7 @@
                   src="images/thumbnails/SpeakCraft_Research_Poster_v2.png"
                   alt="SpeakCraft: Identifying Instructor Talk and Preparing Human–AI Comparisons — open full-size research poster"
                 />
+                <span>SpeakCraft · Open poster</span>
               </a>
             </div>
           </div>
@@ -117,21 +127,16 @@
 
       <section class="section">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">Featured work</p>
-            <h2>Featured Projects</h2>
-          </div>
-          <p>
-            Explore AI research at PLU, student team projects, games, and visual design.
-          </p>
+          <h2>Featured Projects</h2>
+          <a href="projects.html#project-directory">All projects and source code</a>
         </div>
 
         <div class="film-runner" aria-hidden="true"></div>
 
         <div class="reel-shell">
-          <div class="reel-controls" role="group" aria-label="Featured scenes controls">
-            <button class="reel-button" type="button" data-reel-prev aria-controls="featured-cards" aria-label="Prev featured project">
-              Prev
+          <div class="reel-controls" role="group" aria-label="Featured project controls">
+            <button class="reel-button" type="button" data-reel-prev aria-controls="featured-cards" aria-label="Previous featured project">
+              Previous
             </button>
             <button class="reel-button" type="button" data-reel-next aria-controls="featured-cards" aria-label="Next featured project">
               Next
@@ -147,8 +152,8 @@
               <div class="project-body">
                 <h3>SpeakCraft</h3>
                 <p>
-                  Compare quotes found by AI with the original lecture transcript, then check how the
-                  model labeled each quote.
+                  Reviewers check how AI labels quotes from lectures. The game Human or AI? asks
+                  players to spot the AI-generated quotes.
                 </p>
                 <ul class="tag-list">
                   <li>Python</li>
@@ -166,8 +171,8 @@
               <div class="project-body">
                 <h3>PLU Club Hub</h3>
                 <p>
-                  Students can search clubs, compare meeting times, and find upcoming events in one React
-                  directory.
+                  Find campus clubs by category and compare meeting times. The project includes
+                  screenshots and a sample event to add to a calendar.
                 </p>
                 <ul class="tag-list">
                   <li>React</li>
@@ -185,8 +190,8 @@
               <div class="project-body">
                 <h3>Protein AI Pipeline</h3>
                 <p>
-                  Can AI describe protein function from a similarity map? ICIBM 2026 selected this study
-                  for a flash talk.
+                  Can AI tell what a protein does from a visual map of its sequence? The research
+                  poster explains the test and its results.
                 </p>
                 <ul class="tag-list">
                   <li>AI Research</li>
@@ -204,8 +209,8 @@
               <div class="project-body">
                 <h3>Financial Reporting Risk</h3>
                 <p>
-                  Group 5 compared two models for flagging risky financial reports and won second place at
-                  PLU in fall 2026.
+                  A team at Pacific Lutheran University won second place for comparing two ways to
+                  flag financial reports for further review.
                 </p>
                 <ul class="tag-list">
                   <li>2nd place</li>
@@ -223,8 +228,8 @@
               <div class="project-body">
                 <h3>Valorant Discord Bot</h3>
                 <p>
-                  Use /valorant-profile to review ranked matches, rating changes, and plays worth
-                  revisiting.
+                  The bot summarizes ranked Valorant matches in Discord, shows rating changes and
+                  suggests plays to review.
                 </p>
                 <ul class="tag-list">
                   <li>Discord.js</li>
@@ -243,8 +248,8 @@
               <div class="project-body">
                 <h3>RoomStudio Design Consultation</h3>
                 <p>
-                  The design review proposed three logo directions, clearer toolbar labels, and a grid
-                  toggle.
+                  The design review proposed three logos, clearer toolbar labels and a button to
+                  show or hide the layout grid.
                 </p>
                 <ul class="tag-list">
                   <li>UX</li>
@@ -262,8 +267,8 @@
               <div class="project-body">
                 <h3>Pixel Progression</h3>
                 <p>
-                  Players collect candy, unlock abilities, and save their progress in this team-built
-                  platformer.
+                  Players jump between platforms, collect candy and unlock abilities. Saved progress
+                  lets them pick up where they left off.
                 </p>
                 <ul class="tag-list">
                   <li>PHP</li>
@@ -300,7 +305,8 @@
               <div class="project-body">
                 <h3>Mabi AI</h3>
                 <p>
-                  XML rules guide how a Mabinogi pet responds to events in the game.
+                  Rules written in XML control how a pet reacts to events in the game Mabinogi. A
+                  video shows the pet in action.
                 </p>
                 <ul class="tag-list">
                   <li>Rule-based AI</li>
@@ -318,8 +324,8 @@
               <div class="project-body">
                 <h3>Minesweeper Game</h3>
                 <p>
-                  Reveal tiles and use the numbers to locate hidden mines. JavaScript tracks flags and
-                  uncovered tiles.
+                  Each number shows how many nearby tiles hide mines. Watch a round or explore the
+                  JavaScript behind the game.
                 </p>
                 <ul class="tag-list">
                   <li>JavaScript</li>
@@ -355,8 +361,8 @@
               <div class="project-body">
                 <h3>Grocery Retail Consumer Analytics</h3>
                 <p>
-                  Weekend baskets held more items on average. The sample was too small to isolate the
-                  effect of West Coast brands.
+                  Weekend purchases included more items on average. The sample was too small to tell
+                  whether West Coast brands affected that pattern.
                 </p>
                 <ul class="tag-list">
                   <li>Analytics</li>
@@ -374,8 +380,8 @@
               <div class="project-body">
                 <h3>AI Caption Generator</h3>
                 <p>
-                  Choose a tone to draft captions in Streamlit. The prototype doesn’t analyze uploaded
-                  images.
+                  Choose a tone to generate a caption. The prototype uses that choice but cannot
+                  tell what an uploaded photo shows.
                 </p>
                 <ul class="tag-list">
                   <li>Streamlit</li>
@@ -411,8 +417,8 @@
               <div class="project-body">
                 <h3>HTML Resume Portfolio</h3>
                 <p>
-                  A class résumé became a portfolio linking career history, project examples, and a
-                  one-page PDF.
+                  An HTML résumé grew into this portfolio. Compare the original class exercise with
+                  the current résumé and one-page PDF.
                 </p>
                 <ul class="tag-list">
                   <li>HTML</li>
@@ -430,8 +436,8 @@
               <div class="project-body">
                 <h3>GAN Discord Bot</h3>
                 <p>
-                  Type “horse” in Discord to generate an image with a model trained on horse photos from
-                  CIFAR-10.
+                  A Discord bot turns the word “horse” into a new image using a model trained on
+                  horse photos.
                 </p>
                 <ul class="tag-list">
                   <li>Python</li>
@@ -459,6 +465,6 @@
         </p>
       </div>
     </footer>
-    <script defer src="js/site.js?v=0a4cb2c-1"></script>
+    <script defer src="js/site.js?v=projects-20261226"></script>
   </body>
 </html>

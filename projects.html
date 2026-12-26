@@ -15,7 +15,7 @@
     <meta property="og:url" content="https://christopherdsbarker.github.io/webpage/projects.html" />
     <meta property="og:image" content="https://christopherdsbarker.github.io/webpage/images/thumbnails/username-entry-desktop.png" />
     <title>Projects | Christopher Barker</title>
-    <link rel="stylesheet" href="css/styles.css?v=0a4cb2c-1" />
+    <link rel="stylesheet" href="css/styles.css?v=projects-20261226" />
   </head>
   <body class="projects-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -40,31 +40,39 @@
         <p class="eyebrow">Projects</p>
         <h1>AI research, web &amp; design</h1>
         <p class="lead">
-          Explore AI research on lecture transcripts and protein visualizations at PLU, along with web
-          apps, games, and design projects.
+          <a href="https://github.com/ChristopherDSBarker">GitHub profile</a> ·
+          <a href="resume.html">Resume and work experience</a>
         </p>
+        <div class="project-search" role="search" hidden>
+          <label for="project-query">Find a project or skill</label>
+          <div class="search-row">
+            <input type="text" inputmode="search" id="project-query" placeholder="Try React, Python or typography"
+              aria-controls="project-directory" maxlength="100" />
+            <button type="button" class="reel-button" hidden>Clear</button>
+          </div>
+          <p role="status" aria-atomic="true"></p>
+        </div>
         <nav class="jump-nav" aria-label="Project page shortcuts">
           <a href="#featured-reel">Featured Projects</a>
           <a href="#ai-research">AI Research</a>
           <a href="#team-projects">Team Projects</a>
           <a href="#supporting-reel">Supporting Work</a>
-          <a href="#project-directory">Project Directory</a>
+          <a href="#project-directory">Project Directory &amp; Code</a>
         </nav>
       </section>
 
       <section class="section" id="featured-reel">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Featured projects</p>
-            <h2>Featured Projects Reel</h2>
+            <h2>Featured Projects</h2>
           </div>
           <p>Open a project for code, demos, design work, or research materials.</p>
         </div>
         <div class="film-runner" aria-hidden="true"></div>
         <div class="reel-shell">
-          <div class="reel-controls" role="group" aria-label="Featured scenes controls">
-            <button class="reel-button" type="button" data-reel-prev aria-controls="featured-cards" aria-label="Prev featured project">
-              Prev
+          <div class="reel-controls" role="group" aria-label="Featured project controls">
+            <button class="reel-button" type="button" data-reel-prev aria-controls="featured-cards" aria-label="Previous featured project">
+              Previous
             </button>
             <button class="reel-button" type="button" data-reel-next aria-controls="featured-cards" aria-label="Next featured project">
               Next
@@ -80,8 +88,8 @@
               <div class="project-body">
                 <h3>SpeakCraft</h3>
                 <p>
-                  Compare quotes found by AI with the original lecture transcript, then check how the
-                  model labeled each quote.
+                  Reviewers check how AI labels quotes from lectures. The game Human or AI? asks
+                  players to spot the AI-generated quotes.
                 </p>
                 <ul class="tag-list">
                   <li>Python</li>
@@ -99,8 +107,8 @@
               <div class="project-body">
                 <h3>PLU Club Hub</h3>
                 <p>
-                  Students can search clubs, compare meeting times, and find upcoming events in one React
-                  directory.
+                  Find campus clubs by category and compare meeting times. The project includes
+                  screenshots and a sample event to add to a calendar.
                 </p>
                 <ul class="tag-list">
                   <li>React</li>
@@ -118,8 +126,8 @@
               <div class="project-body">
                 <h3>Protein AI Pipeline</h3>
                 <p>
-                  Can AI describe protein function from a similarity map? ICIBM 2026 selected this study
-                  for a flash talk.
+                  Can AI tell what a protein does from a visual map of its sequence? The research
+                  poster explains the test and its results.
                 </p>
                 <ul class="tag-list">
                   <li>AI Research</li>
@@ -137,8 +145,8 @@
               <div class="project-body">
                 <h3>Financial Reporting Risk</h3>
                 <p>
-                  Group 5 compared two models for flagging risky financial reports and won second place at
-                  PLU in fall 2026.
+                  A team at Pacific Lutheran University won second place for comparing two ways to
+                  flag financial reports for further review.
                 </p>
                 <ul class="tag-list">
                   <li>2nd place</li>
@@ -156,8 +164,8 @@
               <div class="project-body">
                 <h3>Valorant Discord Bot</h3>
                 <p>
-                  Use /valorant-profile to review ranked matches, rating changes, and plays worth
-                  revisiting.
+                  The bot summarizes ranked Valorant matches in Discord, shows rating changes and
+                  suggests plays to review.
                 </p>
                 <ul class="tag-list">
                   <li>Discord.js</li>
@@ -176,8 +184,8 @@
               <div class="project-body">
                 <h3>RoomStudio Design Consultation</h3>
                 <p>
-                  The design review proposed three logo directions, clearer toolbar labels, and a grid
-                  toggle.
+                  The design review proposed three logos, clearer toolbar labels and a button to
+                  show or hide the layout grid.
                 </p>
                 <ul class="tag-list">
                   <li>UX</li>
@@ -195,8 +203,8 @@
               <div class="project-body">
                 <h3>Pixel Progression</h3>
                 <p>
-                  Players collect candy, unlock abilities, and save their progress in this team-built
-                  platformer.
+                  Players jump between platforms, collect candy and unlock abilities. Saved progress
+                  lets them pick up where they left off.
                 </p>
                 <ul class="tag-list">
                   <li>PHP</li>
@@ -233,7 +241,8 @@
               <div class="project-body">
                 <h3>Mabi AI</h3>
                 <p>
-                  XML rules guide how a Mabinogi pet responds to events in the game.
+                  Rules written in XML control how a pet reacts to events in the game Mabinogi. A
+                  video shows the pet in action.
                 </p>
                 <ul class="tag-list">
                   <li>Rule-based AI</li>
@@ -251,8 +260,8 @@
               <div class="project-body">
                 <h3>Minesweeper Game</h3>
                 <p>
-                  Reveal tiles and use the numbers to locate hidden mines. JavaScript tracks flags and
-                  uncovered tiles.
+                  Each number shows how many nearby tiles hide mines. Watch a round or explore the
+                  JavaScript behind the game.
                 </p>
                 <ul class="tag-list">
                   <li>JavaScript</li>
@@ -286,8 +295,8 @@
               <div class="project-body">
                 <h3>Grocery Retail Consumer Analytics</h3>
                 <p>
-                  Weekend baskets held more items on average. The sample was too small to isolate the
-                  effect of West Coast brands.
+                  Weekend purchases included more items on average. The sample was too small to tell
+                  whether West Coast brands affected that pattern.
                 </p>
                 <ul class="tag-list">
                   <li>Analytics</li>
@@ -304,8 +313,8 @@
               <div class="project-body">
                 <h3>AI Caption Generator</h3>
                 <p>
-                  Choose a tone to draft captions in Streamlit. The prototype doesn’t analyze uploaded
-                  images.
+                  Choose a tone to generate a caption. The prototype uses that choice but cannot
+                  tell what an uploaded photo shows.
                 </p>
                 <ul class="tag-list">
                   <li>Python</li>
@@ -340,8 +349,8 @@
               <div class="project-body">
                 <h3>HTML Resume Portfolio</h3>
                 <p>
-                  A class résumé became a portfolio linking career history, project examples, and a
-                  one-page PDF.
+                  An HTML résumé grew into this portfolio. Compare the original class exercise with
+                  the current résumé and one-page PDF.
                 </p>
                 <ul class="tag-list">
                   <li>HTML</li>
@@ -358,8 +367,8 @@
               <div class="project-body">
                 <h3>GAN Discord Bot</h3>
                 <p>
-                  Type “horse” in Discord to generate an image with a model trained on horse photos from
-                  CIFAR-10.
+                  A Discord bot turns the word “horse” into a new image using a model trained on
+                  horse photos.
                 </p>
                 <ul class="tag-list">
                   <li>Python</li>
@@ -375,8 +384,7 @@
       <section class="section" id="supporting-reel">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Supporting projects</p>
-            <h2>Supporting Work Reel</h2>
+            <h2>Supporting Work</h2>
           </div>
           <p>
             These projects open as case studies, reports, source files, or notebooks. Download .ipynb
@@ -385,10 +393,10 @@
         </div>
         <div class="reel-shell">
           <div class="reel-controls" role="group" aria-label="Supporting work controls">
-            <button class="reel-button" type="button" data-reel-prev aria-controls="supporting-cards" aria-label="Prev supporting work">
-              Prev
+            <button class="reel-button" type="button" data-reel-prev aria-controls="supporting-cards" aria-label="Previous supporting project">
+              Previous
             </button>
-            <button class="reel-button" type="button" data-reel-next aria-controls="supporting-cards" aria-label="Next supporting work">
+            <button class="reel-button" type="button" data-reel-next aria-controls="supporting-cards" aria-label="Next supporting project">
               Next
             </button>
           </div>
@@ -407,8 +415,8 @@
               <div class="project-body">
                 <h3>Grid System Dynamic Composition</h3>
                 <p>
-                  Three layouts explore how the placement of type and a Korean Jindo image changes
-                  the page.
+                  Three layouts show how moving text and an image of a Korean Jindo dog changes what
+                  readers notice first.
                 </p>
                 <ul class="tag-list">
                   <li>Design</li>
@@ -443,7 +451,8 @@
               <div class="project-body">
                 <h3>SiDiYa Branding System</h3>
                 <p>
-                  Early sketches and type studies trace the design of this portfolio’s emblem.
+                  Sketches and lettering studies show how the emblem at the top of this site took
+                  shape.
                 </p>
                 <ul class="tag-list">
                   <li>Branding</li>
@@ -529,7 +538,8 @@
               <div class="project-body">
                 <h3>Wang Center Collab Sticker</h3>
                 <p>
-                  This team project produced original sticker artwork for the Wang Center.
+                  A passport and travel stamps inspired this sticker for the Wang Center’s study
+                  away program.
                 </p>
                 <ul class="tag-list">
                   <li>Sticker</li>
@@ -568,8 +578,8 @@
               <div class="project-body">
                 <h3>Decision Tree Validation</h3>
                 <p>
-                  Five-fold cross-validation helped select a decision tree. A separate test measured
-                  its accuracy.
+                  A decision tree learns rules from examples. This study compares settings and tests
+                  the chosen tree on data it has never seen.
                 </p>
                 <ul class="tag-list">
                   <li>CS330</li>
@@ -586,8 +596,8 @@
               <div class="project-body">
                 <h3>PCA and SVM Model Comparison</h3>
                 <p>
-                  Does reducing the number of input variables improve accuracy? The study tested three
-                  classifiers on the same data.
+                  Which models catch more financial reporting risks, and how often do they raise
+                  false alarms? The study compares results on the same companies.
                 </p>
                 <ul class="tag-list">
                   <li>Python</li>
@@ -629,8 +639,8 @@
               <div class="project-body">
                 <h3>LLM Bias Detection Classifier</h3>
                 <p>
-                  The classifier assigned the same label to all six examples. Only two predictions were
-                  correct.
+                  A model tried to identify bias in six examples. It gave every example the same
+                  label and got two right.
                 </p>
                 <ul class="tag-list">
                   <li>Python</li>
@@ -659,7 +669,8 @@
               <div class="project-body">
                 <h3>Stock Market Visualization Analysis</h3>
                 <p>
-                  Charts built with ggplot2 in R compare stock data from ten companies.
+                  Charts compare stock data from ten companies. The report shows how to build the
+                  charts in R.
                 </p>
                 <ul class="tag-list">
                   <li>R</li>
@@ -761,7 +772,8 @@
               <div class="project-body">
                 <h3>Neural Network Analysis</h3>
                 <p>
-                  The notebook builds from a single neuron to a multilayer network that classifies irises.
+                  A Python notebook shows how a neural network uses flower measurements to identify
+                  iris species.
                 </p>
                 <ul class="tag-list">
                   <li>Python</li>
@@ -785,7 +797,8 @@
               <div class="project-body">
                 <h3>Multiple Regression Analysis</h3>
                 <p>
-                  California housing data shows how adding variables changes a regression model.
+                  A California housing study explores how adding more information changes estimates
+                  of home values.
                 </p>
                 <ul class="tag-list">
                   <li>Python</li>
@@ -826,8 +839,8 @@
               <div class="project-body">
                 <h3>Spelling Bee Puzzle</h3>
                 <p>
-                  The Java program checks allowed letters, enforces the center-letter rule, and spots
-                  words that use every letter.
+                  A Java program checks that words include the center letter and use only allowed
+                  letters. It also finds words that use every letter.
                 </p>
                 <ul class="tag-list">
                   <li>Java</li>
@@ -920,8 +933,8 @@
               <div class="project-body">
                 <h3>Derailed</h3>
                 <p>
-                  Christopher built responsive controls in React and used JavaScript to track movement and
-                  collisions.
+                  In this browser game, the controls adapt to the screen size. JavaScript tracks
+                  movement and checks when objects collide.
                 </p>
                 <ul class="tag-list">
                   <li>React</li>
@@ -968,7 +981,8 @@
               <div class="project-body">
                 <h3>Regex Pattern Analyzer</h3>
                 <p>
-                  Enter a regular expression to find matching text in an uploaded file.
+                  A text search tool finds words or phrases that match a pattern, such as a sequence
+                  of digits.
                 </p>
                 <ul class="tag-list">
                   <li>Regex</li>
@@ -1003,7 +1017,8 @@
               <div class="project-body">
                 <h3>Array Visualization Study</h3>
                 <p>
-                  A moving caterpillar illustrates how arrays track each circle’s position and color.
+                  Each circle in a moving caterpillar has a position and color. The animation shows
+                  how code stores and updates those values in lists.
                 </p>
                 <ul class="tag-list">
                   <li>Processing</li>
@@ -1059,7 +1074,7 @@
               <div class="project-body">
                 <h3>Animated Short Scene</h3>
                 <p>
-                  An animated GIF explores how timing affects movement within a single scene.
+                  A short animation shows how timing changes the way movement looks.
                 </p>
                 <ul class="tag-list">
                   <li>Animation</li>
@@ -1107,8 +1122,8 @@
               <div class="project-body">
                 <h3>BJUG Day Campaign</h3>
                 <p>
-                  Christopher independently produced the promotional video and motion graphics for PLU’s
-                  team campaign.
+                  Christopher produced the video and animated graphics for Pacific Lutheran
+                  University’s Bjug Day campaign.
                 </p>
                 <ul class="tag-list">
                   <li>Video</li>
@@ -1123,10 +1138,9 @@
       <section class="section archive-directory" id="project-directory">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Full project list</p>
             <h2>Project Directory</h2>
           </div>
-          <p>Browse by subject. Pixel Progression and CSCI 367 show two sides of the same team game.</p>
+          <p>Select a title to view the work. GitHub links lead to source files or repositories.</p>
         </div>
 
         <div class="archive-group" id="ai-research">
@@ -1155,28 +1169,32 @@
             helps students browse clubs and events. Christopher connected the React frontend to FastAPI,
             combined meeting and event records, and handled missing data. He also prototyped calendar
             views and downloads.
+            <a href="images/thumbnails/club-hub-directory.png">View the club directory</a> ·
+            <a href="downloads/club-hub/sample.ics" download>Download a sample event (.ics)</a>
           </p>
           <p class="lead">
             <strong><a href="featured/financial-reporting-risk.html">Financial Reporting Risk</a></strong>
             earned Group 5 second place in PLU’s Fall 2026 AI Financial Reporting Risk Detection
             Competition. The team compared logistic regression and a random forest to flag reports for
             review.
+            <a href="https://github.com/ChristopherDSBarker/for_fraud/blob/main/submission/Integrated_Project_Report.pdf">Read the team report (PDF)</a>
           </p>
           <p class="lead">
             <strong><a href="featured/pixel-progression.html">Pixel Progression</a></strong>
             is a browser platformer built by a CSCI 367 team with JavaScript, PHP and SQLite. Players
             collect candy, unlock abilities and return to a saved game.
+            <a href="assets/featured/pixel-progression/pixel-progression-final-presentation.pdf">View the game presentation (PDF)</a>
           </p>
           <p class="lead">
             <strong><a href="supporting/praxis.html">Praxis Project</a></strong>
             explored what helps middle school students speak up. Christopher prepared seven transcripts
             from three focus groups. The Sociology 387 team recommended regular check-ins and private ways
             to share concerns.
+            <a href="supporting/praxis.html#recommendations">Read the team’s recommendations</a>
           </p>
         </div>
         <div class="archive-group">
           <div class="archive-group-head">
-            <p class="eyebrow">Featured</p>
             <h2>Featured Projects</h2>
           </div>
           <div class="archive-list">
@@ -1184,7 +1202,7 @@
               <strong>
                 <a href="featured/opioid-prescribing-risk-analysis.html">Opioid Prescribing Risk Analysis</a>
               </strong>
-              <span>Featured / Medicare Part D / Python / Data visualization</span>
+              <span>Medicare Part D / Python / Data visualization</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/opioid/Project2.ipynb"
                 aria-label="Opioid Prescribing Risk Analysis on GitHub"
@@ -1194,7 +1212,8 @@
             </div>
             <div class="archive-item">
               <strong><a href="featured/speakcraft.html">SpeakCraft</a></strong>
-              <span>Featured / AI research / Python / PHP</span>
+              <span>AI research / Python / PHP</span>
+              <a href="https://renzhitech.com/dsai/index.php/club/human-or-ai">Play Human or AI?</a>
               <a
                 href="https://github.com/Cao-Labs/SpeakCraft/tree/everyone_demo"
                 aria-label="Cao-Labs · GitHub (access required) — SpeakCraft"
@@ -1204,7 +1223,7 @@
             </div>
             <div class="archive-item">
               <strong><a href="featured/protein-ai-pipeline.html">Protein AI Pipeline</a></strong>
-              <span>Featured / AI research / ICIBM 2026 / Flash talk / Poster / Python / ESM-3 / BLIP-2</span>
+              <span>AI research / ICIBM 2026 / Flash talk / Poster / Python / ESM-3 / BLIP-2</span>
               <a
                 href="https://github.com/Cao-Labs/lutesAI2025/tree/main/ChrisB"
                 aria-label="Cao-Labs · GitHub — Protein AI Pipeline"
@@ -1214,7 +1233,8 @@
             </div>
             <div class="archive-item">
               <strong><a href="featured/plu-club-hub.html">PLU Club Hub</a></strong>
-              <span>Featured / React / Python / FastAPI</span>
+              <span>React / Python / FastAPI</span>
+              <a href="images/thumbnails/club-hub-directory.png">Preview the club directory</a>
               <a
                 href="https://github.com/Kainanigames/plu-club-hub"
                 aria-label="Kainanigames · GitHub (access required) — PLU Club Hub"
@@ -1224,7 +1244,7 @@
             </div>
             <div class="archive-item">
               <strong><a href="featured/financial-reporting-risk.html">Financial Reporting Risk</a></strong>
-              <span>Featured / 2nd place / Fall 2026 / CS330 / Python</span>
+              <span>2nd place / Fall 2026 / CS330 / Python</span>
               <a
                 href="https://github.com/ChristopherDSBarker/for_fraud"
                 aria-label="Financial Reporting Risk on GitHub"
@@ -1234,14 +1254,14 @@
             </div>
             <div class="archive-item">
               <strong><a href="featured/mabi-ai.html">Mabi AI</a></strong>
-              <span>Featured / Mabinogi / XML rules / Demo</span>
+              <span>Mabinogi / XML rules / Demo</span>
               <a href="https://github.com/ChristopherDSBarker/Mabinogi" aria-label="Mabi AI on GitHub">
                 GitHub
               </a>
             </div>
             <div class="archive-item">
               <strong><a href="featured/pixel-progression.html">Pixel Progression</a></strong>
-              <span>Featured / Team platformer / PHP / JavaScript</span>
+              <span>Team platformer / PHP / JavaScript</span>
               <a
                 href="https://github.com/ChristopherDSBarker/pixel_progression/blob/main/game.js"
                 aria-label="Pixel Progression on GitHub"
@@ -1255,7 +1275,7 @@
                   Grocery Retail Consumer Analytics
                 </a>
               </strong>
-              <span>Featured / Grocery transactions / Python / Charts</span>
+              <span>Grocery transactions / Python / Charts</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/featured/grocery-retail-consumer-analytics/project1_analysis.ipynb"
                 aria-label="Grocery Retail Consumer Analytics on GitHub"
@@ -1265,7 +1285,7 @@
             </div>
             <div class="archive-item">
               <strong><a href="featured/minesweeper-game.html">Minesweeper Game</a></strong>
-              <span>Featured / JavaScript / Gameplay demo</span>
+              <span>JavaScript / Gameplay demo</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/tree/main/assets/minesweeper"
                 aria-label="Minesweeper Game on GitHub"
@@ -1275,7 +1295,7 @@
             </div>
             <div class="archive-item">
               <strong><a href="featured/battleship-game.html">Battleship Game</a></strong>
-              <span>Featured / Java / Console game</span>
+              <span>Java / Console game</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/featured/battleship-game/battleship/BattleShipsGame.java"
                 aria-label="Battleship Game on GitHub"
@@ -1285,7 +1305,7 @@
             </div>
             <div class="archive-item">
               <strong><a href="featured/html-resume-portfolio.html">HTML Resume Portfolio</a></strong>
-              <span>Featured / HTML / CSS / Web and PDF</span>
+              <span>HTML / CSS / Web and PDF</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage"
                 aria-label="HTML Resume Portfolio on GitHub"
@@ -1295,7 +1315,7 @@
             </div>
             <div class="archive-item">
               <strong><a href="featured/ai-caption-generator.html">AI Caption Generator</a></strong>
-              <span>Featured / Streamlit / Caption prototype</span>
+              <span>Streamlit / Caption prototype</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/ai-caption/vibe_caption_generator.py"
                 aria-label="AI Caption Generator on GitHub"
@@ -1305,7 +1325,7 @@
             </div>
             <div class="archive-item">
               <strong><a href="featured/gan-discord-bot.html">GAN Discord Bot</a></strong>
-              <span>Featured / Python / PyTorch / Discord</span>
+              <span>Python / PyTorch / Discord</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/featured/gan-discord-bot/GAN_image.py"
                 aria-label="GAN Discord Bot on GitHub"
@@ -1315,7 +1335,7 @@
             </div>
             <div class="archive-item">
               <strong><a href="featured/valorant-discord-bot.html">Valorant Discord Bot</a></strong>
-              <span>Featured / Node.js / Discord.js / Ranked reports</span>
+              <span>Node.js / Discord.js / Ranked reports</span>
               <a
                 href="https://github.com/ChristopherDSBarker/val_bot_api_data_tracker"
                 aria-label="Valorant Discord Bot on GitHub"
@@ -1325,18 +1345,17 @@
             </div>
             <a class="archive-item" href="featured/data-collab-room-studio.html">
               <strong>RoomStudio Design Consultation</strong>
-              <span>Featured / UX consultation / Logo design</span>
+              <span>UX consultation / Logo design</span>
             </a>
             <a class="archive-item" href="featured/env-design.html">
               <strong>Mount Rainier Environmental Design</strong>
-              <span>Featured / Illustration / Ecosystems</span>
+              <span>Illustration / Ecosystems</span>
             </a>
           </div>
         </div>
 
         <div class="archive-group">
           <div class="archive-group-head">
-            <p class="eyebrow">Data &amp; Research</p>
             <h2>Data and research studies</h2>
           </div>
           <div class="archive-list">
@@ -1350,11 +1369,11 @@
             </a>
             <a class="archive-item" href="supporting/praxis.html">
               <strong>Praxis Project · Student Voice and Self-Advocacy</strong>
-              <span>Supporting / Sociology 387 / Qualitative research</span>
+              <span>Sociology 387 / Qualitative research</span>
             </a>
             <div class="archive-item">
               <strong><a href="supporting/tree-validation.html">Decision Tree Validation</a></strong>
-              <span>Supporting / CS330 / Python</span>
+              <span>CS330 / Python</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/decision-tree.ipynb"
                 aria-label="Decision Tree Validation on GitHub"
@@ -1366,7 +1385,7 @@
               <strong>
                 <a href="supporting/cs330-model-comparison.html">PCA and SVM Model Comparison</a>
               </strong>
-              <span>Supporting / CS330 / Python / PCA / SVM</span>
+              <span>CS330 / Python / PCA / SVM</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/pca.ipynb"
                 aria-label="PCA and SVM Model Comparison on GitHub"
@@ -1378,7 +1397,7 @@
               <strong>
                 <a href="supporting/seattle-phoenix-weather.html">Seattle and Phoenix Weather</a>
               </strong>
-              <span>Supporting / CS330 / Python / pandas / Visualization</span>
+              <span>CS330 / Python / pandas / Visualization</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/weather.ipynb"
                 aria-label="Seattle and Phoenix Weather on GitHub"
@@ -1390,7 +1409,7 @@
               <strong>
                 <a href="assets/supporting/data/llm-bias-report.md">LLM Bias Detection Classifier</a>
               </strong>
-              <span>Supporting / TF-IDF / Classification report</span>
+              <span>TF-IDF / Classification report</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/train_bias_classifier.py"
                 aria-label="LLM Bias Detection Classifier on GitHub"
@@ -1402,7 +1421,7 @@
               <strong>
                 <a href="assets/supporting/data/corgis-data-analysis.html">CORGIS Super Bowl Ad Analysis</a>
               </strong>
-              <span>Supporting / Python / Advertising data / HTML report</span>
+              <span>Python / Advertising data / HTML report</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/corgis-data-analysis.html"
                 aria-label="CORGIS Super Bowl Ad Analysis on GitHub"
@@ -1416,7 +1435,7 @@
                   Stock Market Visualization Analysis
                 </a>
               </strong>
-              <span>Supporting / R / ggplot2 / HTML report</span>
+              <span>R / ggplot2 / HTML report</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/stock-market-data-analysis.R"
                 aria-label="Stock Market Visualization Analysis on GitHub"
@@ -1430,7 +1449,7 @@
                   Logistic Regression Analysis
                 </a>
               </strong>
-              <span>Supporting / Iris / Python notebook</span>
+              <span>Iris / Python notebook</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/logistic_regression_analysis.ipynb"
                 aria-label="Logistic Regression Analysis on GitHub"
@@ -1442,7 +1461,7 @@
               <strong>
                 <a href="assets/supporting/data/decision_tree_analysis.ipynb">Decision Tree Analysis</a>
               </strong>
-              <span>Supporting / Iris / Python notebook</span>
+              <span>Iris / Python notebook</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/decision_tree_analysis.ipynb"
                 aria-label="Decision Tree Analysis on GitHub"
@@ -1454,7 +1473,7 @@
               <strong>
                 <a href="assets/supporting/data/neural_network_analysis.ipynb">Neural Network Analysis</a>
               </strong>
-              <span>Supporting / Iris / Python notebook</span>
+              <span>Iris / Python notebook</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/neural_network_analysis.ipynb"
                 aria-label="Neural Network Analysis on GitHub"
@@ -1468,7 +1487,7 @@
                   Multiple Regression Analysis
                 </a>
               </strong>
-              <span>Supporting / California housing / Python notebook</span>
+              <span>California housing / Python notebook</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/data/multiple_regression_analysis.ipynb"
                 aria-label="Multiple Regression Analysis on GitHub"
@@ -1481,13 +1500,12 @@
 
         <div class="archive-group">
           <div class="archive-group-head">
-            <p class="eyebrow">Code</p>
             <h2>Java, JavaScript &amp; Processing</h2>
           </div>
           <div class="archive-list">
             <div class="archive-item">
               <strong><a href="supporting/plu-walking-map.html">PLU Walking Map</a></strong>
-              <span>Supporting / JavaScript / Canvas / OpenStreetMap</span>
+              <span>JavaScript / Canvas / OpenStreetMap</span>
               <a
                 href="https://github.com/ChristopherDSBarker/interactive_amp"
                 aria-label="PLU Walking Map on GitHub"
@@ -1499,7 +1517,7 @@
               <strong>
                 <a href="assets/supporting/code/spelling-bee-puzzle/SpellingBee.java">Spelling Bee Puzzle</a>
               </strong>
-              <span>Supporting / Java / Word validation</span>
+              <span>Java / Word validation</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/tree/main/assets/supporting/code/spelling-bee-puzzle"
                 aria-label="Spelling Bee Puzzle on GitHub"
@@ -1513,7 +1531,7 @@
                   Mountain Terrain Pathfinding
                 </a>
               </strong>
-              <span>Supporting / Java / Elevation data</span>
+              <span>Java / Elevation data</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/tree/main/assets/supporting/code/mountain-terrain-pathfinding"
                 aria-label="Mountain Terrain Pathfinding on GitHub"
@@ -1523,7 +1541,7 @@
             </div>
             <div class="archive-item">
               <strong><a href="assets/supporting/code/image-tool/ImageModify.java">Image Tool</a></strong>
-              <span>Supporting / Java / Image processing</span>
+              <span>Java / Image processing</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/tree/main/assets/supporting/code/image-tool"
                 aria-label="Image Tool on GitHub"
@@ -1535,7 +1553,7 @@
               <strong>
                 <a href="assets/supporting/code/abstract-art/AbstractArtTest.java">Abstract Art</a>
               </strong>
-              <span>Supporting / Java / Drawing</span>
+              <span>Java / Drawing</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/tree/main/assets/supporting/code/abstract-art"
                 aria-label="Abstract Art on GitHub"
@@ -1545,11 +1563,11 @@
             </div>
             <a class="archive-item" href="supporting/derailed.html">
               <strong>Derailed</strong>
-              <span>Supporting / React / JavaScript</span>
+              <span>React / JavaScript</span>
             </a>
             <div class="archive-item">
               <strong><a href="supporting/programming-studies.html">Java and Processing Studies</a></strong>
-              <span>Supporting / Java / Processing</span>
+              <span>Java / Processing</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/tree/main/downloads/coursework"
                 aria-label="Java and Processing Studies on GitHub"
@@ -1559,7 +1577,7 @@
             </div>
             <div class="archive-item">
               <strong><a href="supporting/regex-pattern-analyzer.html">Regex Pattern Analyzer</a></strong>
-              <span>Supporting / PHP / JavaScript / Regular expressions</span>
+              <span>PHP / JavaScript / Regular expressions</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/regex-form.js"
                 aria-label="Regex Pattern Analyzer on GitHub"
@@ -1573,7 +1591,7 @@
                   Birthday Frequency Visualization
                 </a>
               </strong>
-              <span>Supporting / Processing / Interactive calendar</span>
+              <span>Processing / Interactive calendar</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/code/processing-visual-experiment.pde"
                 aria-label="Birthday Frequency Visualization on GitHub"
@@ -1585,7 +1603,7 @@
               <strong>
                 <a href="assets/supporting/code/array-visualization-study.pde">Array Visualization Study</a>
               </strong>
-              <span>Supporting / Processing / Arrays</span>
+              <span>Processing / Arrays</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/code/array-visualization-study.pde"
                 aria-label="Array Visualization Study on GitHub"
@@ -1597,7 +1615,7 @@
               <strong>
                 <a href="assets/supporting/code/animal-function-animation.pde">Animal Function Drawing</a>
               </strong>
-              <span>Supporting / Processing / Drawing functions</span>
+              <span>Processing / Drawing functions</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/code/animal-function-animation.pde"
                 aria-label="Animal Function Drawing on GitHub"
@@ -1609,7 +1627,7 @@
               <strong>
                 <a href="assets/supporting/code/random-circles-generator.pde">Random Shape Generator</a>
               </strong>
-              <span>Supporting / Processing / Generative sketch</span>
+              <span>Processing / Generative sketch</span>
               <a
                 href="https://github.com/ChristopherDSBarker/webpage/blob/main/assets/supporting/code/random-circles-generator.pde"
                 aria-label="Random Shape Generator on GitHub"
@@ -1622,68 +1640,65 @@
 
         <div class="archive-group">
           <div class="archive-group-head">
-            <p class="eyebrow">Design</p>
             <h2>Visual Communication</h2>
           </div>
           <div class="archive-list">
             <a class="archive-item" href="assets/supporting/design/grid-system-dynamic-composition.pdf">
               <strong>Grid System Dynamic Composition</strong>
-              <span>Supporting / Grid layout / PDF</span>
+              <span>Grid layout / PDF</span>
             </a>
             <a class="archive-item" href="supporting/package-series-design.html">
               <strong>Package Series Design</strong>
-              <span>Supporting / Wheat tea packaging / Two PDFs</span>
+              <span>Wheat tea packaging / Two PDFs</span>
             </a>
             <a class="archive-item" href="supporting/sidiya-branding-system.html">
               <strong>SiDiYa Branding System</strong>
-              <span>Supporting / Brand identity / Emblem</span>
+              <span>Brand identity / Emblem</span>
             </a>
             <a class="archive-item" href="assets/supporting/design/typography-poster-design.pdf">
               <strong>Typography Poster Design</strong>
-              <span>Supporting / Typography / PDF</span>
+              <span>Typography / PDF</span>
             </a>
             <a class="archive-item" href="assets/supporting/design/favorite-things-magazine-spread.pdf">
               <strong>Favorite Things Magazine Spread</strong>
-              <span>Supporting / Editorial design / PDF</span>
+              <span>Editorial design / PDF</span>
             </a>
             <a
               class="archive-item"
               href="assets/supporting/design/interactive-number-learning-publication.pdf"
             >
               <strong>Interactive Number Learning Publication</strong>
-              <span>Supporting / Counting book / PDF</span>
+              <span>Counting book / PDF</span>
             </a>
           </div>
         </div>
 
         <div class="archive-group">
           <div class="archive-group-head">
-            <p class="eyebrow">Media</p>
             <h2>Film and campaigns</h2>
           </div>
           <div class="archive-list">
             <a class="archive-item" href="supporting/short-film-antiracist-exhibit.html">
               <strong>Community Documentary Media</strong>
-              <span>Supporting / Interview / Community media</span>
+              <span>Interview / Community media</span>
             </a>
             <a class="archive-item" href="supporting/bjug-day-campaign.html">
               <strong>BJUG Day Campaign</strong>
-              <span>Supporting / Team campaign / Solo video production</span>
+              <span>Team campaign / Solo video production</span>
             </a>
             <a class="archive-item" href="assets/supporting/animated-short-scene.gif">
               <strong>Animated Short Scene</strong>
-              <span>Supporting / Animation / GIF</span>
+              <span>Animation / GIF</span>
             </a>
             <a class="archive-item" href="supporting/wang-center-collab-sticker.html">
               <strong>Wang Center Collab Sticker</strong>
-              <span>Supporting / Collaborative design / Sticker</span>
+              <span>Collaborative design / Sticker</span>
             </a>
           </div>
         </div>
 
         <div class="archive-group">
           <div class="archive-group-head">
-            <p class="eyebrow">More links</p>
             <h2>Project resources</h2>
           </div>
           <div class="archive-list">
@@ -1699,7 +1714,7 @@
         </div>
       </section>
     </main>
-    <script defer src="js/site.js?v=0a4cb2c-1"></script>
+    <script defer src="js/site.js?v=projects-20261226"></script>
     <footer class="footer">
       <div class="footer-inner">
         <p>Christopher Barker Portfolio</p>

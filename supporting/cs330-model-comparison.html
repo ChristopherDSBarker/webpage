@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="../images/optimized/sidiya-emblem-authentic-navbar.webp" type="image/webp" />
-    <meta name="description" content="The study tested whether adding principal components improved classification for three support vector machines on the same company split." />
+    <meta name="description" content="Two experiments tested ways to flag financial reports for review. One added summaries of financial data to a model. The other compared three models on the same companies." />
     <link rel="canonical" href="https://christopherdsbarker.github.io/webpage/supporting/cs330-model-comparison.html" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="PCA and SVM Model Comparison | Christopher Barker" />
-    <meta property="og:description" content="The study tested whether adding principal components improved classification for three support vector machines on the same company split." />
+    <meta property="og:description" content="Two experiments tested ways to flag financial reports for review. One added summaries of financial data to a model. The other compared three models on the same companies." />
     <meta property="og:url" content="https://christopherdsbarker.github.io/webpage/supporting/cs330-model-comparison.html" />
     <meta property="og:image" content="https://christopherdsbarker.github.io/webpage/assets/brand/sidiya-emblem-final.png" />
     <title>PCA and SVM Model Comparison | Christopher Barker</title>
@@ -37,8 +37,8 @@
           <p class="eyebrow">CS330 · Model evaluation</p>
           <h1>PCA and SVM Model Comparison</h1>
           <p class="lead">
-            The study tested whether adding principal components improved classification for three support
-            vector machines on the same company split.
+            Two experiments tested ways to flag financial reports for review. One added summaries of
+            financial data to a model. The other compared three models on the same companies.
           </p>
           <div class="actions">
             <a class="button" href="../downloads/cs330/cs330-validation.csv" download>
@@ -64,8 +64,7 @@
             <li>SVM</li>
           </ul>
           <p class="meta">
-            Two experiments used the same six financial inputs and the same company split. The CSV contains
-            aggregate counts and scores.
+            Both experiments used six financial measures. The spreadsheet lists the number of correct predictions, missed cases and false alarms for each model.
           </p>
           <a href="../projects.html#project-directory">All projects</a>
           <p class="meta">
@@ -93,7 +92,8 @@
             </p>
           </section>
           <section>
-            <h2>Principal component analysis</h2>
+            <h2>Summarizing financial data</h2>
+            <p>Principal component analysis (PCA) combines related measurements into summary values. The F1 score balances how many flagged reports were correct with how many known cases the model found.</p>
             <p>
               The first two principal components summarized 81.23% of variation in the training inputs.
               Adding either the first component or both to logistic regression reduced F1 from 0.3660 to
@@ -101,7 +101,8 @@
             </p>
           </section>
           <section>
-            <h2>Support vector machines</h2>
+            <h2>Comparing three classifiers</h2>
+            <p>A support vector machine (SVM) learns a boundary between two groups. This test compared a straight boundary with two curved alternatives.</p>
             <p>
               The linear model found 45 of 58 positive rows and raised 139 false alarms. Its F1 of 0.3719
               narrowly exceeded the two radial basis function models at 0.3651 and 0.3563. The first radial
@@ -111,9 +112,9 @@
           <section>
             <h2>Did tuning help?</h2>
             <p>
-              In Lab 3, the group compared nine radial SVM settings using three folds grouped by company.
-              The best setting averaged 0.3939 F1 across folds. On the held-out companies it scored
-              0.3563, below the baseline of 0.3651.
+              The team tested nine settings for the curved boundary model. Each of three groups of
+              companies took a turn as the test group. The best setting averaged an F1 score of 0.3939.
+              On a separate set of companies, it scored 0.3563, below the original model’s 0.3651.
             </p>
             <p>
               <a href="https://github.com/ChristopherDSBarker/webpage/blob/main/downloads/coursework/svm.py">
@@ -125,8 +126,8 @@
           <section>
             <h2>Scope</h2>
             <p>
-              F1 balances precision and recall. These scores come from one validation split. The exercise
-              ended before final testing. These results did not determine the team’s submission.
+              These results cover one group of companies set aside for validation. The exercise ended
+              before final testing and did not determine the team’s submission.
             </p>
           </section>
         </div>

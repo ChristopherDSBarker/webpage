@@ -115,6 +115,29 @@ const issues = [],
           ).violations.map((v) => [v.id, v.nodes[0].target]),
         );
         if (violations.length) issues.push([file, violations]);
+        if (file === "projects.html") {
+          await page.setViewportSize({ width: 320, height: 800 });
+          const search = page.locator("#project-query");
+          const results = page.locator("#project-directory .archive-item:visible");
+          await search.fill("React");
+          if (await results.count() !== 2 || (await results.allInnerTexts()).some(text => !text.includes("React")))
+            issues.push([file, "React skill search"]);
+          await search.fill("REACT  club");
+          if (await results.count() !== 1 || !(await results.first().innerText()).includes("PLU Club Hub"))
+            issues.push([file, "multiword search"]);
+          if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1))
+            issues.push([file, "search overflow"]);
+          await search.fill("no-matching-project-9834");
+          if (await results.count() || !(await page.locator(".project-search [role=status]").innerText()).includes("No projects"))
+            issues.push([file, "empty search"]);
+          await search.press("Escape");
+          if (!(await page.locator("#featured-reel").isVisible())) issues.push([file, "escape"]);
+          await search.fill("python");
+          if (await results.count() < 2) issues.push([file, "skill search"]);
+          await page.locator(".project-search button").click();
+          if (await search.inputValue() || !(await page.locator("#supporting-reel").isVisible()))
+            issues.push([file, "clear"]);
+        }
         for (const shell of await page.locator(".reel-shell").all()) {
           await page.setViewportSize({ width: 645, height: 853 });
           const reel = shell.locator("[data-reel]");

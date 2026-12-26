@@ -15,11 +15,18 @@ function setupReel(shell) {
   status.setAttribute("role", "status");
   status.setAttribute("aria-atomic", "true");
   shell.append(status);
+  const rangeLabel = document.createElement("span");
+  rangeLabel.className = "reel-range";
+  rangeLabel.setAttribute("aria-hidden", "true");
+  prev.before(rangeLabel);
 
   // Announce the visible range after scrolling settles, including touch swipes.
   let timer;
   function announce() {
     const bounds = reel.getBoundingClientRect();
+    if (!bounds.width) return;
+    prev.setAttribute("aria-disabled", String(reel.scrollLeft <= 1));
+    next.setAttribute("aria-disabled", String(reel.scrollLeft + reel.clientWidth >= reel.scrollWidth - 1));
     const visible = cards.filter((card) => {
       const rect = card.getBoundingClientRect();
       const center = rect.left + rect.width / 2;
@@ -30,8 +37,11 @@ function setupReel(shell) {
     const end = start + visible.length - 1;
     const names = visible.map((card) => card.querySelector("h3").textContent.trim());
     const range = start === end ? start : start + " to " + end;
+    rangeLabel.textContent = (start === end ? start : start + "–" + end) + " of " + cards.length;
     status.textContent = reel.getAttribute("aria-label") + ", " + range + " of " + cards.length + ". " + names.join(", ");
   }
+  announce();
+  if ("ResizeObserver" in window) new ResizeObserver(announce).observe(reel);
   reel.addEventListener("scroll", () => {
     clearTimeout(timer);
     timer = setTimeout(announce, 180);
@@ -94,3 +104,67 @@ function renderBadges(metadata) {
 }
 
 document.querySelectorAll(".archive-item > span").forEach(renderBadges);
+
+// Use the gallery for descriptions and the directory for the project and source links.
+function setupProjectSearch(panel) {
+  const field = panel.querySelector("input");
+  const clear = panel.querySelector("button");
+  const status = panel.querySelector('[role="status"]');
+  const directory = document.querySelector("#project-directory");
+  const gallery = new Map(Array.from(document.querySelectorAll(".project-card"), card => [card.href, card]));
+  const groups = Array.from(directory.querySelectorAll(".archive-group"));
+  // Match complete skill names so Java does not match JavaScript or React match “reacts”.
+  const words = text => text.toLowerCase().match(/[a-z0-9]+/g) || [];
+  const skills = new Set(Array.from(document.querySelectorAll(".project-card li"),
+    tag => tag.textContent.trim().toLowerCase()));
+  const entries = Array.from(directory.querySelectorAll(".archive-item"), item => {
+    const link = item.matches("a") ? item : item.querySelector("a");
+    const card = gallery.get(link.href);
+    if (!card) return { item };
+    const summary = document.createElement("p");
+    summary.textContent = card.querySelector("p").textContent.trim();
+    summary.hidden = true;
+    item.querySelector("strong").after(summary);
+    const labels = item.querySelectorAll("strong, .meta-badge, :scope > span:not(.meta-badges)");
+    const text = [summary, ...labels, ...card.querySelectorAll("li")].map(el => el.textContent).join(" ");
+    return { item, summary, tokens: words(text) };
+  });
+  const browseOnly = document.querySelectorAll(".jump-nav, #featured-reel, #supporting-reel, #project-directory > .section-head");
+  function update() {
+    const terms = words(field.value);
+    const active = terms.length > 0;
+    let count = 0;
+    clear.hidden = !active;
+    directory.classList.toggle("search-results", active);
+    browseOnly.forEach(el => { el.hidden = active; });
+    for (const { item, summary, tokens } of entries) {
+      item.hidden = active && (!tokens || !terms.every(term =>
+        skills.has(term) ? tokens.includes(term) : tokens.some(token => token.startsWith(term))
+      ));
+      if (summary) summary.hidden = !active || item.hidden;
+      if (active && !item.hidden) count++;
+    }
+    groups.forEach(group => {
+      group.hidden = active && !group.querySelector(".archive-item:not([hidden])");
+    });
+    status.textContent = !active ? "" : count
+      ? count + (count === 1 ? " project found" : " projects found")
+      : "No projects found. Try a different skill or clear the search.";
+  }
+  function reset() {
+    field.value = "";
+    update();
+    field.focus();
+  }
+  clear.addEventListener("click", reset);
+  field.addEventListener("input", update);
+  field.addEventListener("keydown", event => {
+    if (event.key === "Escape") reset();
+  });
+  window.addEventListener("pageshow", update);
+  panel.hidden = false;
+  update();
+}
+
+const searchPanel = document.querySelector(".project-search");
+if (searchPanel) setupProjectSearch(searchPanel);
