@@ -116,17 +116,21 @@ const issues = [],
         );
         if (violations.length) issues.push([file, violations]);
         if (file === "index.html" || file === "resume.html") {
-          const primary = page.locator('main .actions a[download][href$="-frontend.pdf"]');
+          const primary = page.locator("main .actions a[download]").first();
+          if (await primary.getAttribute("href") !== "resume/christopher-barker-resume.pdf")
+            issues.push([file, "wrong default Selected Projects PDF"]);
           for (const width of [320, 390, 1280]) {
             await page.setViewportSize({ width, height: 844 });
             await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
             const box = await primary.boundingBox();
             if (!box || box.y < 0 || box.y + box.height > 844)
-              issues.push([file, width, "frontend download outside initial viewport"]);
+              issues.push([file, width, "one-page download outside initial viewport"]);
           }
           if (file === "resume.html") {
+            if (await page.locator(".resume-frame").getAttribute("src") !== "resume/christopher-barker-resume.pdf")
+              issues.push([file, "preview must match the default PDF"]);
             const versions = page.locator('.resume-intro a[href$=".pdf"]');
-            if (await versions.count() !== 4) issues.push([file, "resume editions"]);
+            if (await versions.count() !== 1) issues.push([file, "expected one resume PDF"]);
             await page.locator(".resume-resources summary").last().press("Enter");
             if (!(await page.locator('a[href$="-recommendation.pdf"]').isVisible()))
               issues.push([file, "archive keyboard access"]);

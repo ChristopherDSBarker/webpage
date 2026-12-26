@@ -138,6 +138,9 @@ def main():
         if link.startswith(site):
             refs.append(("README.md", link[len(site):]))
     resumes = {"resume/resume2026.html", "resume/christopher-barker-resume.pdf"}
+    for edition in ("frontend", "research", "support"):
+        if f"resume/christopher-barker-{edition}.pdf" in files:
+            issues.append("Keep only the one-page Selected Projects resume")
     for path in resumes | {"index.html", "projects.html", "contact.html"}:
         if site + path not in destinations:
             issues.append(f"README.md: missing public link to {path}")
@@ -206,7 +209,7 @@ def main():
     priorities = ["featured/plu-club-hub.html", "featured/speakcraft.html",
                   "featured/data-collab-room-studio.html"]
     if home[:3] != priorities:
-        issues.append("Check the three lead projects against the frontend resume")
+        issues.append("Check the three lead portfolio projects")
     # Shared descriptions should match even when the HTML wraps differently.
     for card in cards:
         description = pages["projects.html"].card_copy.get(card, "").split()

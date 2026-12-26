@@ -42,7 +42,7 @@ When adding a project, update both directories. Keep the same featured projects 
 
 Keep the [web résumé](resume/resume2026.html) in chronological order and list each project once. Group related demos, technical write-ups and code under that entry.
 
-Edit the primary résumé in `assets/resume/source-resume2026.html`. The frontend, research software and IT support editions use the same template with selections in `tools/export_resumes.cjs`. Run `node tools/export_resumes.cjs` with Playwright and Chromium installed. Review all four PDFs for one-page fit, readable text and working links. The recommendation letter is a separate original document.
+Edit the one-page résumé in `assets/resume/source-resume2026.html`. Run `node tools/export_resumes.cjs` with Playwright and Chromium installed. Verify that the Selected Projects section fits on the page and that the links work.
 
 ## Release checks
 
