@@ -115,6 +115,23 @@ const issues = [],
           ).violations.map((v) => [v.id, v.nodes[0].target]),
         );
         if (violations.length) issues.push([file, violations]);
+        if (file === "index.html" || file === "resume.html") {
+          const primary = page.locator('main .actions a[download][href$="-frontend.pdf"]');
+          for (const width of [320, 390, 1280]) {
+            await page.setViewportSize({ width, height: 844 });
+            await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+            const box = await primary.boundingBox();
+            if (!box || box.y < 0 || box.y + box.height > 844)
+              issues.push([file, width, "frontend download outside initial viewport"]);
+          }
+          if (file === "resume.html") {
+            const versions = page.locator('.resume-intro a[href$=".pdf"]');
+            if (await versions.count() !== 4) issues.push([file, "resume editions"]);
+            await page.locator(".resume-resources summary").last().press("Enter");
+            if (!(await page.locator('a[href$="-recommendation.pdf"]').isVisible()))
+              issues.push([file, "archive keyboard access"]);
+          }
+        }
         if (file === "projects.html") {
           await page.setViewportSize({ width: 320, height: 800 });
           const search = page.locator("#project-query");

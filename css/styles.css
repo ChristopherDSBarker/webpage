@@ -401,6 +401,21 @@ p {
   text-decoration: none;
 }
 
+.hero-study {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+}
+.study-poster {
+  justify-self: start;
+  color: var(--accent);
+  font-size: .875rem;
+  min-height: 24px;
+  text-underline-offset: 3px;
+}
+
 .hero-preview picture {
   min-height: 0;
 }
@@ -2871,3 +2886,50 @@ html:not(.js-enabled) .reel-controls { display: none; }
 }
 .search-results { padding-top: 0; }
 .search-results .archive-item { align-content: start; }
+
+.resume-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding-block: 44px 28px;
+}
+.resume-intro .actions { margin-top: 20px; }
+.resume-intro .button { text-align: center; }
+.resume-options {
+  padding: 22px 24px 10px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.resume-options h2 { font-size: 1.25rem; margin-bottom: 12px; }
+.resume-options a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+  border-top: 1px solid #35435a;
+  text-underline-offset: 4px;
+}
+.resume-options span { font-size: .8rem; color: var(--muted); font-weight: 700; }
+.resume-options a:hover, .resume-resources summary:hover { color: var(--accent); }
+.resume-resources summary {
+  cursor: pointer;
+  padding-block: 14px;
+  font-weight: 700;
+  border-top: 1px solid var(--line);
+}
+.resume-resources details:first-of-type { margin-top: 22px; }
+.resume-resources summary:focus-visible { outline: 3px solid var(--accent); }
+.resume-resources li { padding-block: 6px; }
+@media (min-width: 881px) {
+  .credential-grid.resume-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 880px) {
+  .resume-intro { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 26px; }
+  .resume-intro h1 { max-width: none; font-size: clamp(2.1rem, 8vw, 3.6rem); }
+  .resume-intro .lead { margin-top: 12px; }
+  .resume-options { padding: 16px 16px 4px; }
+}

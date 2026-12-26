@@ -203,6 +203,10 @@ def main():
         issues.append("Keep the CSCI 367 overview linked from featured Pixel Progression")
     if len(home) < 16 or home != [c for c in cards if c.startswith("featured/")]:
         issues.append("Featured project lists or order differ or a featured project is missing")
+    priorities = ["featured/plu-club-hub.html", "featured/speakcraft.html",
+                  "featured/data-collab-room-studio.html"]
+    if home[:3] != priorities:
+        issues.append("Check the three lead projects against the frontend resume")
     # Shared descriptions should match even when the HTML wraps differently.
     for card in cards:
         description = pages["projects.html"].card_copy.get(card, "").split()

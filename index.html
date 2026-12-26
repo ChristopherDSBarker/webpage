@@ -33,7 +33,7 @@
 }
     </script>
     <title>Christopher Barker | Frontend Development, AI Research &amp; Design</title>
-    <link rel="stylesheet" href="css/styles.css?v=projects-20261226" />
+    <link rel="stylesheet" href="css/styles.css?v=resume-2" />
   </head>
   <body class="home-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -68,7 +68,7 @@
             </p>
             <div class="actions">
               <a class="button" href="projects.html">View Projects</a>
-              <a class="button secondary" href="resume.html">Resume</a>
+              <a class="button secondary" href="resume/christopher-barker-frontend.pdf" download>Resume (PDF)</a>
             </div>
             <p class="hero-links">
               <a href="https://github.com/ChristopherDSBarker" target="_blank" rel="noopener">GitHub</a>
@@ -81,18 +81,22 @@
             </p>
           </div>
           <div class="hero-image" role="group" aria-label="Portfolio project preview collage">
-            <a class="hero-preview speakcraft-preview" href="featured/speakcraft.html">
-              <!-- The collage slot is wide on phones and tall beside the two posters. -->
-              <picture>
-                <source media="(max-width: 620px)" srcset="images/optimized/username-entry-desktop.webp" />
-                <source media="(min-width: 881px)" srcset="images/thumbnails/username-entry-tall.png?v=c0d471a" />
-                <img width="561" height="776" class="intrinsic-media" fetchpriority="high"
-                  src="images/thumbnails/username-entry-mobile.png?v=c0d471a"
-                  alt="SpeakCraft — Human or AI? Classroom quote activity with instructions for choosing a nickname"
-                />
-              </picture>
-              <span>SpeakCraft · Project overview</span>
-            </a>
+            <div class="hero-study">
+              <a class="hero-preview speakcraft-preview" href="featured/speakcraft.html">
+                <!-- The collage slot is wide on phones and tall beside the other previews. -->
+                <picture>
+                  <source media="(max-width: 620px)" srcset="images/optimized/username-entry-desktop.webp" />
+                  <source media="(min-width: 881px)" srcset="images/thumbnails/username-entry-tall.png?v=c0d471a" />
+                  <img width="561" height="776" class="intrinsic-media" fetchpriority="high"
+                    src="images/thumbnails/username-entry-mobile.png?v=c0d471a"
+                    alt="SpeakCraft — Human or AI? Classroom quote activity with instructions for choosing a nickname"
+                  />
+                </picture>
+                <span>SpeakCraft · Human or AI?</span>
+              </a>
+              <a class="study-poster" href="images/thumbnails/SpeakCraft_Research_Poster_v2.png"
+                target="_blank" rel="noopener" aria-label="View research poster for SpeakCraft">View research poster</a>
+            </div>
             <div class="stack">
               <a class="hero-preview poster-preview" href="featured/protein-ai-pipeline.html#icibm">
                 <img width="1152" height="864" class="intrinsic-media" fetchpriority="low"
@@ -103,19 +107,12 @@
                 />
                 <span>ICIBM 2026 · Flash talk selection</span>
               </a>
-              <a
-                class="hero-preview poster-preview"
-                href="images/thumbnails/SpeakCraft_Research_Poster_v2.png"
-                target="_blank"
-                rel="noopener"
-              >
-                <img width="1536" height="1024" class="intrinsic-media" fetchpriority="low"
-                  sizes="(max-width: 620px) 44vw, (max-width: 880px) 48vw, 280px"
-                  srcset="images/optimized/SpeakCraft_Research_Poster_v2-small.webp 440w, images/optimized/SpeakCraft_Research_Poster_v2.webp 840w"
-                  src="images/thumbnails/SpeakCraft_Research_Poster_v2.png"
-                  alt="SpeakCraft: Identifying Instructor Talk and Preparing Human–AI Comparisons — open full-size research poster"
+              <a class="hero-preview poster-preview" href="featured/plu-club-hub.html">
+                <img width="1430" height="820" class="intrinsic-media"
+                  src="images/optimized/club-hub-directory.webp"
+                  alt="Club search results with categories and meeting details"
                 />
-                <span>SpeakCraft · Open poster</span>
+                <span>PLU Club Hub · React directory</span>
               </a>
             </div>
           </div>
@@ -140,25 +137,6 @@
             </button>
           </div>
           <div class="project-grid" id="featured-cards" role="region" aria-label="Featured projects" data-reel>
-            <a class="project-card" href="featured/speakcraft.html">
-              <img width="1380" height="837" loading="lazy" srcset="images/optimized/username-entry-desktop.webp 1x"
-                class="thumb light-artifact-thumb"
-                src="images/thumbnails/username-entry-desktop.png?v=c0d471a"
-                alt="Human or AI? Classroom quote activity with instructions for choosing a nickname"
-              />
-              <div class="project-body">
-                <h3>SpeakCraft</h3>
-                <p>
-                  Reviewers check how AI labels quotes from lectures. The game Human or AI? asks
-                  players to spot the AI-generated quotes.
-                </p>
-                <ul class="tag-list">
-                  <li>Python</li>
-                  <li>PHP</li>
-                  <li>AI Research</li>
-                </ul>
-              </div>
-            </a>
             <a class="project-card" href="featured/plu-club-hub.html">
               <img width="1430" height="820" loading="lazy" srcset="images/optimized/club-hub-directory.webp 1x"
                 class="thumb light-artifact-thumb"
@@ -168,13 +146,51 @@
               <div class="project-body">
                 <h3>PLU Club Hub</h3>
                 <p>
-                  Find campus clubs by category and compare meeting times. The project includes
-                  screenshots and a sample event to add to a calendar.
+                  Built a searchable React directory for campus clubs. Students can compare meeting
+                  times and see upcoming events in one place.
                 </p>
                 <ul class="tag-list">
                   <li>React</li>
                   <li>Python</li>
                   <li>FastAPI</li>
+                </ul>
+              </div>
+            </a>
+            <a class="project-card" href="featured/speakcraft.html">
+              <img width="1380" height="837" loading="lazy" srcset="images/optimized/username-entry-desktop.webp 1x"
+                class="thumb light-artifact-thumb"
+                src="images/thumbnails/username-entry-desktop.png?v=c0d471a"
+                alt="Human or AI? Classroom quote activity with instructions for choosing a nickname"
+              />
+              <div class="project-body">
+                <h3>SpeakCraft</h3>
+                <p>
+                  Built a tool that pairs AI labels with the original lecture passages so researchers
+                  can check each result.
+                </p>
+                <ul class="tag-list">
+                  <li>Python</li>
+                  <li>PHP</li>
+                  <li>AI Research</li>
+                </ul>
+              </div>
+            </a>
+            <a class="project-card" href="featured/data-collab-room-studio.html">
+              <img width="864" height="576" loading="lazy"
+                class="thumb artifact-thumb light-artifact-thumb"
+                src="images/thumbnails/homepage/data-collaboration-room-studio-home.png"
+                alt="RoomStudio team capstone title slide preview"
+              />
+              <div class="project-body">
+                <h3>RoomStudio Design Consultation</h3>
+                <p>
+                  Proposed three logo concepts, clearer toolbar labels and a grid to help people
+                  align objects on the canvas.
+                </p>
+                <ul class="tag-list">
+                  <li>UX</li>
+                  <li>Branding</li>
+                  <li>Consultation</li>
                 </ul>
               </div>
             </a>
@@ -233,25 +249,6 @@
                   <li>API</li>
                   <li>Node.js</li>
                   <li>JavaScript</li>
-                </ul>
-              </div>
-            </a>
-            <a class="project-card" href="featured/data-collab-room-studio.html">
-              <img width="864" height="576" loading="lazy"
-                class="thumb artifact-thumb light-artifact-thumb"
-                src="images/thumbnails/homepage/data-collaboration-room-studio-home.png"
-                alt="RoomStudio team capstone title slide preview"
-              />
-              <div class="project-body">
-                <h3>RoomStudio Design Consultation</h3>
-                <p>
-                  The design review proposed three logos, clearer toolbar labels and a button to
-                  show or hide the layout grid.
-                </p>
-                <ul class="tag-list">
-                  <li>UX</li>
-                  <li>Branding</li>
-                  <li>Consultation</li>
                 </ul>
               </div>
             </a>

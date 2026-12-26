@@ -8,7 +8,7 @@ const editions = {
   frontend: {
     title: "Frontend Developer",
     summary:
-      "Builds responsive React interfaces, connects APIs, and tests how pages handle missing data.",
+      "Builds responsive React apps and connects them to REST APIs.",
     projects: [
       "plu-club-hub",
       "speakcraft",
@@ -40,7 +40,7 @@ const editions = {
 const extra = {
   "plu-club-hub": [
     "PLU Club Hub",
-    "Built a searchable React directory and shared API client. Fixed misleading errors when a club had no events. Tested the layout in Chromium and Safari.",
+    "Built a searchable club directory in React and connected it to FastAPI. Fixed an error that showed a missing club when a club had no events. Tested the interface in Chromium and Safari.",
   ],
   "data-collab-room-studio": [
     "RoomStudio Design Consultation",
@@ -88,7 +88,7 @@ async function exportAll() {
             const skills = heading("Technical skills");
             document.title = "Christopher Barker | " + edition.title;
             document
-              .querySelector("header")
+              .querySelector(".contact")
               .after(block("h2", edition.title), block("p", edition.summary));
             if (key === "research")
               skills.after(skills.nextElementSibling.nextElementSibling);
@@ -143,6 +143,13 @@ async function exportAll() {
                 h.append(a);
                 education.before(h, block("p", text));
               }
+            }
+            if (key === "frontend") {
+              // Lead with the work that demonstrates React and API integration.
+              const work = document.createRange();
+              work.setStartBefore(projects);
+              work.setEndBefore(education);
+              experience.before(work.extractContents());
             }
             document
               .querySelector("style")
